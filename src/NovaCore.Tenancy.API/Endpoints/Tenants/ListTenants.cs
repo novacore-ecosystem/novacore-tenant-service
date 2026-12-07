@@ -1,0 +1,42 @@
+using NovaCore.Tenancy.Application.Common.Permissions;
+using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
+using NovaCore.Tenancy.Application.Features.Tenants.Queries.ListTenants;
+
+namespace NovaCore.Tenancy.API.Endpoints.Tenants;
+
+public sealed class ListTenantsEndpoint : ICarterModule
+{
+    private static readonly string[] _description =
+    [
+        "## List Tenants",
+        "",
+        "### Query Parameters",
+        "- **search**: optional, part of the name or an exact code",
+        "- **page**: 1-based page number, default 1",
+        "- **pageSize**: items per page, default 20, at most 100",
+    ];
+
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapGet("/tenants", async (
+            [FromQuery] string? search,
+            [FromQuery] int? page,
+            [FromQuery] int? pageSize,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new ListTenantsQuery(
+                search,
+                page ?? 1,
+                pageSize ?? 20);
+            var response = await sender.Send(query, ct);
+            return ApiResponse<PaginatedResult<TenantListItemDto>>.Ok(response);
+        })
+        .WithTags("Tenants")
+        .RequirePermissions(TenancyPermissions.Tenant.View)
+        .WithSummary("Tenancy_ListTenants")
+        .WithDisplayName("List Tenants API")
+        .WithDescription(_description.JoinToString("\n"))
+        .Produces<ApiResponse<PaginatedResult<TenantListItemDto>>>();
+    }
+}

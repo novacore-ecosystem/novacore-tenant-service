@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NovaCore.Tenancy.API": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

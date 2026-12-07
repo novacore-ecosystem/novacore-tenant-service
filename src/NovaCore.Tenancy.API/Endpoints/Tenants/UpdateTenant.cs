@@ -1,0 +1,35 @@
+using NovaCore.Tenancy.Application.Common.Permissions;
+using NovaCore.Tenancy.Application.Features.Tenants.Commands.UpdateTenant;
+
+namespace NovaCore.Tenancy.API.Endpoints.Tenants;
+
+public record UpdateTenantRequest(
+    string Name,
+    string? LogoUrl,
+    string? FaviconUrl);
+
+public sealed class UpdateTenantEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPut("/tenants/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateTenantRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateTenantCommand(
+                id,
+                request.Name.Trim(),
+                request.LogoUrl?.Trim(),
+                request.FaviconUrl?.Trim());
+            await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Tenants")
+        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .WithSummary("Tenancy_UpdateTenant")
+        .WithDisplayName("Update Tenant API")
+        .Produces<ApiResponse<Guid>>();
+    }
+}

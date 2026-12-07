@@ -1,0 +1,38 @@
+using NovaCore.BuildingBlock.Web.Cors;
+using NovaCore.BuildingBlock.Web.ExceptionHandling;
+using NovaCore.BuildingBlock.Web.Swagger;
+using NovaCore.Tenancy.API.GrpcServices;
+
+namespace NovaCore.Tenancy.API;
+
+public static class ApplicationPipeline
+{
+    /// <summary>
+    /// Configures the request pipeline.
+    /// </summary>
+    /// <param name="app">Web application</param>
+    /// <returns>The same application</returns>
+    public static WebApplication UseApplication(this WebApplication app)
+    {
+        app.UseGlobalExceptionHandling();
+        app.UseSwaggerDocumentation(DependencyInjection.WebOptions.SwaggerUiTitle);
+        app.UseCorsPolicy(DependencyInjection.WebOptions.CorsAppliedPolicyName ?? DependencyInjection.WebOptions.CorsPolicyName);
+        app.UseRateLimiter();
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapEndpoints();
+
+        return app;
+    }
+
+    /// <summary>
+    /// Maps REST, gRPC and health endpoints.
+    /// </summary>
+    /// <param name="app">Web application</param>
+    private static void MapEndpoints(this WebApplication app)
+    {
+        app.MapCarter();
+        app.MapGrpcService<TenantCatalogGrpcService>();
+        app.MapHealthChecks("/health");
+    }
+}
