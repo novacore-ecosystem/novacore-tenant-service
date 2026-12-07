@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/NovaCore.Tenancy.API/NovaCore.Tenancy.API.csproj" />
     <Project Path="src/NovaCore.Tenancy.Application/NovaCore.Tenancy.Application.csproj" />
+    <Project Path="src/NovaCore.Tenancy.Client/NovaCore.Tenancy.Client.csproj" />
     <Project Path="src/NovaCore.Tenancy.Contracts/NovaCore.Tenancy.Contracts.csproj" />
     <Project Path="src/NovaCore.Tenancy.DbMigrator/NovaCore.Tenancy.DbMigrator.csproj" />
     <Project Path="src/NovaCore.Tenancy.Domain/NovaCore.Tenancy.Domain.csproj" />
