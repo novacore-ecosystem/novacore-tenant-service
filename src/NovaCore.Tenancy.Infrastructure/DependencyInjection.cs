@@ -1,0 +1,122 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+using NovaCore.BuildingBlock.Infrastructure.Audit;
+using NovaCore.BuildingBlock.Infrastructure.Extensions;
+using NovaCore.BuildingBlock.Messaging.Kafka.Extensions;
+using NovaCore.BuildingBlock.SharedKernel.Security;
+using NovaCore.Tenancy.Application.Abstractions.Caching;
+using NovaCore.Tenancy.Application.Abstractions.Security;
+using NovaCore.Tenancy.Contracts.Security;
+using NovaCore.Tenancy.Infrastructure.Caching;
+using NovaCore.Tenancy.Infrastructure.Messaging;
+using NovaCore.Tenancy.Infrastructure.Security.Encryption;
+using NovaCore.Tenancy.Infrastructure.Security.Jwt;
+using NovaCore.Tenancy.Infrastructure.Security.Passwords;
+
+namespace NovaCore.Tenancy.Infrastructure;
+
+public static class DependencyInjection
+{
+    private const string _serviceName = "tenancy-service";
+
+    /// <summary>
+    /// Registers external concerns of the API.
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services
+            .AddAppLogger()
+            .AddRedisCache(configuration)
+            .AddSecurity(configuration)
+            .AddTokenIssuing(configuration)
+            .AddConfigurationCache(configuration)
+            .AddHttpAuditMetadataProvider("Tenancy")
+            .AddKafkaMessaging(configuration, _serviceName)
+            .AddOutboxRelay(configuration);
+
+        return services;
+    }
+
+    /// <summary>
+    /// Registers secret encryption and password hashing.
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    public static IServiceCollection AddSecurity(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddOptions<EncryptionSettings>()
+            .Bind(configuration.GetSection(EncryptionSettings.Section))
+            .Validate(
+                IsComplete,
+                "Encryption needs ActiveKeyId, its entry in Keys and DistributionKey, as base64 256-bit keys.")
+            .ValidateOnStart();
+
+        services.AddSingleton<ISecretProtector, SecretProtector>();
+        services.AddSingleton<IPasswordService, PasswordService>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// Registers operator token issuing.
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    private static IServiceCollection AddTokenIssuing(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
+        services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// Registers the shared configuration cache.
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    private static IServiceCollection AddConfigurationCache(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.Configure<TenantCacheSettings>(configuration.GetSection(TenantCacheSettings.Section));
+        services.AddScoped<ITenantConfigurationCache, TenantConfigurationCache>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// Whether every required key is present and usable.
+    /// </summary>
+    /// <param name="settings">Encryption settings</param>
+    /// <returns>True when usable</returns>
+    private static bool IsComplete(EncryptionSettings settings)
+        => settings.Keys.TryGetValue(settings.ActiveKeyId, out var activeKey)
+            && IsKey(activeKey)
+            && IsKey(settings.DistributionKey);
+
+    /// <summary>
+    /// Whether the text is a base64 key of the right size.
+    /// </summary>
+    /// <param name="value">Base64 text</param>
+    /// <returns>True when usable</returns>
+    private static bool IsKey(string value)
+    {
+        Span<byte> buffer = stackalloc byte[SecretCipher.KeySize + 1];
+
+        return Convert.TryFromBase64String(value, buffer, out var written) && written == SecretCipher.KeySize;
+    }
+}
