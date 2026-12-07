@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.git/
+.vs/
+.idea/
+.claude/
+.codegraph/
+.wolf/
+local-docs/
+tests/
+**/.env
+**/.env.*
