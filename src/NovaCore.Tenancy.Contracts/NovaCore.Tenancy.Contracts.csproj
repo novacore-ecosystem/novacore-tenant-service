@@ -9,4 +9,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Protobuf Include="Protos\tenant_catalog.proto" GrpcServices="Both" />
+  </ItemGroup>
+
 </Project>
