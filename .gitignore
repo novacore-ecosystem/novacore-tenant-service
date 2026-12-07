@@ -1,0 +1,21 @@
+# Local tooling
+.codegraph/
+.wolf/
+.claude/
+CLAUDE.md
+local-docs/
+
+# Build output
+bin/
+obj/
+TestResults/
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# Secrets
+.env
+.env.*
+!.env.template
