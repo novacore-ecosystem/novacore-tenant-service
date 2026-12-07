@@ -1,13 +1,11 @@
 using NovaCore.BuildingBlock.Persistence.Ef.DbContext;
-using NovaCore.BuildingBlock.Persistence.Ef.Inbox;
 using NovaCore.BuildingBlock.Persistence.Ef.Outbox;
 
 namespace NovaCore.Tenancy.Persistence.Engine;
 
 public sealed class TenancyDbContext(DbContextOptions<TenancyDbContext> options)
     : DbContextBase(options),
-    IOutboxDbContext,
-    IInboxDbContext
+    IOutboxDbContext
 {
     public DbSet<Tenant> Tenants { get; set; } = null!;
     public DbSet<App> Apps { get; set; } = null!;
@@ -21,6 +19,4 @@ public sealed class TenancyDbContext(DbContextOptions<TenancyDbContext> options)
     public DbSet<TenantClient> TenantClients { get; set; } = null!;
     public DbSet<Operator> Operators { get; set; } = null!;
     public DbSet<OutboxMessage> OutboxMessages { get; set; } = null!;
-    public DbSet<InboxMessage> InboxMessages { get; set; } = null!;
-    public DbSet<InboxRetryHistory> InboxRetryHistories { get; set; } = null!;
 }

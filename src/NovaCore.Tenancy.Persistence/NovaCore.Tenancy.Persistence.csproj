@@ -6,8 +6,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Observability" />
     <PackageReference Include="NovaCore.BuildingBlock.Persistence" />
     <PackageReference Include="NovaCore.BuildingBlock.Persistence.Ef" />
+    <PackageReference Include="Npgsql.OpenTelemetry" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

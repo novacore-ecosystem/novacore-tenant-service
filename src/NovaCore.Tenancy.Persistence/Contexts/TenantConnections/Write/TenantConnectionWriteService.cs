@@ -1,0 +1,38 @@
+using NovaCore.BuildingBlock.Persistence;
+using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
+using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Persistence.Contexts.TenantConnections.Repositories;
+
+namespace NovaCore.Tenancy.Persistence.Contexts.TenantConnections.Write;
+
+public sealed class TenantConnectionWriteService(ITenantConnectionRepository repository)
+    : ITenantConnectionWriteService, IPersistenceService
+{
+    public async Task SetAsync(
+        Guid tenantId,
+        Guid serviceId,
+        ConnectionName name,
+        DataProvider provider,
+        EncryptedValue value,
+        CancellationToken ct = default)
+    {
+        var existing = await repository.GetAsync(
+            x => x.TenantId == tenantId && x.ServiceId == serviceId && x.Name == name,
+            ct);
+
+        if (existing is not null)
+        {
+            existing.Repoint(provider, value);
+            return;
+        }
+
+        await repository.AddAsync(
+            TenantConnection.Create(
+                tenantId,
+                serviceId,
+                name,
+                provider,
+                value),
+            ct);
+    }
+}
