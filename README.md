@@ -1,2 +1,98 @@
-# novacore-tenant-service
-Centralized tenant and resource management service for NovaCore. Manages tenant lifecycle, resource provisioning, service-resource bindings, and dynamic resource allocation across microservices, supporting secure multi-tenancy and scalable infrastructure.
+# NovaCore Tenant Service
+
+Central control plane for multi-tenancy in the NovaCore ecosystem. It defines **who the tenants are**, **which apps they own** and **how every service reaches their data**.
+
+> Status: initial skeleton. The structure and one sample flow per kind of operation are in place.
+
+## What it owns
+
+| Concern | Description |
+|---|---|
+| Tenants | The top-level data boundary: identity, branding, lifecycle |
+| Apps | Catalog of front-end applications in the ecosystem |
+| Tenant apps | Which apps a tenant may use, with per-app settings and bootstrap content |
+| Services | Catalog of back-end services and their default connections |
+| Connections | Per-tenant connection overrides, encrypted at rest |
+| Settings | Per-tenant, per-service key/value configuration |
+| Clients | Public keys that identify a tenant's callers |
+| Operators | Accounts that administer this service (until the auth service takes over) |
+
+An **app** is a front end that may call many services. A **service** is a back end that may own a database. The two are modelled separately.
+
+## How other services use it
+
+```
+request -> resolve tenant -> cache hit  -> use configuration
+                          -> cache miss -> gRPC: TenantCatalog -> cache -> use configuration
+changes  -> TenantVersionChanged event -> consumers drop their cache
+```
+
+Connection lookup order for a tenant and a service:
+
+1. The tenant's own connection with the requested name.
+2. The service's default template (for example one shared PostgreSQL cluster, one database per tenant).
+
+Each service keeps its own host database connection in its own secret store, so it can start without this service.
+
+## Architecture
+
+Clean Architecture with CQRS. Shared libraries are consumed as `NovaCore.BuildingBlock.*` NuGet packages.
+
+```
+src/
+  NovaCore.Tenancy.Domain           entities, value objects, business rules
+  NovaCore.Tenancy.Application      use cases and contracts
+  NovaCore.Tenancy.Persistence      EF Core, PostgreSQL
+  NovaCore.Tenancy.Infrastructure   encryption, tokens, caching, messaging
+  NovaCore.Tenancy.Contracts        gRPC contracts shared with consumers
+  NovaCore.Tenancy.Client           consumer-side configuration client
+  NovaCore.Tenancy.API              REST and gRPC endpoints
+  NovaCore.Tenancy.DbMigrator       schema migration and seeding
+tests/
+  NovaCore.Tenancy.UnitTests
+```
+
+## Getting started
+
+**Requirements:** .NET 10 SDK, PostgreSQL, Redis, Kafka, HashiCorp Vault (optional for local runs).
+
+1. Give NuGet read access to the package feed (a classic token with `read:packages`):
+
+   ```bash
+   dotnet nuget add source https://nuget.pkg.github.com/novacore-ecosystem/index.json \
+     --name github-nova --username <user> --password <token>
+   ```
+
+   If the source already exists, use `dotnet nuget update source github-nova ...`.
+
+2. Build:
+
+   ```bash
+   dotnet build NovaCore.Tenancy.slnx
+   ```
+
+3. Provide configuration through Vault (`VAULT_ADDR`, `VAULT_TOKEN`, `VAULT_PATHS`) or environment variables:
+
+   | Key | Purpose |
+   |---|---|
+   | `ConnectionStrings__DefaultConnection` | This service's PostgreSQL database |
+   | `Cache__ConnectionString` | Redis |
+   | `Kafka__BootstrapServers` | Kafka brokers |
+   | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens |
+   | `Encryption__ActiveKeyId`, `Encryption__Keys__<id>` | AES-256 keys (base64) for stored secrets |
+   | `ServiceAccess__ApiKey` | Shared key for service-to-service gRPC calls |
+   | `Root__Username`, `Root__Email`, `Root__Password` | First operator, seeded by the migrator |
+
+4. Create the first EF Core migration, then run the migrator and the API:
+
+   ```bash
+   dotnet ef migrations add Initial -p src/NovaCore.Tenancy.Persistence -o Migrations
+   dotnet run --project src/NovaCore.Tenancy.DbMigrator
+   dotnet run --project src/NovaCore.Tenancy.API
+   ```
+
+## Roadmap
+
+- Complete the management APIs for apps, services, connections and settings.
+- Subscription plans and automated tenant provisioning.
+- Hand operator accounts over to the auth service.
