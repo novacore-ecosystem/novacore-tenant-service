@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NovaCore.Tenancy.Domain/NovaCore.Tenancy.Domain.csproj" />
+  </Folder>
 </Solution>
