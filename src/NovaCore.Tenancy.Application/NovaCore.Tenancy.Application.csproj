@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\NovaCore.Tenancy.Domain\NovaCore.Tenancy.Domain.csproj" />
+    <ProjectReference Include="..\NovaCore.Tenancy.Contracts\NovaCore.Tenancy.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
