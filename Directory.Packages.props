@@ -6,6 +6,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- EF Core -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.1" />
+
     <!-- NovaCore building blocks -->
     <PackageVersion Include="NovaCore.BuildingBlock.Application" Version="$(NovaBuildingBlockVersion)" />
     <PackageVersion Include="NovaCore.BuildingBlock.Contract" Version="$(NovaBuildingBlockVersion)" />

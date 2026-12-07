@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/NovaCore.Tenancy.Application/NovaCore.Tenancy.Application.csproj" />
     <Project Path="src/NovaCore.Tenancy.Domain/NovaCore.Tenancy.Domain.csproj" />
+    <Project Path="src/NovaCore.Tenancy.Persistence/NovaCore.Tenancy.Persistence.csproj" />
   </Folder>
 </Solution>
