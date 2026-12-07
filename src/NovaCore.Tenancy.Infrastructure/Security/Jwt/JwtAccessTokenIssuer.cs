@@ -22,11 +22,6 @@ public sealed class JwtAccessTokenIssuer(IOptions<JwtSettings> options) : IAcces
 {
     private readonly JwtSettings _settings = options.Value;
 
-    /// <summary>
-    /// Issues a signed token.
-    /// </summary>
-    /// <param name="account">Operator</param>
-    /// <returns>Token and its expiry</returns>
     public AccessToken Issue(Operator account)
     {
         var expiresAt = DateTime.UtcNow.AddMinutes(_settings.AccessTokenExpirationMinutes);

@@ -15,10 +15,6 @@ public sealed class OutboxStore(
     PrimitiveOutboxStore primitiveStore,
     string serviceName) : IOutboxStore
 {
-    /// <summary>
-    /// Stages an event on the topic of this service.
-    /// </summary>
-    /// <param name="integrationEvent">Event</param>
     public Task EnqueueAsync<TEvent>(
         TEvent integrationEvent,
         CancellationToken ct = default)
@@ -30,11 +26,6 @@ public sealed class OutboxStore(
             integrationEvent.CorrelationId,
             ct);
 
-    /// <summary>
-    /// Gets rows waiting to be published.
-    /// </summary>
-    /// <param name="batchSize">Most rows to return</param>
-    /// <returns>A collection of rows</returns>
     public async Task<IReadOnlyList<OutboxMessageSnapshot>> GetUnprocessedAsync(
         int batchSize,
         CancellationToken ct = default)
@@ -44,11 +35,6 @@ public sealed class OutboxStore(
         return [.. rows.Select(ToSnapshot)];
     }
 
-    /// <summary>
-    /// Gets specific rows.
-    /// </summary>
-    /// <param name="ids">Row ids</param>
-    /// <returns>A collection of rows</returns>
     public async Task<IReadOnlyList<OutboxMessageSnapshot>> GetByIdsAsync(
         IReadOnlyList<Guid> ids,
         CancellationToken ct = default)
@@ -58,19 +44,10 @@ public sealed class OutboxStore(
         return [.. rows.Select(ToSnapshot)];
     }
 
-    /// <summary>
-    /// Marks a row as published.
-    /// </summary>
-    /// <param name="id">Row id</param>
     public Task MarkProcessedAsync(
         Guid id,
         CancellationToken ct = default) => primitiveStore.MarkProcessedAsync(id, ct);
 
-    /// <summary>
-    /// Records a publish failure.
-    /// </summary>
-    /// <param name="id">Row id</param>
-    /// <param name="error">Error message</param>
     public Task MarkFailedAsync(
         Guid id,
         string error,
@@ -79,12 +56,6 @@ public sealed class OutboxStore(
             error,
             ct);
 
-    /// <summary>
-    /// Deletes old published rows.
-    /// </summary>
-    /// <param name="olderThanUtc">Age limit</param>
-    /// <param name="batchSize">Most rows to delete</param>
-    /// <returns>Number of deleted rows</returns>
     public Task<int> DeleteProcessedBeforeAsync(
         DateTime olderThanUtc,
         int batchSize,

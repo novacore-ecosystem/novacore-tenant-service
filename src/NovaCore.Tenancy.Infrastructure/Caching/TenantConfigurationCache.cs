@@ -18,12 +18,6 @@ public sealed class TenantConfigurationCache(
 {
     private readonly TimeSpan _ttl = options.Value.Ttl;
 
-    /// <summary>
-    /// Reads a document that is still current.
-    /// </summary>
-    /// <param name="serviceCode">Service code</param>
-    /// <param name="tenantCode">Tenant code</param>
-    /// <returns>The document, or null</returns>
     public async Task<TenantConfigurationDocument?> GetAsync(
         string serviceCode,
         string tenantCode,
@@ -39,11 +33,6 @@ public sealed class TenantConfigurationCache(
         return document.Version < version ? null : document;
     }
 
-    /// <summary>
-    /// Caches a document.
-    /// </summary>
-    /// <param name="serviceCode">Service code</param>
-    /// <param name="document">Configuration document</param>
     public Task SetAsync(
         string serviceCode,
         TenantConfigurationDocument document,
@@ -54,11 +43,6 @@ public sealed class TenantConfigurationCache(
             _ttl,
             ct);
 
-    /// <summary>
-    /// Raises the version marker and removes cached documents.
-    /// </summary>
-    /// <param name="tenantCode">Tenant code</param>
-    /// <param name="version">Current version</param>
     public async Task InvalidateAsync(
         string tenantCode,
         int version,

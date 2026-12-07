@@ -17,19 +17,9 @@ public sealed class SecretProtector(IOptions<EncryptionSettings> options) : ISec
 
     private readonly EncryptionSettings _settings = options.Value;
 
-    /// <summary>
-    /// Encrypts a secret for storage.
-    /// </summary>
-    /// <param name="plainText">Plain secret</param>
-    /// <returns>Cipher text with its key id</returns>
     public string Protect(string plainText)
         => $"{_settings.ActiveKeyId}{_separator}{SecretCipher.Encrypt(plainText, GetKey(_settings.ActiveKeyId))}";
 
-    /// <summary>
-    /// Decrypts a stored secret.
-    /// </summary>
-    /// <param name="cipherText">Cipher text with its key id</param>
-    /// <returns>Plain secret</returns>
     public string Unprotect(string cipherText)
     {
         var index = cipherText.IndexOf(_separator);
@@ -39,11 +29,6 @@ public sealed class SecretProtector(IOptions<EncryptionSettings> options) : ISec
         return SecretCipher.Decrypt(cipherText[(index + 1)..], GetKey(cipherText[..index]));
     }
 
-    /// <summary>
-    /// Encrypts a secret for consumers.
-    /// </summary>
-    /// <param name="plainText">Plain secret</param>
-    /// <returns>Cipher text</returns>
     public string ProtectForDistribution(string plainText)
         => SecretCipher.Encrypt(plainText, SecretCipher.ParseKey(_settings.DistributionKey));
 
