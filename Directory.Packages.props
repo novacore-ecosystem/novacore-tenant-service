@@ -1,0 +1,26 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NovaBuildingBlockVersion>0.1.0</NovaBuildingBlockVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NovaCore building blocks -->
+    <PackageVersion Include="NovaCore.BuildingBlock.Application" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Contract" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Domain" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Grpc" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Infrastructure" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Messaging" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Kafka" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Migration" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Observability" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Persistence" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Persistence.Ef" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.SharedKernel" Version="$(NovaBuildingBlockVersion)" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Web" Version="$(NovaBuildingBlockVersion)" />
+  </ItemGroup>
+
+</Project>
