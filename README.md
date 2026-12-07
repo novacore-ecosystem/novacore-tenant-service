@@ -24,7 +24,7 @@ An **app** is a front end that may call many services. A **service** is a back e
 ```
 request -> resolve tenant -> cache hit  -> use configuration
                           -> cache miss -> gRPC: TenantCatalog -> cache -> use configuration
-changes  -> TenantVersionChanged event -> consumers drop their cache
+changes -> catalog drops the shared cache and publishes TenantVersionChanged
 ```
 
 Connection lookup order for a tenant and a service:
@@ -33,6 +33,25 @@ Connection lookup order for a tenant and a service:
 2. The service's default template (for example one shared PostgreSQL cluster, one database per tenant).
 
 Each service keeps its own host database connection in its own secret store, so it can start without this service.
+
+Secrets travel encrypted with a distribution key that consumers share; the storage keys never leave this service. Each consumer may also keep a short in-process copy (5 minutes by default).
+
+### Consumer setup
+
+```csharp
+services.AddTenantCatalogClient(configuration); // after the distributed cache; do not call AddMultiTenancy again
+```
+
+| Key | Purpose |
+|---|---|
+| `MultiTenancy__ServiceName` | Service code registered in this catalog |
+| `TenantCatalog__Url` | gRPC address, for example `http://tenant-service:5002` |
+| `TenantCatalog__ApiKey` | Same value as `ServiceAccess__ApiKey` |
+| `TenantCatalog__DistributionKey` | Same value as `Encryption__DistributionKey` |
+| `TenantCatalog__ConnectionName` | Which connection is the service database (`default`) |
+
+The consumer must use the same Redis as this service.
+
 
 ## Architecture
 
@@ -81,15 +100,25 @@ tests/
    | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens |
    | `Encryption__ActiveKeyId`, `Encryption__Keys__<id>` | AES-256 keys (base64) for stored secrets |
    | `ServiceAccess__ApiKey` | Shared key for service-to-service gRPC calls |
+   | `Encryption__DistributionKey` | AES-256 key (base64) for secrets sent to services |
+   | `ASPNETCORE_HTTP_PORT`, `ASPNETCORE_GRPC_PORT` | Listening ports (`8080`, `5002`) |
+   | `Seeders__Services__Items` | Services and default connections to register |
    | `Root__Username`, `Root__Email`, `Root__Password` | First operator, seeded by the migrator |
 
 4. Create the first EF Core migration, then run the migrator and the API:
 
    ```bash
-   dotnet ef migrations add Initial -p src/NovaCore.Tenancy.Persistence -o Migrations
+   dotnet ef migrations add Initial -p src/NovaCore.Tenancy.Persistence -s src/NovaCore.Tenancy.Persistence -o Storage/Migrations
    dotnet run --project src/NovaCore.Tenancy.DbMigrator
    dotnet run --project src/NovaCore.Tenancy.API
    ```
+
+Container images (the token needs `read:packages` and is not stored in the image):
+
+```bash
+docker build -f src/NovaCore.Tenancy.API/Dockerfile --secret id=nuget_token,env=NUGET_TOKEN -t tenant-service .
+docker build -f src/NovaCore.Tenancy.DbMigrator/Dockerfile --secret id=nuget_token,env=NUGET_TOKEN -t tenant-migrator .
+```
 
 ## Roadmap
 
