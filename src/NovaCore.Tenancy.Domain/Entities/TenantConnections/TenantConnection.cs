@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.Attributes;
+
 namespace NovaCore.Tenancy.Domain.Entities.TenantConnections;
 
 /// <summary>
@@ -14,6 +16,7 @@ public sealed class TenantConnection : AggregateRoot<Guid>, IAuditable
     /// <summary>Target technology.</summary>
     public DataProvider Provider { get; private set; }
     /// <summary>Encrypted connection string.</summary>
+    [AuditIgnore]
     public EncryptedValue Value { get; private set; } = null!;
 
     private TenantConnection()

@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.Attributes;
+
 namespace NovaCore.Tenancy.Domain.Entities.Services;
 
 /// <summary>
@@ -12,6 +14,7 @@ public sealed class ServiceConnectionTemplate : BaseEntity<Guid>, IAuditable
     /// <summary>Target technology.</summary>
     public DataProvider Provider { get; private set; }
     /// <summary>Encrypted template.</summary>
+    [AuditIgnore]
     public EncryptedValue Template { get; private set; } = null!;
 
     private ServiceConnectionTemplate()

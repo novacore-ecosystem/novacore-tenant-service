@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.Attributes;
+
 namespace NovaCore.Tenancy.Domain.Entities.TenantSettings;
 
 /// <summary>
@@ -12,6 +14,7 @@ public sealed class TenantSetting : AggregateRoot<Guid>, IAuditable
     /// <summary>Setting key.</summary>
     public SettingKey Key { get; private set; } = null!;
     /// <summary>Plain value, or cipher text when secret.</summary>
+    [AuditIgnore]
     public string Value { get; private set; } = string.Empty;
     /// <summary>Whether the value is encrypted.</summary>
     public bool IsSecret { get; private set; }

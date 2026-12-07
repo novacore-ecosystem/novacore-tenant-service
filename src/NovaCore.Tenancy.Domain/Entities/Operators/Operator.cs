@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.Attributes;
+
 namespace NovaCore.Tenancy.Domain.Entities.Operators;
 
 /// <summary>
@@ -13,6 +15,7 @@ public sealed class Operator : AggregateRoot<Guid>, IAuditable
     /// <summary>Contact address.</summary>
     public Email Email { get; private set; } = null!;
     /// <summary>Hashed password.</summary>
+    [AuditIgnore]
     public string PasswordHash { get; private set; } = string.Empty;
     /// <summary>Whether the operator has every permission.</summary>
     public bool IsRoot { get; private set; }
