@@ -9,4 +9,7 @@
     <Project Path="src/NovaCore.Tenancy.Infrastructure/NovaCore.Tenancy.Infrastructure.csproj" />
     <Project Path="src/NovaCore.Tenancy.Persistence/NovaCore.Tenancy.Persistence.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NovaCore.Tenancy.UnitTests/NovaCore.Tenancy.UnitTests.csproj" />
+  </Folder>
 </Solution>
