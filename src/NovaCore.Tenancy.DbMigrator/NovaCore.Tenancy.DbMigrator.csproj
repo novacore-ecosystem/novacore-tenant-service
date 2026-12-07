@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Tenancy.Persistence\NovaCore.Tenancy.Persistence.csproj" />
+    <ProjectReference Include="..\NovaCore.Tenancy.Infrastructure\NovaCore.Tenancy.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Migration" />
+    <PackageReference Include="NovaCore.BuildingBlock.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

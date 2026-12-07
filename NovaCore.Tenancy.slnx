@@ -3,6 +3,7 @@
     <Project Path="src/NovaCore.Tenancy.API/NovaCore.Tenancy.API.csproj" />
     <Project Path="src/NovaCore.Tenancy.Application/NovaCore.Tenancy.Application.csproj" />
     <Project Path="src/NovaCore.Tenancy.Contracts/NovaCore.Tenancy.Contracts.csproj" />
+    <Project Path="src/NovaCore.Tenancy.DbMigrator/NovaCore.Tenancy.DbMigrator.csproj" />
     <Project Path="src/NovaCore.Tenancy.Domain/NovaCore.Tenancy.Domain.csproj" />
     <Project Path="src/NovaCore.Tenancy.Infrastructure/NovaCore.Tenancy.Infrastructure.csproj" />
     <Project Path="src/NovaCore.Tenancy.Persistence/NovaCore.Tenancy.Persistence.csproj" />
