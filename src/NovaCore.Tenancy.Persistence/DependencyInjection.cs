@@ -11,7 +11,6 @@ using NovaCore.BuildingBlock.Persistence.Ef.Outbox;
 using NovaCore.BuildingBlock.Persistence.Repository;
 using NovaCore.Tenancy.Persistence.Engine;
 using NovaCore.Tenancy.Persistence.Engine.UnitOfWork;
-using NovaCore.Tenancy.Persistence.Reliability.Outbox;
 
 using Npgsql;
 
@@ -102,7 +101,7 @@ public static class DependencyInjection
     private static IServiceCollection AddOutbox(this IServiceCollection services)
     {
         services.AddEfOutboxStore<TenancyDbContext>();
-        services.AddScoped<IOutboxStore>(provider => new OutboxStore(
+        services.AddScoped<IOutboxStore>(provider => new NovaCore.BuildingBlock.Persistence.Outbox.IntegrationOutboxStore(
             provider.GetRequiredService<NovaCore.BuildingBlock.Persistence.Outbox.IOutboxStore>(),
             _outboxServiceName));
 

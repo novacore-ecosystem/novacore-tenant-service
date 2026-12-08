@@ -1,15 +1,15 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
+using NovaCore.BuildingBlock.Caching.Redis.DependencyInjection;
 using NovaCore.BuildingBlock.Infrastructure.Audit;
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
+using NovaCore.BuildingBlock.Infrastructure.Messaging;
 using NovaCore.BuildingBlock.Messaging.Kafka.Extensions;
 using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Tenancy.Application.Abstractions.Caching;
 using NovaCore.Tenancy.Application.Abstractions.Security;
-using NovaCore.Tenancy.Contracts.Security;
 using NovaCore.Tenancy.Infrastructure.Caching;
-using NovaCore.Tenancy.Infrastructure.Messaging;
 using NovaCore.Tenancy.Infrastructure.Security.Encryption;
 using NovaCore.Tenancy.Infrastructure.Security.Jwt;
 using NovaCore.Tenancy.Infrastructure.Security.Passwords;
@@ -32,13 +32,14 @@ public static class DependencyInjection
     {
         services
             .AddAppLogger()
-            .AddRedisCache(configuration)
+            .AddRedisCache(configuration["Cache:ConnectionString"]
+                ?? throw new InvalidOperationException("Cache:ConnectionString is not configured."))
             .AddSecurity(configuration)
             .AddTokenIssuing(configuration)
             .AddConfigurationCache(configuration)
             .AddHttpAuditMetadataProvider("Tenancy")
             .AddKafkaMessaging(configuration, _serviceName)
-            .AddOutboxRelay(configuration);
+            .AddOutboxInfrastructure(configuration);
 
         return services;
     }
@@ -76,7 +77,7 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
+        services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.Section));
         services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
 
         return services;

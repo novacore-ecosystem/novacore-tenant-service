@@ -50,7 +50,7 @@ services.AddTenantCatalogClient(configuration); // after the distributed cache; 
 | `TenantCatalog__DistributionKey` | Same value as `Encryption__DistributionKey` |
 | `TenantCatalog__ConnectionName` | Which connection is the service database (`default`) |
 
-The consumer must use the same Redis as this service.
+The consumer must use the same Redis as this service, with no cache key prefix (or the identical one), otherwise every lookup goes to gRPC.
 
 
 ## Architecture
@@ -100,6 +100,7 @@ tests/
    | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens |
    | `Encryption__ActiveKeyId`, `Encryption__Keys__<id>` | AES-256 keys (base64) for stored secrets |
    | `ServiceAccess__ApiKey` | Shared key for service-to-service gRPC calls |
+   | `Cors__AllowedOrigins__0` | Browser origins allowed to call the REST API (none by default) |
    | `Encryption__DistributionKey` | AES-256 key (base64) for secrets sent to services |
    | `ASPNETCORE_HTTP_PORT`, `ASPNETCORE_GRPC_PORT` | Listening ports (`8080`, `5002`) |
    | `Seeders__Services__Items` | Services and default connections to register |

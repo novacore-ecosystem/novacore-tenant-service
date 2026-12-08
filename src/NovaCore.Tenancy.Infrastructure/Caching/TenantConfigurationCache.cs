@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-using NovaCore.BuildingBlock.Application.Abstractions.Services;
+using NovaCore.BuildingBlock.Caching;
 using NovaCore.Tenancy.Application.Abstractions.Caching;
 using NovaCore.Tenancy.Contracts.Configuration;
 

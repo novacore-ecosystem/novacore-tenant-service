@@ -5,15 +5,15 @@ using Grpc.Net.ClientFactory;
 
 using Microsoft.Extensions.Options;
 
-using NovaCore.BuildingBlock.Application.Abstractions.Services;
+using NovaCore.BuildingBlock.Caching;
 using NovaCore.BuildingBlock.MultiTenancy;
+using NovaCore.BuildingBlock.SharedKernel.Constants;
+using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Tenancy.Contracts.Configuration;
 using NovaCore.Tenancy.Contracts.Grpc;
-using NovaCore.Tenancy.Contracts.Security;
 
 namespace NovaCore.Tenancy.Client;
 
-// TEMP-BB: move to NovaCore.BuildingBlock.MultiTenancy (remote catalog)
 /// <summary>
 /// Reads configuration from the shared cache and asks the catalog on a miss.
 /// </summary>
@@ -143,7 +143,7 @@ public sealed class TenantDocumentReader(
     /// Builds the headers of a call.
     /// </summary>
     /// <returns>The headers</returns>
-    private Metadata CreateHeaders() => new() { { ServiceAccessHeaders.ApiKey, settings.Value.ApiKey } };
+    private Metadata CreateHeaders() => new() { { HeaderKeyConstant.ServiceKey, settings.Value.ApiKey } };
 
     /// <summary>
     /// Maps a reply to the cached form.

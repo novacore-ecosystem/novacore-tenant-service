@@ -7,6 +7,7 @@
   <ItemGroup>
     <PackageReference Include="Grpc.Net.ClientFactory" />
     <PackageReference Include="NovaCore.BuildingBlock.Application" />
+    <PackageReference Include="NovaCore.BuildingBlock.Caching" />
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy" />
   </ItemGroup>
 

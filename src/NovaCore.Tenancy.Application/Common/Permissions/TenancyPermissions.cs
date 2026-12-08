@@ -1,6 +1,5 @@
 namespace NovaCore.Tenancy.Application.Common.Permissions;
 
-// TEMP-BB: publish through the permission catalog of NovaCore.BuildingBlock.SharedKernel
 /// <summary>
 /// Permission keys of this service.
 /// </summary>

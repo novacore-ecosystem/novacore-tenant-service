@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 
+using NovaCore.BuildingBlock.Caching.Redis.Tracing;
 using NovaCore.BuildingBlock.Infrastructure.Observability;
 using NovaCore.BuildingBlock.Messaging.Kafka.Tracing;
 using NovaCore.BuildingBlock.Observability.Logging;
 using NovaCore.BuildingBlock.Observability.Tracing;
-using NovaCore.BuildingBlock.Web.Extensions;
+using NovaCore.BuildingBlock.Vault;
 using NovaCore.Tenancy.API;
 using NovaCore.Tenancy.Application;
 using NovaCore.Tenancy.Infrastructure;
@@ -36,7 +37,8 @@ builder.Services
     .AddOpenTelemetryObservability(builder.Configuration, "tenancy-api", tracing => tracing
         .AddPersistenceTracing()
         .AddKafkaMessagingTracing()
-        .AddInfrastructureTracing());
+        .AddInfrastructureTracing()
+        .AddRedisCacheTracing());
 
 var app = builder.Build();
 

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
 
 using NovaCore.Tenancy.Application.Abstractions.Security;
-using NovaCore.Tenancy.Contracts.Security;
+using NovaCore.BuildingBlock.SharedKernel.Security;
 
 namespace NovaCore.Tenancy.Infrastructure.Security.Encryption;
 

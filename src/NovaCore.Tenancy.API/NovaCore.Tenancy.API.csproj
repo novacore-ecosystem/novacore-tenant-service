@@ -12,6 +12,7 @@
     <PackageReference Include="NovaCore.BuildingBlock.Grpc" />
     <PackageReference Include="NovaCore.BuildingBlock.Observability" />
     <PackageReference Include="NovaCore.BuildingBlock.Web" />
+    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
   </ItemGroup>
 
 </Project>

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Migration.Extensions;
-using NovaCore.BuildingBlock.Web.Extensions;
+using NovaCore.BuildingBlock.Vault;
 using NovaCore.Tenancy.Infrastructure;
 using NovaCore.Tenancy.Persistence;
 using NovaCore.Tenancy.Persistence.Engine;
@@ -29,7 +29,6 @@ public static class ConfigurationEngine
             .AddJsonFile($"appsettings.{environmentName}.json", optional: true, reloadOnChange: false)
             .AddEnvironmentVariables();
 
-        // TEMP-BB: move the Vault loader out of NovaCore.BuildingBlock.Web so console hosts skip the web package
         await builder.AddVaultSecretsAsync();
 
         return builder.Build();

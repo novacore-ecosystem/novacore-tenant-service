@@ -6,4 +6,4 @@ global using NovaCore.BuildingBlock.Application.Abstractions.Outbox;
 global using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 global using NovaCore.BuildingBlock.Application.Abstractions.Services;
 global using NovaCore.BuildingBlock.Application.Exceptions;
-global using NovaCore.BuildingBlock.Contract.Events.Tenant;
+global using NovaCore.BuildingBlock.Contract.Accounts.Events;

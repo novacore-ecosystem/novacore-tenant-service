@@ -5,6 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Caching.Redis" />
     <PackageReference Include="NovaCore.BuildingBlock.Infrastructure" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Kafka" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />

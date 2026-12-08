@@ -11,7 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="NovaCore.BuildingBlock.Migration" />
-    <PackageReference Include="NovaCore.BuildingBlock.Web" />
+    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
   </ItemGroup>
 
   <ItemGroup>

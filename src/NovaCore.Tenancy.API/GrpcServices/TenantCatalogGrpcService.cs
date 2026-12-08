@@ -1,7 +1,5 @@
 using Grpc.Core;
 
-using NovaCore.BuildingBlock.Application.Exceptions;
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Tenancy.Application.Features.Configurations.Queries.GetTenantConfiguration;
 using NovaCore.Tenancy.Application.Features.Configurations.Queries.ListTenantConfigurations;
 using NovaCore.Tenancy.Contracts.Configuration;
@@ -21,7 +19,7 @@ public sealed class TenantCatalogGrpcService(ISender sender) : TenantCatalog.Ten
             tenantId,
             request.TenantCode);
 
-        var document = await SendAsync(query, context.CancellationToken);
+        var document = await sender.Send(query, context.CancellationToken);
 
         return ToReply(document);
     }
@@ -31,36 +29,12 @@ public sealed class TenantCatalogGrpcService(ISender sender) : TenantCatalog.Ten
         ServerCallContext context)
     {
         var query = new ListTenantConfigurationsQuery(request.ServiceCode);
-        var documents = await SendAsync(query, context.CancellationToken);
+        var documents = await sender.Send(query, context.CancellationToken);
 
         var reply = new ListTenantConfigurationsReply();
         reply.Tenants.AddRange(documents.Select(ToReply));
 
         return reply;
-    }
-
-    /// <summary>
-    /// Dispatches a request, translating expected failures to gRPC statuses.
-    /// </summary>
-    /// <param name="request">Application request</param>
-    /// <returns>The response</returns>
-    private async Task<TResponse> SendAsync<TResponse>(
-        IRequest<TResponse> request,
-        CancellationToken ct = default)
-    {
-        // TEMP-BB: move to NovaCore.BuildingBlock.Grpc, its error interceptor reports these as internal errors
-        try
-        {
-            return await sender.Send(request, ct);
-        }
-        catch (NotFoundException ex)
-        {
-            throw new RpcException(new Status(StatusCode.NotFound, ex.Message));
-        }
-        catch (DomainException ex)
-        {
-            throw new RpcException(new Status(StatusCode.InvalidArgument, ex.Message));
-        }
     }
 
     /// <summary>

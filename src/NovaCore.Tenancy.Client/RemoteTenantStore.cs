@@ -5,7 +5,6 @@ using NovaCore.Tenancy.Contracts.Configuration;
 
 namespace NovaCore.Tenancy.Client;
 
-// TEMP-BB: move to NovaCore.BuildingBlock.MultiTenancy (remote catalog)
 /// <summary>
 /// Tenant store backed by the central catalog.
 /// </summary>

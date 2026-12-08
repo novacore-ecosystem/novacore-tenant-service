@@ -56,7 +56,6 @@ public sealed class JwtAccessTokenIssuer(IOptions<JwtSettings> options) : IAcces
 
         if (!account.IsRoot) return claims;
 
-        claims.Add(new(ClaimTypes.Role, AppRoleConstant.Root));
         claims.Add(new(AppClaimTypes.IsRoot, bool.TrueString));
         claims.Add(new(AppClaimTypes.Permission, Permissions.Root));
 
