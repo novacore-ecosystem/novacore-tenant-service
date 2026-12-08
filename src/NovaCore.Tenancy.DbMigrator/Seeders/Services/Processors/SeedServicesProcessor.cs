@@ -6,7 +6,7 @@ using NovaCore.Tenancy.Domain.Entities.Services;
 using NovaCore.Tenancy.Domain.ValueObjects;
 using NovaCore.Tenancy.Persistence.Engine;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors;
 
 /// <summary>
 /// Registers configured services and their default connections.
@@ -18,7 +18,7 @@ public sealed class SeedServicesProcessor(
     TenancyDbContext dbContext,
     ISecretProtector secretProtector) : ProcessorBase<SeedServicesOptions>
 {
-    public override string Name => TenancySeederKeys.SeedServices;
+    public override string Name => ServiceSeederKeys.SeedServices;
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {

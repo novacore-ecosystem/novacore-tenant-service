@@ -1,7 +1,7 @@
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Enums;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors;
 
 public sealed class SeedServicesOptions : ProcessorOptions
 {

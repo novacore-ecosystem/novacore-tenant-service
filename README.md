@@ -102,10 +102,10 @@ tests/
    | `Cors__AllowedOrigins__0` | Browser origins allowed to call the REST API (none by default) |
    | `Encryption__DistributionKey` | AES-256 key (base64) for secrets sent to services |
    | `ASPNETCORE_HTTP_PORT`, `ASPNETCORE_GRPC_PORT` | Listening ports (`8080`, `5002`) |
-   | `Seeders__tenancy__processors__seedServices__Items` | Services and default connections to register |
-   | `Seeders__tenancy__processors__seedRootOperator__Username` (and `Email`, `Password`) | First operator, seeded by the migrator |
+   | `Seeders__services__processors__seedServices__Items` | Services and default connections to register |
+   | `Seeders__operators__processors__seedRootOperator__Username` (and `Email`, `Password`) | First operator, seeded by the migrator |
 
-4. Create the first EF Core migration, then run the migrator and the API. Seeding is off unless enabled (`Seeders__tenancy__Enabled` and each processor's `Enabled`):
+4. Create the first EF Core migration, then run the migrator and the API. Seeding is off unless enabled (`Seeders__operators__Enabled`, `Seeders__services__Enabled` and each processor's `Enabled`):
 
    ```bash
    dotnet ef migrations add Initial -p src/NovaCore.Tenancy.Persistence -s src/NovaCore.Tenancy.Persistence -o Storage/Migrations

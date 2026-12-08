@@ -3,32 +3,28 @@ using Microsoft.Extensions.Logging;
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
-using NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
+using NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors;
 using NovaCore.Tenancy.Persistence.Engine;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators;
 
 /// <summary>
-/// Seeds the tenancy database.
+/// Seeds accounts that administer this service.
 /// </summary>
-public sealed class TenancySeeder(
+public sealed class OperatorSeeder(
     TenancyDbContext dbContext,
     IPasswordService passwordService,
-    ISecretProtector secretProtector,
     ILoggerFactory loggerFactory) : SeederBase<SeederOptions>
 {
-    public override string Name => TenancySeederKeys.Name;
+    public override string Name => OperatorSeederKeys.Name;
 
     protected override async Task SeedAsync(
         SeedExecution execution,
         CancellationToken ct)
-    {
-        await RunProcessorAsync(
+        => await RunProcessorAsync(
             new SeedRootOperatorProcessor(
                 dbContext,
                 passwordService,
                 loggerFactory.CreateLogger<SeedRootOperatorProcessor>()),
             ct);
-        await RunProcessorAsync(new SeedServicesProcessor(dbContext, secretProtector), ct);
-    }
 }

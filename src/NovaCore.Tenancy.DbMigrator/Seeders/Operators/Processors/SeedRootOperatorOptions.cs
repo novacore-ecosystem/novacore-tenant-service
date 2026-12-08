@@ -1,6 +1,6 @@
 using NovaCore.BuildingBlock.Migration.Processors;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors;
 
 public sealed class SeedRootOperatorOptions : ProcessorOptions
 {

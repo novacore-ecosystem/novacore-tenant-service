@@ -7,7 +7,7 @@ using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Entities.Operators;
 using NovaCore.Tenancy.Persistence.Engine;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors;
 
 /// <summary>
 /// Creates the first operator; an existing one is left untouched.
@@ -17,7 +17,7 @@ public sealed class SeedRootOperatorProcessor(
     IPasswordService passwordService,
     ILogger<SeedRootOperatorProcessor> logger) : ProcessorBase<SeedRootOperatorOptions>
 {
-    public override string Name => TenancySeederKeys.SeedRootOperator;
+    public override string Name => OperatorSeederKeys.SeedRootOperator;
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {
