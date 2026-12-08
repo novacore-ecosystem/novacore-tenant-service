@@ -1,10 +1,9 @@
-namespace NovaCore.Tenancy.DbMigrator.Seeders;
+using NovaCore.BuildingBlock.Migration.Processors;
 
-public sealed class RootOperatorSettings
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
+
+public sealed class SeedRootOperatorOptions : ProcessorOptions
 {
-    /// <summary>Configuration section name.</summary>
-    public const string Section = "Root";
-
     /// <summary>Fixed id of the root operator.</summary>
     public Guid Id { get; set; }
     /// <summary>Sign-in name.</summary>

@@ -1,13 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 
-using NovaCore.BuildingBlock.Migration.Execution;
-using NovaCore.BuildingBlock.Migration.Seeders;
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
+using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Entities.Services;
 using NovaCore.Tenancy.Domain.ValueObjects;
 using NovaCore.Tenancy.Persistence.Engine;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
 
 /// <summary>
 /// Registers configured services and their default connections.
@@ -15,20 +14,13 @@ namespace NovaCore.Tenancy.DbMigrator.Seeders;
 /// <remarks>
 /// Only adds what is missing, so values changed later are kept.
 /// </remarks>
-public sealed class ServiceSeeder(
+public sealed class SeedServicesProcessor(
     TenancyDbContext dbContext,
-    ISecretProtector secretProtector) : SeederBase<ServiceSeederOptions>
+    ISecretProtector secretProtector) : ProcessorBase<SeedServicesOptions>
 {
-    /// <summary>Configuration name of the seeder.</summary>
-    public override string Name => "Services";
+    public override string Name => TenancySeederKeys.SeedServices;
 
-    /// <summary>
-    /// Adds missing services and templates.
-    /// </summary>
-    /// <param name="execution">Seeding run</param>
-    protected override async Task SeedAsync(
-        SeedExecution execution,
-        CancellationToken ct)
+    protected override async Task ProcessAsync(CancellationToken ct)
     {
         foreach (var seed in Options.Items)
         {

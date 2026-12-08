@@ -1,9 +1,9 @@
-using NovaCore.BuildingBlock.Migration.Seeders;
+using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Enums;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Tenancy.Processors;
 
-public sealed class ServiceSeederOptions : SeederOptions
+public sealed class SeedServicesOptions : ProcessorOptions
 {
     /// <summary>Services to register.</summary>
     public List<ServiceSeed> Items { get; set; } = [];

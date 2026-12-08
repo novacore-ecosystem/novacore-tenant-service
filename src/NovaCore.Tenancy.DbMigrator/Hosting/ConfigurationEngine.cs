@@ -1,13 +1,10 @@
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-using NovaCore.BuildingBlock.Migration.Extensions;
 using NovaCore.BuildingBlock.Vault;
 using NovaCore.Tenancy.Infrastructure;
 using NovaCore.Tenancy.Persistence;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.DbMigrator.Hosting;
 
@@ -38,28 +35,15 @@ public static class ConfigurationEngine
     /// Registers what migration and seeding need.
     /// </summary>
     /// <param name="configuration">Configuration</param>
-    /// <returns>The provider</returns>
-    public static ServiceProvider BuildServiceProvider(IConfiguration configuration)
+    /// <returns>The collection</returns>
+    public static IServiceCollection BuildServices(IConfiguration configuration)
     {
         var services = new ServiceCollection();
 
         services.AddLogging(logging => logging.AddConsole().SetMinimumLevel(LogLevel.Information));
         services.AddSecurity(configuration);
         services.AddPersistence(configuration);
-        services.AddMigration(
-            configuration,
-            workflow => workflow.OnBefore = (context, ct) => MigrateSchemaAsync(context.Services, ct),
-            typeof(ConfigurationEngine).Assembly);
 
-        return services.BuildServiceProvider();
+        return services;
     }
-
-    /// <summary>
-    /// Applies pending EF migrations.
-    /// </summary>
-    /// <param name="services">Scoped provider</param>
-    private static Task MigrateSchemaAsync(
-        IServiceProvider services,
-        CancellationToken ct = default)
-        => services.GetRequiredService<TenancyDbContext>().Database.MigrateAsync(ct);
 }
