@@ -36,22 +36,16 @@ Each service keeps its own host database connection in its own secret store, so 
 
 Secrets travel encrypted with a distribution key that consumers share; the storage keys never leave this service. Each consumer may also keep a short in-process copy (5 minutes by default).
 
-### Consumer setup
+### Consumer integration
 
-```csharp
-services.AddTenantCatalogClient(configuration); // after the distributed cache; do not call AddMultiTenancy again
-```
+A service implements this in its own infrastructure layer, using the shared contract packages:
 
-| Key | Purpose |
-|---|---|
-| `MultiTenancy__ServiceName` | Service code registered in this catalog |
-| `TenantCatalog__Url` | gRPC address, for example `http://tenant-service:5002` |
-| `TenantCatalog__ApiKey` | Same value as `ServiceAccess__ApiKey` |
-| `TenantCatalog__DistributionKey` | Same value as `Encryption__DistributionKey` |
-| `TenantCatalog__ConnectionName` | Which connection is the service database (`default`) |
+1. Read `TenantCacheKeys` from the Redis it shares with this service, ignoring a document older than the version marker. Never write these keys.
+2. On a miss, call `TenantGrpcService` with the `x-service-key` header (the value of `ServiceAccess__ApiKey`).
+3. Decrypt connections and secret settings with `SecretCipher` and the value of `Encryption__DistributionKey`.
+4. For a database per tenant, expose the result as an `ITenantStore` and register it with `UseTenantStore<T>()`.
 
-The consumer must use the same Redis as this service, with no cache key prefix (or the identical one), otherwise every lookup goes to gRPC.
-
+The shared Redis keys must have no prefix (or the identical one), otherwise every lookup goes to gRPC.
 
 ## Architecture
 
@@ -63,7 +57,6 @@ src/
   NovaCore.Tenancy.Application      use cases and contracts
   NovaCore.Tenancy.Persistence      EF Core, PostgreSQL
   NovaCore.Tenancy.Infrastructure   encryption, tokens, caching, messaging
-  NovaCore.Tenancy.Client           consumer-side configuration client
   NovaCore.Tenancy.API              REST and gRPC endpoints
   NovaCore.Tenancy.DbMigrator       schema migration and seeding
 tests/
