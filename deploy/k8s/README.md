@@ -18,13 +18,15 @@ overlays/<env>/   vault (where secrets are), api, migrator
 
 Path `secret/novacore/<env>/tenant-service` (KV v2). Keys use `__` for nesting. A Vault value overrides an environment variable of the same name.
 
+The reference is `appsettings.json` of the API and the migrator: every `{{name}}` value must be supplied, otherwise startup stops and lists the missing keys.
+
 | Key | Value |
 |---|---|
 | `ConnectionStrings__DefaultConnection` | PostgreSQL of this service |
 | `Cache__ConnectionString` | Redis shared with consumers |
 | `Kafka__BootstrapServers` | Brokers |
 | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
-| `Encryption__ActiveKeyId`, `Encryption__Keys__<id>`, `Encryption__DistributionKey` | Base64 32-byte keys (`openssl rand -base64 32`) |
+| `Encryption__Keys__v1`, `Encryption__DistributionKey` | Base64 32-byte keys (`openssl rand -base64 32`). To rotate, add `v2` and set `Encryption__ActiveKeyId` |
 | `ServiceAccess__ApiKey` | Key of service-to-service gRPC calls |
 | `Logging__Seq__Url`, `Observability__ApmServerUrl` | Log and trace collectors |
 | `Seeders__operators__processors__seedRootOperator__Username` / `Email` / `Password` | First operator |

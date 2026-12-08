@@ -82,7 +82,7 @@ tests/
    dotnet build NovaCore.Tenancy.slnx
    ```
 
-3. Provide configuration through Vault (`VAULT_ADDR`, `VAULT_TOKEN`, `VAULT_PATHS`) or environment variables:
+3. Provide configuration through Vault (`VAULT_ADDR`, `VAULT_TOKEN`, `VAULT_PATHS`) or environment variables. Each `{{name}}` value in `appsettings.json` must be supplied, otherwise startup stops and lists the keys:
 
    | Key | Purpose |
    |---|---|
