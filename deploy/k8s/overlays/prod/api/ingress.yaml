@@ -1,0 +1,28 @@
+# Only the REST routes are public; health, Swagger and gRPC stay inside the cluster
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tenant-service
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["tenants.prod.example.com"]
+      secretName: tenant-service-tls
+  rules:
+    - host: tenants.prod.example.com
+      http:
+        paths:
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: tenant-service
+                port:
+                  name: http
+          - path: /tenants
+            pathType: Prefix
+            backend:
+              service:
+                name: tenant-service
+                port:
+                  name: http

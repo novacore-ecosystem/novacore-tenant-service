@@ -113,6 +113,8 @@ docker build -f src/NovaCore.Tenancy.API/Dockerfile --secret id=nuget_token,env=
 docker build -f src/NovaCore.Tenancy.DbMigrator/Dockerfile --secret id=nuget_token,env=NUGET_TOKEN -t tenant-migrator .
 ```
 
+Kubernetes manifests and the release steps are in [deploy/k8s](deploy/k8s/README.md).
+
 ## Roadmap
 
 - Complete the management APIs for apps, services, connections and settings.
