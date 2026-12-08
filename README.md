@@ -23,7 +23,7 @@ An **app** is a front end that may call many services. A **service** is a back e
 
 ```
 request -> resolve tenant -> cache hit  -> use configuration
-                          -> cache miss -> gRPC: TenantCatalog -> cache -> use configuration
+                          -> cache miss -> gRPC: TenantGrpcService -> cache -> use configuration
 changes -> catalog drops the shared cache and publishes TenantVersionChanged
 ```
 
@@ -55,7 +55,7 @@ The consumer must use the same Redis as this service, with no cache key prefix (
 
 ## Architecture
 
-Clean Architecture with CQRS. Shared libraries are consumed as `NovaCore.BuildingBlock.*` NuGet packages.
+Clean Architecture with CQRS. Shared libraries are consumed as `NovaCore.BuildingBlock.*` NuGet packages. The gRPC contract, cache models and cache keys that other services share live in those packages too.
 
 ```
 src/
@@ -63,7 +63,6 @@ src/
   NovaCore.Tenancy.Application      use cases and contracts
   NovaCore.Tenancy.Persistence      EF Core, PostgreSQL
   NovaCore.Tenancy.Infrastructure   encryption, tokens, caching, messaging
-  NovaCore.Tenancy.Contracts        gRPC contracts shared with consumers
   NovaCore.Tenancy.Client           consumer-side configuration client
   NovaCore.Tenancy.API              REST and gRPC endpoints
   NovaCore.Tenancy.DbMigrator       schema migration and seeding

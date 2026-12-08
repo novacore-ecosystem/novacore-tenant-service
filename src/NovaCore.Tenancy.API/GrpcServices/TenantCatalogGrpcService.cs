@@ -2,12 +2,12 @@ using Grpc.Core;
 
 using NovaCore.Tenancy.Application.Features.Configurations.Queries.GetTenantConfiguration;
 using NovaCore.Tenancy.Application.Features.Configurations.Queries.ListTenantConfigurations;
-using NovaCore.Tenancy.Contracts.Configuration;
-using NovaCore.Tenancy.Contracts.Grpc;
+using NovaCore.BuildingBlock.Contract.Tenants.Cache;
+using NovaCore.BuildingBlock.Contract.Grpc.Tenants.V1;
 
 namespace NovaCore.Tenancy.API.GrpcServices;
 
-public sealed class TenantCatalogGrpcService(ISender sender) : TenantCatalog.TenantCatalogBase
+public sealed class TenantCatalogGrpcService(ISender sender) : TenantGrpcService.TenantGrpcServiceBase
 {
     public override async Task<TenantConfigurationReply> GetTenantConfiguration(
         GetTenantConfigurationRequest request,

@@ -6,7 +6,6 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.BuildingBlock.SharedKernel.Constants;
-using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Tenancy.Application.Abstractions.Security;
 using NovaCore.Tenancy.Domain.Entities.Operators;
 

@@ -6,7 +6,6 @@ WORKDIR /app
 COPY ["Directory.Build.props", "Directory.Packages.props", "global.json", "nuget.config", "./"]
 COPY ["src/NovaCore.Tenancy.API/NovaCore.Tenancy.API.csproj", "src/NovaCore.Tenancy.API/"]
 COPY ["src/NovaCore.Tenancy.Application/NovaCore.Tenancy.Application.csproj", "src/NovaCore.Tenancy.Application/"]
-COPY ["src/NovaCore.Tenancy.Contracts/NovaCore.Tenancy.Contracts.csproj", "src/NovaCore.Tenancy.Contracts/"]
 COPY ["src/NovaCore.Tenancy.Domain/NovaCore.Tenancy.Domain.csproj", "src/NovaCore.Tenancy.Domain/"]
 COPY ["src/NovaCore.Tenancy.Infrastructure/NovaCore.Tenancy.Infrastructure.csproj", "src/NovaCore.Tenancy.Infrastructure/"]
 COPY ["src/NovaCore.Tenancy.Persistence/NovaCore.Tenancy.Persistence.csproj", "src/NovaCore.Tenancy.Persistence/"]

@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using NovaCore.BuildingBlock.MultiTenancy;
-using NovaCore.Tenancy.Contracts.Grpc;
+using NovaCore.BuildingBlock.Contract.Grpc.Tenants.V1;
 
 namespace NovaCore.Tenancy.Client;
 
@@ -26,8 +26,8 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("TenantCatalog:Url is required.");
 
         services.Configure<TenantCatalogSettings>(section);
-        services.AddGrpcClient<TenantCatalog.TenantCatalogClient>(
-            nameof(TenantCatalog),
+        services.AddGrpcClient<TenantGrpcService.TenantGrpcServiceClient>(
+            nameof(TenantGrpcService),
             options => options.Address = new Uri(url));
 
         services.AddMultiTenancy(configuration);

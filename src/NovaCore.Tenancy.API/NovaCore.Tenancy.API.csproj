@@ -4,11 +4,11 @@
     <ProjectReference Include="..\NovaCore.Tenancy.Application\NovaCore.Tenancy.Application.csproj" />
     <ProjectReference Include="..\NovaCore.Tenancy.Infrastructure\NovaCore.Tenancy.Infrastructure.csproj" />
     <ProjectReference Include="..\NovaCore.Tenancy.Persistence\NovaCore.Tenancy.Persistence.csproj" />
-    <ProjectReference Include="..\NovaCore.Tenancy.Contracts\NovaCore.Tenancy.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Grpc.AspNetCore" />
+    <PackageReference Include="NovaCore.BuildingBlock.Contract.Grpc" />
     <PackageReference Include="NovaCore.BuildingBlock.Grpc" />
     <PackageReference Include="NovaCore.BuildingBlock.Observability" />
     <PackageReference Include="NovaCore.BuildingBlock.Web" />

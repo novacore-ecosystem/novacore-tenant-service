@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
-using NovaCore.Tenancy.Application.Abstractions.Security;
+using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Tenancy.Domain.Entities.Services;
 using NovaCore.Tenancy.Domain.ValueObjects;
 using NovaCore.Tenancy.Persistence.Engine;

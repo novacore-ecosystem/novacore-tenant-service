@@ -1,18 +1,19 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
+using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Caching.Redis.DependencyInjection;
 using NovaCore.BuildingBlock.Infrastructure.Audit;
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
+using NovaCore.BuildingBlock.Infrastructure.Security;
+using NovaCore.BuildingBlock.Infrastructure.Security.Encryption;
 using NovaCore.BuildingBlock.Infrastructure.Messaging;
 using NovaCore.BuildingBlock.Messaging.Kafka.Extensions;
-using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Tenancy.Application.Abstractions.Caching;
 using NovaCore.Tenancy.Application.Abstractions.Security;
 using NovaCore.Tenancy.Infrastructure.Caching;
 using NovaCore.Tenancy.Infrastructure.Security.Encryption;
 using NovaCore.Tenancy.Infrastructure.Security.Jwt;
-using NovaCore.Tenancy.Infrastructure.Security.Passwords;
 
 namespace NovaCore.Tenancy.Infrastructure;
 
@@ -61,8 +62,9 @@ public static class DependencyInjection
                 "Encryption needs ActiveKeyId, its entry in Keys and DistributionKey, as base64 256-bit keys.")
             .ValidateOnStart();
 
-        services.AddSingleton<ISecretProtector, SecretProtector>();
-        services.AddSingleton<IPasswordService, PasswordService>();
+        services.AddSingleton<ITenantSecretProtector, SecretProtector>();
+        services.AddSingleton<ISecretProtector>(provider => provider.GetRequiredService<ITenantSecretProtector>());
+        services.AddPasswordService();
 
         return services;
     }

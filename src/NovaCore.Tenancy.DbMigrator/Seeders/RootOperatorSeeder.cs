@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
-using NovaCore.Tenancy.Application.Abstractions.Security;
+using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Tenancy.Domain.Entities.Operators;
 using NovaCore.Tenancy.Persistence.Engine;
 

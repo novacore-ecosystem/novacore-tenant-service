@@ -1,6 +1,6 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Configurations;
 using NovaCore.Tenancy.Application.Features.Configurations.Common;
-using NovaCore.Tenancy.Contracts.Configuration;
+using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Configurations.Queries.ListTenantConfigurations;

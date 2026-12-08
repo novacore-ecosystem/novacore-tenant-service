@@ -1,12 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\NovaCore.Tenancy.Contracts\NovaCore.Tenancy.Contracts.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Grpc.Net.ClientFactory" />
+    <PackageReference Include="NovaCore.BuildingBlock.Contract" />
     <PackageReference Include="NovaCore.BuildingBlock.Application" />
+    <PackageReference Include="NovaCore.BuildingBlock.Contract.Grpc" />
+    <PackageReference Include="NovaCore.BuildingBlock.Infrastructure" />
     <PackageReference Include="NovaCore.BuildingBlock.Caching" />
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy" />
   </ItemGroup>

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.MultiTenancy;
-using NovaCore.Tenancy.Contracts.Configuration;
+using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 
 namespace NovaCore.Tenancy.Client;
 

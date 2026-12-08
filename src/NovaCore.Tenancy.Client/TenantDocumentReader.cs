@@ -6,11 +6,12 @@ using Grpc.Net.ClientFactory;
 using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.Caching;
+using NovaCore.BuildingBlock.Caching.Keys;
 using NovaCore.BuildingBlock.MultiTenancy;
 using NovaCore.BuildingBlock.SharedKernel.Constants;
-using NovaCore.BuildingBlock.SharedKernel.Security;
-using NovaCore.Tenancy.Contracts.Configuration;
-using NovaCore.Tenancy.Contracts.Grpc;
+using NovaCore.BuildingBlock.Infrastructure.Security.Encryption;
+using NovaCore.BuildingBlock.Contract.Tenants.Cache;
+using NovaCore.BuildingBlock.Contract.Grpc.Tenants.V1;
 
 namespace NovaCore.Tenancy.Client;
 
@@ -92,11 +93,11 @@ public sealed class TenantDocumentReader(
         CancellationToken ct = default)
     {
         var document = await cacheService.GetAsync<TenantConfigurationDocument>(
-            TenantCacheKeys.Configuration(multiTenancy.Value.ServiceName, tenantCode),
+            CacheKey.Build(TenantCacheKeys.Configuration, multiTenancy.Value.ServiceName, tenantCode),
             ct);
         if (document is null) return null;
 
-        var version = await cacheService.GetAsync<int?>(TenantCacheKeys.Version(tenantCode), ct);
+        var version = await cacheService.GetAsync<int?>(CacheKey.Build(TenantCacheKeys.Version, tenantCode), ct);
         if (document.Version < version) return null;
 
         _codes[document.TenantId] = document.TenantCode;
@@ -136,8 +137,8 @@ public sealed class TenantDocumentReader(
     /// Creates a client over a managed channel.
     /// </summary>
     /// <returns>The client</returns>
-    private TenantCatalog.TenantCatalogClient CreateClient()
-        => clientFactory.CreateClient<TenantCatalog.TenantCatalogClient>(nameof(TenantCatalog));
+    private TenantGrpcService.TenantGrpcServiceClient CreateClient()
+        => clientFactory.CreateClient<TenantGrpcService.TenantGrpcServiceClient>(nameof(TenantGrpcService));
 
     /// <summary>
     /// Builds the headers of a call.

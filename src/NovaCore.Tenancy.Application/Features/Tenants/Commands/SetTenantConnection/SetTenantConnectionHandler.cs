@@ -1,7 +1,7 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Services;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
-using NovaCore.Tenancy.Application.Abstractions.Security;
+using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Tenancy.Application.Features.Tenants.Common;
 using NovaCore.Tenancy.Domain.ValueObjects;
 

@@ -1,6 +1,6 @@
 using NovaCore.Tenancy.Application.Abstractions.Security;
 using NovaCore.Tenancy.Application.Features.Configurations.DTOs;
-using NovaCore.Tenancy.Contracts.Configuration;
+using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 
 namespace NovaCore.Tenancy.Application.Features.Configurations.Common;
 
@@ -10,7 +10,7 @@ namespace NovaCore.Tenancy.Application.Features.Configurations.Common;
 /// <remarks>
 /// A tenant connection wins over the service template of the same name; a service setting wins over a global one.
 /// </remarks>
-public sealed class TenantConfigurationBuilder(ISecretProtector secretProtector)
+public sealed class TenantConfigurationBuilder(ITenantSecretProtector secretProtector)
 {
     private const string _tenantPlaceholder = "{tenantKey}";
     private const string _servicePlaceholder = "{serviceKey}";

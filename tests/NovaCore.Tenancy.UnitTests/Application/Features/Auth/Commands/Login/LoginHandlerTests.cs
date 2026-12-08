@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Operators;
 using NovaCore.Tenancy.Application.Abstractions.Security;

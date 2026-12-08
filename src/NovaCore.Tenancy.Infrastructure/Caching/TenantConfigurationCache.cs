@@ -1,8 +1,9 @@
 using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.Caching;
+using NovaCore.BuildingBlock.Caching.Keys;
 using NovaCore.Tenancy.Application.Abstractions.Caching;
-using NovaCore.Tenancy.Contracts.Configuration;
+using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 
 namespace NovaCore.Tenancy.Infrastructure.Caching;
 
@@ -24,11 +25,11 @@ public sealed class TenantConfigurationCache(
         CancellationToken ct = default)
     {
         var document = await cacheService.GetAsync<TenantConfigurationDocument>(
-            TenantCacheKeys.Configuration(serviceCode, tenantCode),
+            CacheKey.Build(TenantCacheKeys.Configuration, serviceCode, tenantCode),
             ct);
         if (document is null) return null;
 
-        var version = await cacheService.GetAsync<int?>(TenantCacheKeys.Version(tenantCode), ct);
+        var version = await cacheService.GetAsync<int?>(CacheKey.Build(TenantCacheKeys.Version, tenantCode), ct);
 
         return document.Version < version ? null : document;
     }
@@ -38,7 +39,7 @@ public sealed class TenantConfigurationCache(
         TenantConfigurationDocument document,
         CancellationToken ct = default)
         => cacheService.SetAsync(
-            TenantCacheKeys.Configuration(serviceCode, document.TenantCode),
+            CacheKey.Build(TenantCacheKeys.Configuration, serviceCode, document.TenantCode),
             document,
             _ttl,
             ct);
@@ -49,10 +50,10 @@ public sealed class TenantConfigurationCache(
         CancellationToken ct = default)
     {
         await cacheService.SetAsync(
-            TenantCacheKeys.Version(tenantCode),
+            CacheKey.Build(TenantCacheKeys.Version, tenantCode),
             version,
             _ttl,
             ct);
-        await cacheService.RemoveByPatternAsync(TenantCacheKeys.ConfigurationPattern(tenantCode), ct);
+        await cacheService.RemoveByPatternAsync(CacheKey.Build(TenantCacheKeys.ConfigurationPattern, tenantCode), ct);
     }
 }
