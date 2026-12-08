@@ -18,5 +18,8 @@ public sealed class ServiceSeeder(
     protected override async Task SeedAsync(
         SeedExecution execution,
         CancellationToken ct)
-        => await RunProcessorAsync(new SeedServicesProcessor(dbContext, secretProtector), ct);
+    {
+        // Register services and their default connections
+        await RunProcessorAsync(new SeedServicesProcessor(dbContext, secretProtector), ct);
+    }
 }

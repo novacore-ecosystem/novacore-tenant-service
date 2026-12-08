@@ -21,10 +21,13 @@ public sealed class OperatorSeeder(
     protected override async Task SeedAsync(
         SeedExecution execution,
         CancellationToken ct)
-        => await RunProcessorAsync(
+    {
+        // Create the root operator
+        await RunProcessorAsync(
             new SeedRootOperatorProcessor(
                 dbContext,
                 passwordService,
                 loggerFactory.CreateLogger<SeedRootOperatorProcessor>()),
             ct);
+    }
 }
