@@ -6,7 +6,7 @@ using NovaCore.Tenancy.Domain.Entities.Services;
 using NovaCore.Tenancy.Domain.ValueObjects;
 using NovaCore.Tenancy.Persistence.Engine;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
 
 /// <summary>
 /// Registers configured services and their default connections.

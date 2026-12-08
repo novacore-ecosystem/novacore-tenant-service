@@ -7,7 +7,7 @@ using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Entities.Operators;
 using NovaCore.Tenancy.Persistence.Engine;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator;
 
 /// <summary>
 /// Creates the first operator; an existing one is left untouched.

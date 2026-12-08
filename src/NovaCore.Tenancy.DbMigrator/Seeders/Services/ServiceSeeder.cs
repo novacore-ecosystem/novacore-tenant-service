@@ -1,7 +1,7 @@
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
-using NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors;
+using NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
 using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Services;
