@@ -98,6 +98,8 @@ tests/
    | `Seeders__services__processors__seedServices__Items` | Services and default connections to register |
    | `Seeders__operators__processors__seedRootOperator__Username` (and `Email`, `Password`) | First operator, seeded by the migrator |
 
+For personal local values, put them in `appsettings.secret.json` (or `appsettings.<Environment>.secret.json`) next to a project's `appsettings.json`. It is git-ignored and overrides the shared files; environment variables and Vault still override it. The migrator copies it to `bin/`, so rebuild clean after deleting it.
+
 4. Create the first EF Core migration, then run the migrator and the API. Seeding is off unless enabled (`Seeders__operators__Enabled`, `Seeders__services__Enabled` and each processor's `Enabled`):
 
    ```bash

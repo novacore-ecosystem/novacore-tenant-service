@@ -24,6 +24,9 @@ public static class ConfigurationEngine
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: true, reloadOnChange: false)
             .AddJsonFile($"appsettings.{environmentName}.json", optional: true, reloadOnChange: false)
+            // Personal settings win over the shared files
+            .AddJsonFile("appsettings.secret.json", optional: true, reloadOnChange: false)
+            .AddJsonFile($"appsettings.{environmentName}.secret.json", optional: true, reloadOnChange: false)
             .AddEnvironmentVariables();
 
         await builder.AddVaultSecretsAsync();

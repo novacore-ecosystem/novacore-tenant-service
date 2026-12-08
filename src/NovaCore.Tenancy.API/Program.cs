@@ -15,6 +15,13 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Personal settings win over the shared files; environment variables and then Vault still win over them
+builder.Configuration
+    .AddJsonFile("appsettings.secret.json", optional: true, reloadOnChange: false)
+    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.secret.json", optional: true, reloadOnChange: false)
+    .AddEnvironmentVariables()
+    .AddCommandLine(args);
+
 await builder.Configuration.AddVaultSecretsAsync();
 
 builder.Host.UseSerilog((context, config) => config.ConfigureAppLogging(context.Configuration, "tenancy-api"));
