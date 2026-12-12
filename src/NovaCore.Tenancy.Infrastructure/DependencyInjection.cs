@@ -42,6 +42,21 @@ public static class DependencyInjection
     }
 
     /// <summary>
+    /// Registers Kafka and the outbox so a tool outside the API can queue events.
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    public static IServiceCollection AddEventMessaging(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddMessaging(configuration, _serviceName);
+
+        return services;
+    }
+
+    /// <summary>
     /// Registers secret encryption and password hashing.
     /// </summary>
     /// <param name="services">Service collection</param>
