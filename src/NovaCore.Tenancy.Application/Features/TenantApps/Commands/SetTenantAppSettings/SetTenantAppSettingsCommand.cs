@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 using NovaCore.Tenancy.Domain.Settings;
 
 namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
@@ -5,4 +6,7 @@ namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantApp
 public sealed record SetTenantAppSettingsCommand(
     Guid Id,
     RegistrationSettings? Registration,
-    BrandingSettings? Branding) : ICommand;
+    BrandingSettings? Branding) : ICommand, IAffectsClientSettings
+{
+    public ClientSettingsScope Scope => new(ClientSettingsScopeKind.TenantApp, Id);
+}

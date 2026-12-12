@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 using NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 using NovaCore.Tenancy.Domain.ValueObjects;
 
@@ -14,5 +15,14 @@ public interface IBootstrapReadService
     Task<BootstrapLayerDto[]?> FindLayersAsync(
         ClientPublicKey clientKey,
         DateTime now,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Lists the public keys of the clients in a scope.
+    /// </summary>
+    /// <param name="scope">Clients to list</param>
+    /// <returns>A collection of keys</returns>
+    Task<string[]> ListClientKeysAsync(
+        ClientSettingsScope scope,
         CancellationToken ct = default);
 }

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
+using MediatR;
 
 using NovaCore.BuildingBlock.Application;
 using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
@@ -50,6 +51,8 @@ public static class DependencyInjection
         services.AddScoped<TenantChangePublisher>();
         services.AddScoped<TenantConfigurationBuilder>();
         services.AddScoped<AppBootstrapBuilder>();
+        services.AddScoped<ClientSettingsRefresher>();
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ClientSettingsRefreshBehavior<,>));
         services.TryAddSingleton(TimeProvider.System);
 
         return services;

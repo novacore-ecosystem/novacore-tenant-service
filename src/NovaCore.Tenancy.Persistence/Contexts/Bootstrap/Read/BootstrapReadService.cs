@@ -1,5 +1,6 @@
 using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Bootstrap;
+using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 using NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 using NovaCore.Tenancy.Domain.Entities.Bootstrap;
 using NovaCore.Tenancy.Domain.Enums;
@@ -28,6 +29,43 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
             .FirstOrDefaultAsync(x => x.PublicKey == clientKey, ct);
 
         return tenantAppClient is null ? null : await FindForTenantAppClientAsync(tenantAppClient, now, ct);
+    }
+
+    public async Task<string[]> ListClientKeysAsync(
+        ClientSettingsScope scope,
+        CancellationToken ct = default)
+    {
+        var appClients = dbContext.AppClients.AsNoTracking();
+        var tenantClients = dbContext.TenantAppClients.AsNoTracking();
+
+        var (appKeys, tenantKeys) = scope.Kind switch
+        {
+            ClientSettingsScopeKind.All => (appClients, tenantClients),
+            ClientSettingsScopeKind.App => (
+                appClients.Where(x => x.AppId == scope.Id),
+                tenantClients.Where(x => dbContext.TenantApps.Any(t => t.Id == x.TenantAppId && t.AppId == scope.Id))),
+            ClientSettingsScopeKind.TenantApp => (
+                appClients.Where(x => false),
+                tenantClients.Where(x => x.TenantAppId == scope.Id)),
+            ClientSettingsScopeKind.AppClient => (
+                appClients.Where(x => x.Id == scope.Id),
+                tenantClients.Where(x => false)),
+            _ => (
+                appClients.Where(x => false),
+                tenantClients.Where(x => x.Id == scope.Id))
+        };
+
+        var appValues = await appKeys
+            .Select(x => x.PublicKey)
+            .ToListAsync(ct);
+        var tenantValues = await tenantKeys
+            .Select(x => x.PublicKey)
+            .ToListAsync(ct);
+        var keys = appValues
+            .Concat(tenantValues)
+            .Select(x => x.Value);
+
+        return [.. keys];
     }
 
     /// <summary>
