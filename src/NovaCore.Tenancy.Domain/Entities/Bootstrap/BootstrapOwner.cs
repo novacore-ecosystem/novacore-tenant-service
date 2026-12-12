@@ -54,6 +54,25 @@ public abstract class BootstrapOwner<TResource> : AggregateRoot<Guid>, IAuditabl
     }
 
     /// <summary>
+    /// Changes the parts of a language that are given and keeps the others.
+    /// </summary>
+    /// <param name="languageCode">Language</param>
+    /// <param name="configurationJson">New configuration; null keeps the current one</param>
+    /// <param name="dictionaryJson">New dictionary; null keeps the current one</param>
+    public void PatchResource(
+        LanguageCode? languageCode,
+        string? configurationJson,
+        string? dictionaryJson)
+    {
+        var current = Resources.FirstOrDefault(r => r.LanguageCode == languageCode);
+
+        SetResource(
+            languageCode,
+            configurationJson ?? current?.ConfigurationJson ?? "{}",
+            dictionaryJson ?? current?.DictionaryJson ?? "{}");
+    }
+
+    /// <summary>
     /// Removes the content of a language.
     /// </summary>
     /// <param name="languageCode">Language</param>

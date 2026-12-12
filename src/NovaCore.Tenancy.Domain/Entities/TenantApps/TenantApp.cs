@@ -84,6 +84,31 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
     /// <param name="expiresAt">End of access</param>
     public void Renew(DateTime? expiresAt) => ExpiresAt = expiresAt;
 
+    /// <summary>
+    /// Moves the grant to a state and sets the end of access.
+    /// </summary>
+    /// <param name="status">Requested state</param>
+    /// <param name="expiresAt">End of access</param>
+    public void ChangeStatus(
+        TenantAppStatus status,
+        DateTime? expiresAt)
+    {
+        Renew(expiresAt);
+
+        switch (status)
+        {
+            case TenantAppStatus.Active:
+                Activate();
+                break;
+            case TenantAppStatus.Suspended:
+                Suspend();
+                break;
+            case TenantAppStatus.Revoked:
+                Revoke();
+                break;
+        }
+    }
+
     #endregion
 
     protected override TenantAppResource NewResource(LanguageCode? languageCode)
