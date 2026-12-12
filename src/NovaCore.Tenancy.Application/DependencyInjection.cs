@@ -1,6 +1,8 @@
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 
 using NovaCore.BuildingBlock.Application;
+using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 using NovaCore.Tenancy.Application.Features.Configurations.Common;
 using NovaCore.Tenancy.Application.Features.Tenants.Common;
 
@@ -47,6 +49,8 @@ public static class DependencyInjection
     {
         services.AddScoped<TenantChangePublisher>();
         services.AddScoped<TenantConfigurationBuilder>();
+        services.AddScoped<AppBootstrapBuilder>();
+        services.TryAddSingleton(TimeProvider.System);
 
         return services;
     }
