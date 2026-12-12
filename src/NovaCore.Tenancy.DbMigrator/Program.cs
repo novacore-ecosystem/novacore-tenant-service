@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-using NovaCore.BuildingBlock.Migration.Extensions;
+using NovaCore.BuildingBlock.Migration;
 using NovaCore.Tenancy.DbMigrator.Hosting;
 using NovaCore.Tenancy.Persistence.Engine;
 
@@ -11,7 +11,7 @@ var configuration = await ConfigurationEngine.BuildConfigurationAsync(environmen
 
 var services = ConfigurationEngine.BuildServices(configuration);
 services.AddMigration(
-    configuration,
+    new ConfigurationMigrationSettings(configuration),
     workflow => workflow.OnBefore = (context, ct) =>
         context.Services.GetRequiredService<TenancyDbContext>().Database.MigrateAsync(ct),
     typeof(Program).Assembly);

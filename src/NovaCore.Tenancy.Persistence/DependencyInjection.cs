@@ -1,13 +1,11 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-using NovaCore.BuildingBlock.Application.Abstractions.Outbox;
 using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 using NovaCore.BuildingBlock.Application.Extensions;
 using NovaCore.BuildingBlock.Persistence;
 using NovaCore.BuildingBlock.Persistence.Audit;
-using NovaCore.BuildingBlock.Persistence.Ef.DependencyInjection;
-using NovaCore.BuildingBlock.Persistence.Ef.Outbox;
+using NovaCore.BuildingBlock.Persistence.Ef.PostgreSql;
 using NovaCore.BuildingBlock.Persistence.Repository;
 using NovaCore.Tenancy.Persistence.Engine;
 using NovaCore.Tenancy.Persistence.Engine.UnitOfWork;
@@ -20,8 +18,6 @@ namespace NovaCore.Tenancy.Persistence;
 
 public static class DependencyInjection
 {
-    private const string _outboxServiceName = "tenancy-service";
-
     /// <summary>
     /// Registers database access.
     /// </summary>
@@ -37,7 +33,6 @@ public static class DependencyInjection
             .AddRepositories()
             .AddPersistenceServices()
             .AddUnitOfWork()
-            .AddOutbox()
             .AddAuditHierarchy();
 
         return services;
@@ -64,7 +59,7 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
 
-        services.AddPersistenceDbContext<TenancyDbContext>(connectionString);
+        services.AddPostgreSqlDbContext<TenancyDbContext>(connectionString);
 
         return services;
     }
@@ -92,21 +87,6 @@ public static class DependencyInjection
     /// <returns>The same collection</returns>
     private static IServiceCollection AddUnitOfWork(this IServiceCollection services)
         => services.AddScoped<IUnitOfWork, TenancyUnitOfWork>();
-
-    /// <summary>
-    /// Registers the outbox.
-    /// </summary>
-    /// <param name="services">Service collection</param>
-    /// <returns>The same collection</returns>
-    private static IServiceCollection AddOutbox(this IServiceCollection services)
-    {
-        services.AddEfOutboxStore<TenancyDbContext>();
-        services.AddScoped<IOutboxStore>(provider => new NovaCore.BuildingBlock.Persistence.Outbox.IntegrationOutboxStore(
-            provider.GetRequiredService<NovaCore.BuildingBlock.Persistence.Outbox.IOutboxStore>(),
-            _outboxServiceName));
-
-        return services;
-    }
 
     /// <summary>
     /// Declares how audit entries group their entities.

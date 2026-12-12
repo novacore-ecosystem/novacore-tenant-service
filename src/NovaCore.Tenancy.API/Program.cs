@@ -4,7 +4,11 @@ using NovaCore.BuildingBlock.Caching.Redis.Tracing;
 using NovaCore.BuildingBlock.Infrastructure.Observability;
 using NovaCore.BuildingBlock.Messaging.Kafka.Tracing;
 using NovaCore.BuildingBlock.Observability.Logging;
+using NovaCore.BuildingBlock.Observability.Logging.Configuration;
+using NovaCore.BuildingBlock.Observability.Logging.Seq;
+using NovaCore.BuildingBlock.Observability.Logging.Seq.Configuration;
 using NovaCore.BuildingBlock.Observability.Tracing;
+using NovaCore.BuildingBlock.Observability.Tracing.Configuration;
 using NovaCore.BuildingBlock.Vault;
 using NovaCore.Tenancy.API;
 using NovaCore.Tenancy.Application;
@@ -24,7 +28,9 @@ builder.Configuration
 
 await builder.Configuration.AddVaultSecretsAsync();
 
-builder.Host.UseSerilog((context, config) => config.ConfigureAppLogging(context.Configuration, "tenancy-api"));
+builder.Host.UseSerilog((context, config) => config
+    .ConfigureAppLogging("tenancy-api", context.Configuration.GetSection("Logging:App").Get<AppLoggingOptions>())
+    .WriteToSeq(context.Configuration.GetSection("Logging:Seq").Get<SeqLoggingOptions>() ?? new() { Enabled = false }));
 
 // REST and gRPC listen on separate ports because plaintext HTTP/2 cannot share one with HTTP/1.1
 builder.WebHost.ConfigureKestrel(options =>
@@ -41,7 +47,10 @@ builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration)
     .AddPresentation(builder.Configuration)
-    .AddOpenTelemetryObservability(builder.Configuration, "tenancy-api", tracing => tracing
+    .AddOtlpTracing(
+        "tenancy-api",
+        builder.Configuration.GetSection("Tracing").Get<TracingOptions>() ?? new() { Enabled = false },
+        tracing => tracing
         .AddPersistenceTracing()
         .AddKafkaMessagingTracing()
         .AddInfrastructureTracing()

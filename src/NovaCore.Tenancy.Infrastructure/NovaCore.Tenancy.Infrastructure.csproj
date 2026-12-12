@@ -8,6 +8,9 @@
     <PackageReference Include="NovaCore.BuildingBlock.Caching.Redis" />
     <PackageReference Include="NovaCore.BuildingBlock.Infrastructure" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Kafka" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Outbox" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
+    <PackageReference Include="MongoDB.Driver" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
   </ItemGroup>
 

@@ -3,13 +3,11 @@ using Microsoft.Extensions.DependencyInjection;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Caching.Redis.DependencyInjection;
-using NovaCore.BuildingBlock.Infrastructure.Audit;
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
 using NovaCore.BuildingBlock.Infrastructure.Security;
 using NovaCore.BuildingBlock.Infrastructure.Security.Encryption;
-using NovaCore.BuildingBlock.Infrastructure.Messaging;
-using NovaCore.BuildingBlock.Messaging.Kafka.Extensions;
 using NovaCore.Tenancy.Application.Abstractions.Caching;
+using NovaCore.Tenancy.Infrastructure.Messaging;
 using NovaCore.Tenancy.Application.Abstractions.Security;
 using NovaCore.Tenancy.Infrastructure.Caching;
 using NovaCore.Tenancy.Infrastructure.Security.Encryption;
@@ -38,9 +36,7 @@ public static class DependencyInjection
             .AddSecurity(configuration)
             .AddTokenIssuing(configuration)
             .AddConfigurationCache(configuration)
-            .AddHttpAuditMetadataProvider("Tenancy")
-            .AddKafkaMessaging(configuration, _serviceName)
-            .AddOutboxInfrastructure(configuration);
+            .AddMessaging(configuration, _serviceName);
 
         return services;
     }
@@ -79,7 +75,10 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.Section));
+        services.AddOptions<JwtSettings>()
+            .Bind(configuration.GetSection(JwtSettings.Section))
+            .Validate(HasSigningSettings, "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
+            .ValidateOnStart();
         services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
 
         return services;
@@ -100,6 +99,16 @@ public static class DependencyInjection
 
         return services;
     }
+
+    /// <summary>
+    /// Whether the signing settings are complete.
+    /// </summary>
+    /// <param name="settings">JWT settings</param>
+    /// <returns>True when complete</returns>
+    private static bool HasSigningSettings(JwtSettings settings)
+        => settings.SecretKey.Length >= 32
+            && !string.IsNullOrWhiteSpace(settings.Issuer)
+            && !string.IsNullOrWhiteSpace(settings.Audience);
 
     /// <summary>
     /// Whether every required key is present and usable.

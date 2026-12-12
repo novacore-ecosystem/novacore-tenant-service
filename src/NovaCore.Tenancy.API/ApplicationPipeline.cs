@@ -15,7 +15,7 @@ public static class ApplicationPipeline
     public static WebApplication UseApplication(this WebApplication app)
     {
         app.UseGlobalExceptionHandling();
-        app.UseSwaggerDocumentation(DependencyInjection.WebOptions.SwaggerUiTitle);
+        app.UseSwaggerDocumentation(DependencyInjection.SwaggerOptions.UiTitle);
         if (DependencyInjection.GetAllowedOrigins(app.Configuration).Length > 0)
             app.UseCorsPolicy(DependencyInjection.CorsPolicy);
 

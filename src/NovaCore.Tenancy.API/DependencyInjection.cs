@@ -1,18 +1,23 @@
+using System.Text;
 using System.Threading.RateLimiting;
 
+using Carter;
+
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.BuildingBlock.Grpc.Interceptors;
 using NovaCore.BuildingBlock.Grpc.Server;
-using NovaCore.BuildingBlock.Infrastructure.Security.Jwt;
-using NovaCore.BuildingBlock.Web;
-using NovaCore.BuildingBlock.Web.Carter;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.CurrentUser;
 using NovaCore.Tenancy.Infrastructure.Security.Jwt;
 using NovaCore.BuildingBlock.Web.ExceptionHandling;
 using NovaCore.BuildingBlock.Web.HealthChecks;
+using NovaCore.BuildingBlock.Web.Audit;
 using NovaCore.BuildingBlock.Web.Swagger;
+using NovaCore.BuildingBlock.Web.Swagger.Configuration;
 
 namespace NovaCore.Tenancy.API;
 
@@ -24,14 +29,14 @@ public static class DependencyInjection
     /// <summary>CORS policy of browser callers.</summary>
     internal const string CorsPolicy = "browser";
 
-    internal static readonly BuildingBlockWebOptions WebOptions = new()
+    internal static readonly SwaggerDocOptions SwaggerOptions = new()
     {
         ServiceTitle = "NovaCore Tenant Service",
         ServiceDescription = "Tenant catalog, app grants and tenant configuration API",
-        SwaggerRoutePrefix = "/api/tenancy",
+        RoutePrefix = "/api/tenancy",
         ContactUrl = "http://localhost:5100",
-        SwaggerUiTitle = "Tenant Service",
-        IncludeJwtBearerSwaggerAuth = true
+        UiTitle = "Tenant Service",
+        IncludeJwtBearerAuth = true
     };
 
     /// <summary>
@@ -47,11 +52,12 @@ public static class DependencyInjection
         services
             .AddExceptionHandling()
             .AddCurrentUser()
-            .AddOperatorAuthentication(configuration)
+            .AddOperatorAuthentication()
             .AddBuildingBlockAuthorization()
-            .AddSwaggerDocumentation(WebOptions)
+            .AddSwaggerDocumentation(SwaggerOptions)
+            .AddHttpAuditMetadataProvider("Tenancy")
             .AddCors(configuration)
-            .AddCarterModules(typeof(DependencyInjection))
+            .AddCarter(new DependencyContextAssemblyCatalog(typeof(DependencyInjection).Assembly))
             .AddHealthCheckServices()
             .AddLoginRateLimit()
             .AddServiceGrpc(configuration);
@@ -60,19 +66,24 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Validates operator tokens.
+    /// Validates operator tokens with the shared signing settings.
     /// </summary>
     /// <param name="services">Service collection</param>
-    /// <param name="configuration">Configuration</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddOperatorAuthentication(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    private static IServiceCollection AddOperatorAuthentication(this IServiceCollection services)
     {
-        var settings = configuration.GetSection(JwtSettings.Section).Get<JwtSettings>()
-            ?? throw new InvalidOperationException("Jwt is not configured.");
+        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+            .Configure<IOptions<JwtSettings>>((bearer, jwt) =>
+            {
+                var settings = jwt.Value;
 
-        services.AddJwtBearerAuthentication(settings);
+                bearer.TokenValidationParameters.IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SecretKey));
+                bearer.TokenValidationParameters.ValidIssuer = settings.Issuer;
+                bearer.TokenValidationParameters.ValidAudience = settings.Audience;
+                bearer.TokenValidationParameters.ValidateIssuerSigningKey = true;
+                bearer.TokenValidationParameters.ClockSkew = TimeSpan.Zero;
+            });
 
         return services;
     }
