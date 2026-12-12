@@ -32,7 +32,9 @@ public sealed class TenantCatalogGrpcService(ISender sender) : TenantGrpcService
         var documents = await sender.Send(query, context.CancellationToken);
 
         var reply = new ListTenantConfigurationsReply();
-        reply.Tenants.AddRange(documents.Select(ToReply));
+        var tenants = documents
+            .Select(ToReply);
+        reply.Tenants.AddRange(tenants);
 
         return reply;
     }
@@ -53,19 +55,23 @@ public sealed class TenantCatalogGrpcService(ISender sender) : TenantGrpcService
             Version = document.Version,
         };
 
-        reply.Connections.AddRange(document.Connections.Select(x => new ConnectionReply
-        {
-            Name = x.Name,
-            Provider = x.Provider,
-            EncryptedValue = x.EncryptedValue,
-        }));
+        var connections = document.Connections
+            .Select(x => new ConnectionReply
+            {
+                Name = x.Name,
+                Provider = x.Provider,
+                EncryptedValue = x.EncryptedValue,
+            });
+        reply.Connections.AddRange(connections);
 
-        reply.Settings.AddRange(document.Settings.Select(x => new SettingReply
-        {
-            Key = x.Key,
-            Value = x.Value,
-            IsSecret = x.IsSecret,
-        }));
+        var settings = document.Settings
+            .Select(x => new SettingReply
+            {
+                Key = x.Key,
+                Value = x.Value,
+                IsSecret = x.IsSecret,
+            });
+        reply.Settings.AddRange(settings);
 
         return reply;
     }

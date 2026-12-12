@@ -1,5 +1,4 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
-using NovaCore.Tenancy.Application.Features.Apps.Commands.RemoveAppResource;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.Apps;
@@ -32,22 +31,6 @@ public sealed class SetAppResourceEndpoint : ICarterModule
         .WithSummary("Tenancy_SetAppResource")
         .WithDisplayName("Set App Resource API")
         .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
-        .Produces<ApiResponse<Guid>>();
-
-        app.MapDelete("/apps/{id:guid}/resources", async (
-            [FromRoute] Guid id,
-            [FromQuery] string? language,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new RemoveAppResourceCommand(id, language);
-            await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Apps")
-        .RequirePermissions(TenancyPermissions.App.Manage)
-        .WithSummary("Tenancy_RemoveAppResource")
-        .WithDisplayName("Remove App Resource API")
         .Produces<ApiResponse<Guid>>();
     }
 }

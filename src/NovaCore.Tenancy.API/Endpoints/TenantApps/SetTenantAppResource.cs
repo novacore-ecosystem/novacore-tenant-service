@@ -1,0 +1,36 @@
+using NovaCore.Tenancy.Application.Common.Permissions;
+using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppResource;
+
+namespace NovaCore.Tenancy.API.Endpoints.TenantApps;
+
+public sealed record SetTenantAppResourceRequest(
+    string? ConfigurationJson,
+    string? DictionaryJson);
+
+public sealed class SetTenantAppResourceEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPut("/tenant-apps/{id:guid}/resources", async (
+            [FromRoute] Guid id,
+            [FromQuery] string? language,
+            [FromBody] SetTenantAppResourceRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetTenantAppResourceCommand(
+                id,
+                language,
+                request.ConfigurationJson,
+                request.DictionaryJson);
+            await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("TenantApps")
+        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .WithSummary("Tenancy_SetTenantAppResource")
+        .WithDisplayName("Set Tenant App Resource API")
+        .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
+        .Produces<ApiResponse<Guid>>();
+    }
+}
