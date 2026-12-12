@@ -58,7 +58,10 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
         await repository.UpdateAsync(
             id,
             query => query.Include(x => x.Resources),
-            app => app.PatchResource(language, configurationJson, dictionaryJson),
+            app => app.PatchResource(
+                language,
+                configurationJson,
+                dictionaryJson),
             ct);
     }
 

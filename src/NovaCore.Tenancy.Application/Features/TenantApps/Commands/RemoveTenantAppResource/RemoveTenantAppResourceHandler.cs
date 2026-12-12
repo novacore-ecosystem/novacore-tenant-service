@@ -17,7 +17,10 @@ public sealed class RemoveTenantAppResourceHandler(
 
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await tenantAppWriteService.RemoveResourceAsync(request.Id, language, ct);
+            await tenantAppWriteService.RemoveResourceAsync(
+                request.Id,
+                language,
+                ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);
     }

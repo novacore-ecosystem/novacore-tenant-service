@@ -38,7 +38,6 @@ public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAp
             .AsNoTracking()
             .Include(x => x.Resources)
             .FirstOrDefaultAsync(x => x.Id == id, ct);
-
         if (tenantApp is null) return null;
 
         var app = await dbContext.Apps.AsNoTracking().FirstAsync(x => x.Id == tenantApp.AppId, ct);

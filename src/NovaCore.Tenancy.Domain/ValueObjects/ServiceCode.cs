@@ -52,7 +52,6 @@ public sealed partial class ServiceCode : StringValueObject
             return ExceptionFactory.RequiredField("Service code cannot be empty.");
 
         var normalized = Normalize(value);
-
         if (normalized.Length > MaxLength)
             return ExceptionFactory.ValueTooLarge($"Service code cannot exceed {MaxLength} characters.");
 

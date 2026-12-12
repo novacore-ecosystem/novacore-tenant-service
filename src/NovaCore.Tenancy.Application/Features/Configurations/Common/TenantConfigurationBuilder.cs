@@ -52,8 +52,14 @@ public sealed class TenantConfigurationBuilder(ITenantSecretProtector secretProt
             .Select(x => ToDocument(
                 x,
                 secretProtector.Unprotect(x.CipherText)
-                    .Replace(_tenantPlaceholder, source.TenantCode, StringComparison.Ordinal)
-                    .Replace(_servicePlaceholder, serviceCode, StringComparison.Ordinal)));
+                    .Replace(
+                        _tenantPlaceholder,
+                        source.TenantCode,
+                        StringComparison.Ordinal)
+                    .Replace(
+                        _servicePlaceholder,
+                        serviceCode,
+                        StringComparison.Ordinal)));
 
         var fromOverrides = source.Overrides
             .Select(x => ToDocument(x, secretProtector.Unprotect(x.CipherText)));

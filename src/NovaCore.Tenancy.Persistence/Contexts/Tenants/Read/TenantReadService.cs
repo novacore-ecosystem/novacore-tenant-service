@@ -78,10 +78,16 @@ public sealed class TenantReadService(TenancyDbContext dbContext) : ITenantReadS
         var pattern = $"%{term.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";
 
         if (!TenantCode.IsValid(term))
-            return query.Where(x => EF.Functions.ILike(x.Name, pattern, "\\"));
+            return query.Where(x => EF.Functions.ILike(
+                x.Name,
+                pattern,
+                "\\"));
 
         var code = TenantCode.Create(term);
 
-        return query.Where(x => x.Code == code || EF.Functions.ILike(x.Name, pattern, "\\"));
+        return query.Where(x => x.Code == code || EF.Functions.ILike(
+            x.Name,
+            pattern,
+            "\\"));
     }
 }

@@ -20,7 +20,11 @@ public sealed class ClientSettingsCache(ICacheService cacheService) : IClientSet
         ClientSettingsDocument document,
         CancellationToken ct = default)
     {
-        await cacheService.SetAsync(CacheKey.Build(_keyFormat, clientKey), document, null, ct);
+        await cacheService.SetAsync(
+            CacheKey.Build(_keyFormat, clientKey),
+            document,
+            null,
+            ct);
     }
 
     public async Task RemoveAsync(

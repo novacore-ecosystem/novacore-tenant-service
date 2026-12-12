@@ -58,7 +58,10 @@ public sealed class AppBootstrapBuilder
 
         if (languageCode is null) yield break;
 
-        var specific = layer.Resources.FirstOrDefault(x => string.Equals(x.LanguageCode, languageCode, StringComparison.OrdinalIgnoreCase));
+        var specific = layer.Resources.FirstOrDefault(x => string.Equals(
+            x.LanguageCode,
+            languageCode,
+            StringComparison.OrdinalIgnoreCase));
         if (specific is not null) yield return specific;
     }
 

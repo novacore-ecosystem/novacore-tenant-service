@@ -19,16 +19,21 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
             .AsNoTracking()
             .Include(x => x.Resources)
             .FirstOrDefaultAsync(x => x.PublicKey == clientKey, ct);
-
         if (appClient is not null)
-            return await FindForAppClientAsync(appClient, now, ct);
+            return await FindForAppClientAsync(
+                appClient,
+                now,
+                ct);
 
         var tenantAppClient = await dbContext.TenantAppClients
             .AsNoTracking()
             .Include(x => x.Resources)
             .FirstOrDefaultAsync(x => x.PublicKey == clientKey, ct);
 
-        return tenantAppClient is null ? null : await FindForTenantAppClientAsync(tenantAppClient, now, ct);
+        return tenantAppClient is null ? null : await FindForTenantAppClientAsync(
+            tenantAppClient,
+            now,
+            ct);
     }
 
     public async Task<string[]> ListClientKeysAsync(
@@ -103,13 +108,11 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
             .AsNoTracking()
             .Include(x => x.Resources)
             .FirstOrDefaultAsync(x => x.Id == client.TenantAppId, ct);
-
         if (tenantApp is null || !tenantApp.IsUsable(now)) return null;
 
         var tenantActive = await dbContext.Tenants
             .AnyAsync(x => x.Id == tenantApp.TenantId && x.Status == TenantStatus.Active, ct);
         var app = await FindActiveAppAsync(tenantApp.AppId, ct);
-
         if (!tenantActive || app is null) return null;
 
         return [ToLayer(app), ToLayer(tenantApp), ToLayer(client)];

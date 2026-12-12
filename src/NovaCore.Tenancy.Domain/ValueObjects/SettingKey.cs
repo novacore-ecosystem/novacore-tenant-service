@@ -52,7 +52,6 @@ public sealed partial class SettingKey : StringValueObject
             return ExceptionFactory.RequiredField("Setting key cannot be empty.");
 
         var normalized = Normalize(value);
-
         if (normalized.Length > MaxLength)
             return ExceptionFactory.ValueTooLarge($"Setting key cannot exceed {MaxLength} characters.");
 

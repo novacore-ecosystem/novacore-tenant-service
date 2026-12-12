@@ -35,7 +35,10 @@ public sealed class AppClient : ClientBase<AppClientResource>
             Id = Guid.CreateVersion7(),
             AppId = appId,
         };
-        client.Issue(name, expiresAt, publicKey);
+        client.Issue(
+            name,
+            expiresAt,
+            publicKey);
 
         return client;
     }

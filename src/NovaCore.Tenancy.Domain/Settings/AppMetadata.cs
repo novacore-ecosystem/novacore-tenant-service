@@ -22,7 +22,6 @@ public sealed class AppMetadata : MetadataBase
         BrandingSettings? branding)
     {
         var copy = FromJson<AppMetadata>(ToJson());
-
         if (registration is not null) copy.Registration = registration;
         if (branding is not null) copy.Branding = branding;
 

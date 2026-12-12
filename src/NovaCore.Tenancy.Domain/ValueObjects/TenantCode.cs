@@ -52,7 +52,6 @@ public sealed partial class TenantCode : StringValueObject
             return ExceptionFactory.RequiredField("Tenant code cannot be empty.");
 
         var normalized = Normalize(value);
-
         if (normalized.Length > MaxLength)
             return ExceptionFactory.ValueTooLarge($"Tenant code cannot exceed {MaxLength} characters.");
 

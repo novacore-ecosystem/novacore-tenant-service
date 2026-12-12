@@ -52,7 +52,6 @@ public sealed partial class AppCode : StringValueObject
             return ExceptionFactory.RequiredField("App code cannot be empty.");
 
         var normalized = Normalize(value);
-
         if (normalized.Length > MaxLength)
             return ExceptionFactory.ValueTooLarge($"App code cannot exceed {MaxLength} characters.");
 

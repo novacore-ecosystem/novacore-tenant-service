@@ -52,7 +52,10 @@ public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITe
         await repository.UpdateAsync(
             id,
             query => query.Include(x => x.Resources),
-            tenantApp => tenantApp.PatchResource(language, configurationJson, dictionaryJson),
+            tenantApp => tenantApp.PatchResource(
+                language,
+                configurationJson,
+                dictionaryJson),
             ct);
     }
 

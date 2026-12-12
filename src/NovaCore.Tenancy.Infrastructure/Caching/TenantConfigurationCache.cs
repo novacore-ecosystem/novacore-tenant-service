@@ -25,7 +25,10 @@ public sealed class TenantConfigurationCache(
         CancellationToken ct = default)
     {
         var document = await cacheService.GetAsync<TenantConfigurationDocument>(
-            CacheKey.Build(TenantCacheKeys.Configuration, serviceCode, tenantCode),
+            CacheKey.Build(
+                TenantCacheKeys.Configuration,
+                serviceCode,
+                tenantCode),
             ct);
         if (document is null) return null;
 
@@ -39,7 +42,10 @@ public sealed class TenantConfigurationCache(
         TenantConfigurationDocument document,
         CancellationToken ct = default)
         => cacheService.SetAsync(
-            CacheKey.Build(TenantCacheKeys.Configuration, serviceCode, document.TenantCode),
+            CacheKey.Build(
+                TenantCacheKeys.Configuration,
+                serviceCode,
+                document.TenantCode),
             document,
             _ttl,
             ct);

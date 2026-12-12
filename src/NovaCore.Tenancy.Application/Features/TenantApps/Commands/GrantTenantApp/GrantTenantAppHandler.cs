@@ -23,11 +23,14 @@ public sealed class GrantTenantAppHandler(
 
         var app = await appReadService.GetDetailAsync(request.AppId, ct)
             ?? throw new NotFoundException(nameof(App), request.AppId);
-
         if (!app.IsActive)
             throw new ConflictException($"App '{app.Code}' is not active.");
 
-        if (await tenantAppReadService.IsGrantedAsync(request.TenantId, request.AppId, ct))
+        var isGranted = await tenantAppReadService.IsGrantedAsync(
+            request.TenantId,
+            request.AppId,
+            ct);
+        if (isGranted)
             throw new ConflictException($"The tenant already holds app '{app.Code}'.");
 
         var tenantApp = TenantApp.Grant(

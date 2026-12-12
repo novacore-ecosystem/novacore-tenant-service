@@ -19,7 +19,6 @@ public sealed class TenantConnectionWriteService(ITenantConnectionRepository rep
         var existing = await repository.GetAsync(
             x => x.TenantId == tenantId && x.ServiceId == serviceId && x.Name == name,
             ct);
-
         if (existing is not null)
         {
             existing.Repoint(provider, value);

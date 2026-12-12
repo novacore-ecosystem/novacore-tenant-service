@@ -18,7 +18,6 @@ public sealed class GetAppBootstrapHandler(
             timeProvider.GetUtcNow().UtcDateTime,
             ct)
             ?? throw new UnauthorizedException();
-
         var bootstrap = bootstrapBuilder.Build(layers, request.Language);
 
         return request.KnownVersion == bootstrap.Version

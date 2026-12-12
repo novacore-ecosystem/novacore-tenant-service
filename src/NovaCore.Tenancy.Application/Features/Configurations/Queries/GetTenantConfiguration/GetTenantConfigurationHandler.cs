@@ -30,7 +30,6 @@ public sealed class GetTenantConfigurationHandler(
             tenantCode,
             ct)
             ?? throw new NotFoundException("Tenant or service", $"{tenantCode.Value}/{serviceCode.Value}");
-
         var document = configurationBuilder.Build(serviceCode.Value, source);
         await configurationCache.SetAsync(
             serviceCode.Value,

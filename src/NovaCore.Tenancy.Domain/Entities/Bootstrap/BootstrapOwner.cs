@@ -38,7 +38,6 @@ public abstract class BootstrapOwner<TResource> : AggregateRoot<Guid>, IAuditabl
         string dictionaryJson)
     {
         var existing = Resources.FirstOrDefault(r => r.LanguageCode == languageCode);
-
         if (existing is null)
         {
             var created = NewResource(languageCode);

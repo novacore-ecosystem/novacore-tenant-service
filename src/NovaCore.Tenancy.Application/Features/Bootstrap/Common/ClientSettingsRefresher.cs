@@ -27,7 +27,6 @@ public sealed class ClientSettingsRefresher(
         CancellationToken ct = default)
     {
         var keys = await bootstrapReadService.ListClientKeysAsync(scope, ct);
-
         foreach (var key in keys)
             await RefreshClientAsync(key, ct);
     }
@@ -41,8 +40,10 @@ public sealed class ClientSettingsRefresher(
         CancellationToken ct)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var layers = await bootstrapReadService.FindLayersAsync(ClientPublicKey.Create(key), now, ct);
-
+        var layers = await bootstrapReadService.FindLayersAsync(
+            ClientPublicKey.Create(key),
+            now,
+            ct);
         if (layers is null)
         {
             await cache.RemoveAsync(key, ct);
@@ -58,6 +59,9 @@ public sealed class ClientSettingsRefresher(
             settings.Registration,
             settings.Branding);
 
-        await cache.SetAsync(key, document, ct);
+        await cache.SetAsync(
+            key,
+            document,
+            ct);
     }
 }

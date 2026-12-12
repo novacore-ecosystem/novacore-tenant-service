@@ -21,7 +21,6 @@ public sealed class GetAppBootstrapEndpoint : ICarterModule
                 language,
                 knownVersion?.Trim('"'));
             var result = await sender.Send(query, ct);
-
             if (result.NotModified)
                 return Results.StatusCode(StatusCodes.Status304NotModified);
 

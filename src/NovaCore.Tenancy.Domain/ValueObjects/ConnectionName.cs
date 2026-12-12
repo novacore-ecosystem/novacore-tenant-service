@@ -52,7 +52,6 @@ public sealed partial class ConnectionName : StringValueObject
             return ExceptionFactory.RequiredField("Connection name cannot be empty.");
 
         var normalized = Normalize(value);
-
         if (normalized.Length > MaxLength)
             return ExceptionFactory.ValueTooLarge($"Connection name cannot exceed {MaxLength} characters.");
 

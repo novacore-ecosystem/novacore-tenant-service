@@ -24,7 +24,10 @@ public sealed class SeedAppsProcessor(
             var app = await EnsureAppAsync(seed, ct);
 
             foreach (var clientSeed in seed.Clients)
-                await EnsureClientAsync(app, clientSeed, ct);
+                await EnsureClientAsync(
+                    app,
+                    clientSeed,
+                    ct);
         }
     }
 
@@ -39,11 +42,12 @@ public sealed class SeedAppsProcessor(
     {
         var code = AppCode.Create(seed.Code);
         var existing = await dbContext.Apps.FirstOrDefaultAsync(x => x.Code == code, ct);
-
         if (existing is not null) return existing;
 
-        var app = App.Create(code, seed.Name, seed.Description);
-
+        var app = App.Create(
+            code,
+            seed.Name,
+            seed.Description);
         dbContext.Apps.Add(app);
         await dbContext.SaveChangesAsync(ct);
         logger.LogInformation("Seeded app {Code}", code.Value);
@@ -67,7 +71,6 @@ public sealed class SeedAppsProcessor(
             app.Id,
             seed.Name,
             publicKey: string.IsNullOrWhiteSpace(seed.PublicKey) ? null : ClientPublicKey.Create(seed.PublicKey));
-
         dbContext.AppClients.Add(client);
         await dbContext.SaveChangesAsync(ct);
         logger.LogInformation(

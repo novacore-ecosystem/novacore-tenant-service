@@ -27,16 +27,27 @@ public sealed class PublishPermissionCatalogProcessor(
     {
         var files = PermissionHistoryLoader.Load(Path.Combine(AppContext.BaseDirectory, _historyFolder));
         var catalog = PermissionCatalogFolder.Fold(files);
-
         PermissionCatalogVerifier.Verify(catalog, GetDeclaredKeys());
 
         var upserts = catalog.Present.Values
-            .Select(x => new PermissionChange(x.Key, x.Group, x.Providers, CatalogOperation.Upsert, []));
+            .Select(x => new PermissionChange(
+                x.Key,
+                x.Group,
+                x.Providers,
+                CatalogOperation.Upsert,
+                []));
         var removals = catalog.Removed
-            .Select(x => new PermissionChange(x, null, [], CatalogOperation.Remove, []));
+            .Select(x => new PermissionChange(
+                x,
+                null,
+                [],
+                CatalogOperation.Remove,
+                []));
         var changes = upserts.Concat(removals);
-        var integrationEvent = new PermissionCatalogChangedIntegrationEvent(_serviceName, [], [.. changes]);
-
+        var integrationEvent = new PermissionCatalogChangedIntegrationEvent(
+            _serviceName,
+            [],
+            [.. changes]);
         await outbox.EnqueueAsync(integrationEvent, ct);
 
         logger.LogInformation(

@@ -18,7 +18,6 @@ public sealed class TenantCatalogGrpcService(ISender sender) : TenantGrpcService
             request.ServiceCode,
             tenantId,
             request.TenantCode);
-
         var document = await sender.Send(query, context.CancellationToken);
 
         return ToReply(document);
