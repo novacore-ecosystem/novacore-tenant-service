@@ -22,7 +22,11 @@ public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITe
         DateTime? expiresAt,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, tenantApp => tenantApp.ChangeStatus(status, expiresAt), ct);
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.ChangeStatus(status, expiresAt),
+            ct);
     }
 
     public async Task SetSettingsAsync(
@@ -31,7 +35,11 @@ public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITe
         BrandingSettings? branding,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, tenantApp => tenantApp.SetMetadata(tenantApp.Metadata.With(registration, branding)), ct);
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.SetMetadata(tenantApp.Metadata.With(registration, branding)),
+            ct);
     }
 
     public async Task SetResourceAsync(
@@ -41,7 +49,11 @@ public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITe
         string? dictionaryJson,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, tenantApp => tenantApp.PatchResource(language, configurationJson, dictionaryJson), ct);
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.PatchResource(language, configurationJson, dictionaryJson),
+            ct);
     }
 
     public async Task RemoveResourceAsync(
@@ -49,23 +61,10 @@ public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITe
         LanguageCode? language,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, tenantApp => tenantApp.RemoveResource(language), ct);
-    }
-
-    /// <summary>
-    /// Loads a grant with its content, applies a change and stages it.
-    /// </summary>
-    /// <param name="id">Grant id</param>
-    /// <param name="change">Change to apply</param>
-    private async Task UpdateAsync(
-        Guid id,
-        Action<TenantApp> change,
-        CancellationToken ct)
-    {
         await repository.UpdateAsync(
             id,
             query => query.Include(x => x.Resources),
-            change,
+            tenantApp => tenantApp.RemoveResource(language),
             ct);
     }
 }

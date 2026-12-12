@@ -22,8 +22,9 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
         bool isActive,
         CancellationToken ct = default)
     {
-        await UpdateAsync(
+        await repository.UpdateAsync(
             id,
+            query => query.Include(x => x.Resources),
             app =>
             {
                 app.UpdateDetails(name, description);
@@ -40,7 +41,11 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
         BrandingSettings? branding,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, app => app.SetMetadata(app.Metadata.With(registration, branding)), ct);
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.SetMetadata(app.Metadata.With(registration, branding)),
+            ct);
     }
 
     public async Task SetResourceAsync(
@@ -50,7 +55,11 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
         string? dictionaryJson,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, app => app.PatchResource(language, configurationJson, dictionaryJson), ct);
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.PatchResource(language, configurationJson, dictionaryJson),
+            ct);
     }
 
     public async Task RemoveResourceAsync(
@@ -58,23 +67,10 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
         LanguageCode? language,
         CancellationToken ct = default)
     {
-        await UpdateAsync(id, app => app.RemoveResource(language), ct);
-    }
-
-    /// <summary>
-    /// Loads an app with its content, applies a change and stages it.
-    /// </summary>
-    /// <param name="id">App id</param>
-    /// <param name="change">Change to apply</param>
-    private async Task UpdateAsync(
-        Guid id,
-        Action<App> change,
-        CancellationToken ct)
-    {
         await repository.UpdateAsync(
             id,
             query => query.Include(x => x.Resources),
-            change,
+            app => app.RemoveResource(language),
             ct);
     }
 }
