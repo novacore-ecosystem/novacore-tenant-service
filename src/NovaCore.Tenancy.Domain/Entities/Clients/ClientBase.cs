@@ -55,14 +55,16 @@ public abstract class ClientBase<TResource> : BootstrapOwner<TResource>
     /// </summary>
     /// <param name="name">Display name</param>
     /// <param name="expiresAt">End of validity</param>
+    /// <param name="publicKey">Key to use; generated when null</param>
     protected void Issue(
         string name,
-        DateTime? expiresAt)
+        DateTime? expiresAt,
+        ClientPublicKey? publicKey = null)
     {
         Guard.NotEmpty(name, "Client name");
 
         Name = name;
-        PublicKey = ClientPublicKey.Generate();
+        PublicKey = publicKey ?? ClientPublicKey.Generate();
         Status = ClientStatus.Active;
         ExpiresAt = expiresAt;
     }

@@ -20,11 +20,13 @@ public sealed class AppClient : ClientBase<AppClientResource>
     /// <param name="appId">App id</param>
     /// <param name="name">Display name</param>
     /// <param name="expiresAt">End of validity</param>
+    /// <param name="publicKey">Key to use; generated when null</param>
     /// <returns>The client</returns>
     public static AppClient Create(
         Guid appId,
         string name,
-        DateTime? expiresAt = null)
+        DateTime? expiresAt = null,
+        ClientPublicKey? publicKey = null)
     {
         Guard.NotEmpty(appId, "App id");
 
@@ -33,7 +35,7 @@ public sealed class AppClient : ClientBase<AppClientResource>
             Id = Guid.CreateVersion7(),
             AppId = appId,
         };
-        client.Issue(name, expiresAt);
+        client.Issue(name, expiresAt, publicKey);
 
         return client;
     }
