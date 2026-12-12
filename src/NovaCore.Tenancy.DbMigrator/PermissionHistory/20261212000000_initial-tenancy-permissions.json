@@ -1,0 +1,9 @@
+{
+  "added": [
+    { "key": "tenant:view", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant:manage", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "app:view", "group": "app", "providers": ["Role", "User"] },
+    { "key": "app:manage", "group": "app", "providers": ["Role", "User"] }
+  ],
+  "removed": []
+}

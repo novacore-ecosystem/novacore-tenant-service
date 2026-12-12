@@ -46,6 +46,7 @@ public static class ConfigurationEngine
         services.AddLogging(logging => logging.AddConsole().SetMinimumLevel(LogLevel.Information));
         services.AddSecurity(configuration);
         services.AddPersistence(configuration);
+        services.AddEventMessaging(configuration);
 
         return services;
     }
