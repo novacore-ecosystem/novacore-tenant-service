@@ -14,6 +14,7 @@ public sealed class TenancyDbContext(DbContextOptions<TenancyDbContext> options)
     public DbSet<ServiceConnectionTemplate> ServiceConnectionTemplates { get; set; } = null!;
     public DbSet<TenantConnection> TenantConnections { get; set; } = null!;
     public DbSet<TenantSetting> TenantSettings { get; set; } = null!;
-    public DbSet<TenantClient> TenantClients { get; set; } = null!;
+    public DbSet<AppClient> AppClients { get; set; } = null!;
+    public DbSet<TenantAppClient> TenantAppClients { get; set; } = null!;
     public DbSet<Operator> Operators { get; set; } = null!;
 }

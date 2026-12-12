@@ -1,11 +1,17 @@
+using NovaCore.Tenancy.Domain.Entities.Clients;
+
 namespace NovaCore.Tenancy.Persistence.Configs;
 
-public sealed class TenantClientConfig : IEntityTypeConfiguration<TenantClient>
+internal static class ClientConfigExtensions
 {
-    public void Configure(EntityTypeBuilder<TenantClient> builder)
+    /// <summary>
+    /// Maps the part every client shares.
+    /// </summary>
+    /// <param name="builder">Entity builder</param>
+    /// <typeparam name="T">Client type</typeparam>
+    internal static void ConfigureClient<T>(this EntityTypeBuilder<T> builder)
+        where T : ClientBase
     {
-        builder.ToTable("tenant_clients");
-
         builder.HasKey(x => x.Id);
 
         builder.Property(x => x.Id)
@@ -25,20 +31,8 @@ public sealed class TenantClientConfig : IEntityTypeConfiguration<TenantClient>
         builder.Property(x => x.Status)
             .IsRequired();
 
-        builder.HasOne<Tenant>()
-            .WithMany()
-            .HasForeignKey(x => x.TenantId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasOne<App>()
-            .WithMany()
-            .HasForeignKey(x => x.AppId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasIndex(x => x.PublicKey)
             .IsUnique();
-        builder.HasIndex(x => x.TenantId);
-        builder.HasIndex(x => x.AppId);
 
         builder.ConfigureCommonFields();
     }

@@ -8,7 +8,6 @@ global using NovaCore.Tenancy.Domain.Entities.Apps;
 global using NovaCore.Tenancy.Domain.Entities.Operators;
 global using NovaCore.Tenancy.Domain.Entities.Services;
 global using NovaCore.Tenancy.Domain.Entities.TenantApps;
-global using NovaCore.Tenancy.Domain.Entities.TenantClients;
 global using NovaCore.Tenancy.Domain.Entities.TenantConnections;
 global using NovaCore.Tenancy.Domain.Entities.TenantSettings;
 global using NovaCore.Tenancy.Domain.Entities.Tenants;

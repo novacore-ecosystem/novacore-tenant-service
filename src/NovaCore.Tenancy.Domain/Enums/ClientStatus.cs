@@ -3,7 +3,7 @@ namespace NovaCore.Tenancy.Domain.Enums;
 /// <summary>
 /// State of a client key.
 /// </summary>
-public enum TenantClientStatus : byte
+public enum ClientStatus : byte
 {
     /// <summary>Usable.</summary>
     Active = 0,
