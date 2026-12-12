@@ -3,7 +3,8 @@ namespace NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 public sealed record BootstrapLayerDto(
     int Revision,
     string MetadataJson,
-    BootstrapResourceDto[] Resources);
+    BootstrapResourceDto[] Resources,
+    Guid OwnerId = default);
 
 public sealed record BootstrapResourceDto(
     string? LanguageCode,

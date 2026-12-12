@@ -53,6 +53,8 @@ public sealed class ClientSettingsRefresher(
         var settings = AppMetadata.FromJson<AppMetadata>(bootstrap.Settings.ToJsonString());
         var document = new ClientSettingsDocument(
             bootstrap.Version,
+            layers[0].OwnerId,
+            layers[^1].OwnerId,
             settings.Registration,
             settings.Branding);
 

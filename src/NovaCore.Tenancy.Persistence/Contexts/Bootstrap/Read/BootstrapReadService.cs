@@ -142,5 +142,6 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
             [.. owner.Resources.Select(x => new BootstrapResourceDto(
                 x.LanguageCode?.Value,
                 x.ConfigurationJson,
-                x.DictionaryJson))]);
+                x.DictionaryJson))],
+            owner.Id);
 }
