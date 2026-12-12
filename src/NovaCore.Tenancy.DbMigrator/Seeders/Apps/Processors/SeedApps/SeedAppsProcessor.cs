@@ -1,0 +1,79 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+
+using NovaCore.BuildingBlock.Migration.Processors;
+using NovaCore.Tenancy.Domain.Entities.Apps;
+using NovaCore.Tenancy.Domain.ValueObjects;
+using NovaCore.Tenancy.Persistence.Engine;
+
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Apps.Processors.SeedApps;
+
+/// <summary>
+/// Creates the configured apps and their clients; existing ones are left untouched.
+/// </summary>
+public sealed class SeedAppsProcessor(
+    TenancyDbContext dbContext,
+    ILogger<SeedAppsProcessor> logger) : ProcessorBase<SeedAppsOptions>
+{
+    public override string Name => AppSeederKeys.SeedApps;
+
+    protected override async Task ProcessAsync(CancellationToken ct)
+    {
+        foreach (var seed in Options.Items)
+        {
+            var app = await EnsureAppAsync(seed, ct);
+
+            foreach (var clientSeed in seed.Clients)
+                await EnsureClientAsync(app, clientSeed, ct);
+        }
+    }
+
+    /// <summary>
+    /// Finds the app by code or creates it.
+    /// </summary>
+    /// <param name="seed">Configured app</param>
+    /// <returns>The app</returns>
+    private async Task<App> EnsureAppAsync(
+        AppSeed seed,
+        CancellationToken ct)
+    {
+        var code = AppCode.Create(seed.Code);
+        var existing = await dbContext.Apps.FirstOrDefaultAsync(x => x.Code == code, ct);
+
+        if (existing is not null) return existing;
+
+        var app = App.Create(code, seed.Name, seed.Description);
+
+        dbContext.Apps.Add(app);
+        await dbContext.SaveChangesAsync(ct);
+        logger.LogInformation("Seeded app {Code}", code.Value);
+
+        return app;
+    }
+
+    /// <summary>
+    /// Creates the client when the app has none with that name.
+    /// </summary>
+    /// <param name="app">Owning app</param>
+    /// <param name="seed">Configured client</param>
+    private async Task EnsureClientAsync(
+        App app,
+        AppClientSeed seed,
+        CancellationToken ct)
+    {
+        if (await dbContext.AppClients.AnyAsync(x => x.AppId == app.Id && x.Name == seed.Name, ct)) return;
+
+        var client = AppClient.Create(
+            app.Id,
+            seed.Name,
+            publicKey: string.IsNullOrWhiteSpace(seed.PublicKey) ? null : ClientPublicKey.Create(seed.PublicKey));
+
+        dbContext.AppClients.Add(client);
+        await dbContext.SaveChangesAsync(ct);
+        logger.LogInformation(
+            "Seeded client {Name} of app {Code} with key {Key}",
+            seed.Name,
+            app.Code.Value,
+            client.PublicKey.Value);
+    }
+}
