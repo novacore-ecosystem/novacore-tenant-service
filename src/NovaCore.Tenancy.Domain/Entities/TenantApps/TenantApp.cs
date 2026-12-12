@@ -13,8 +13,8 @@ public sealed class TenantApp : AggregateRoot<Guid>, IAuditable
     public TenantAppStatus Status { get; private set; }
     /// <summary>End of access; null means no end.</summary>
     public DateTime? ExpiresAt { get; private set; }
-    /// <summary>App settings of this tenant, as JSON.</summary>
-    public string SettingsJson { get; private set; } = "{}";
+    /// <summary>Settings of this tenant for the app.</summary>
+    public AppMetadata Metadata { get; private set; } = new();
     /// <summary>Bootstrap content per language.</summary>
     public ICollection<TenantAppResource> Resources { get; private set; } = [];
 
@@ -97,14 +97,14 @@ public sealed class TenantApp : AggregateRoot<Guid>, IAuditable
     #region Configuration
 
     /// <summary>
-    /// Replaces the app settings.
+    /// Replaces the settings.
     /// </summary>
-    /// <param name="settingsJson">Settings as JSON</param>
-    public void UpdateSettings(string settingsJson)
+    /// <param name="metadata">New settings</param>
+    public void SetMetadata(AppMetadata metadata)
     {
-        Guard.Json(settingsJson, "Settings");
+        metadata.Validate();
 
-        SettingsJson = settingsJson;
+        Metadata = metadata;
     }
 
     /// <summary>

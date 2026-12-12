@@ -14,9 +14,8 @@ public sealed class TenantAppConfig : IEntityTypeConfiguration<TenantApp>
         builder.Property(x => x.Status)
             .IsRequired();
 
-        builder.Property(x => x.SettingsJson)
-            .HasColumnType("jsonb")
-            .IsRequired();
+        builder.Property(x => x.Metadata)
+            .HasMetadataConversion();
 
         builder.HasOne<Tenant>()
             .WithMany()
