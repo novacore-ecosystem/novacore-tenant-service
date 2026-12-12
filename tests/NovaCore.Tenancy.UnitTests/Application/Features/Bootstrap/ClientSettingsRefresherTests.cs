@@ -9,6 +9,8 @@ namespace NovaCore.Tenancy.UnitTests.Application.Features.Bootstrap;
 public sealed class ClientSettingsRefresherTests
 {
     private static readonly string _key = ClientPublicKey.Generate().Value;
+    private static readonly Guid _appId = Guid.NewGuid();
+    private static readonly Guid _clientId = Guid.NewGuid();
     private static readonly ClientSettingsScope _scope = new(ClientSettingsScopeKind.App, Guid.NewGuid());
 
     private readonly IBootstrapReadService _reads = Substitute.For<IBootstrapReadService>();
@@ -26,8 +28,8 @@ public sealed class ClientSettingsRefresherTests
     {
         BootstrapLayerDto[] layers =
         [
-            new(1, """{"registration":{"RequireApproval":true}}""", []),
-            new(2, """{"branding":{"BusinessName":"Acme"}}""", [])
+            new(1, """{"registration":{"RequireApproval":true}}""", [], _appId),
+            new(2, """{"branding":{"BusinessName":"Acme"}}""", [], _clientId)
         ];
         _reads.FindLayersAsync(Arg.Any<ClientPublicKey>(), Arg.Any<DateTime>(), Arg.Any<CancellationToken>())
             .Returns(layers);
@@ -42,6 +44,8 @@ public sealed class ClientSettingsRefresherTests
         call.GetArguments()[0].ShouldBe(_key);
         var document = (ClientSettingsDocument)call.GetArguments()[1]!;
         document.Version.ShouldBe("1.2");
+        document.AppId.ShouldBe(_appId);
+        document.ClientId.ShouldBe(_clientId);
         document.Registration.ShouldNotBeNull().RequireApproval.ShouldBe(true);
         document.Branding.ShouldNotBeNull().BusinessName.ShouldBe("Acme");
     }
