@@ -111,6 +111,8 @@ public static class DependencyInjection
     {
         services.Configure<TenantCacheSettings>(configuration.GetSection(TenantCacheSettings.Section));
         services.AddScoped<ITenantConfigurationCache, TenantConfigurationCache>();
+        services.AddScoped<IClientSettingsCache, ClientSettingsCache>();
+        services.AddHostedService<ClientSettingsWarmup>();
 
         return services;
     }
