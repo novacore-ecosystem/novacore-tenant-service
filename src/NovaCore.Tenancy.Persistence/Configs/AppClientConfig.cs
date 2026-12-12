@@ -6,7 +6,7 @@ public sealed class AppClientConfig : IEntityTypeConfiguration<AppClient>
     {
         builder.ToTable("app_clients");
 
-        builder.ConfigureClient();
+        builder.ConfigureClient<AppClient, AppClientResource>();
 
         builder.HasOne<App>()
             .WithMany()

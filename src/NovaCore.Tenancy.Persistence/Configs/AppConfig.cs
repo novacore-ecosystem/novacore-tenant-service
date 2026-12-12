@@ -28,8 +28,7 @@ public sealed class AppConfig : IEntityTypeConfiguration<App>
         builder.Property(x => x.IsActive)
             .IsRequired();
 
-        builder.Property(x => x.Metadata)
-            .HasMetadataConversion();
+        builder.ConfigureBootstrapOwner<App, AppResource>();
 
         builder.HasMany(x => x.Translations)
             .WithOne()

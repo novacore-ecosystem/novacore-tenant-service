@@ -1,16 +1,17 @@
+using NovaCore.Tenancy.Domain.Entities.Bootstrap;
+
 namespace NovaCore.Tenancy.Domain.Entities.Clients;
 
 /// <summary>
 /// Public identity of a caller: a key with a lifetime.
 /// </summary>
-public abstract class ClientBase : AggregateRoot<Guid>, IAuditable
+public abstract class ClientBase<TResource> : BootstrapOwner<TResource>
+    where TResource : ResourceBase
 {
     /// <summary>Display name.</summary>
     public string Name { get; protected set; } = string.Empty;
     /// <summary>Key the client presents.</summary>
     public ClientPublicKey PublicKey { get; protected set; } = null!;
-    /// <summary>Settings of this client.</summary>
-    public AppMetadata Metadata { get; protected set; } = new();
     /// <summary>Key state.</summary>
     public ClientStatus Status { get; protected set; }
     /// <summary>End of validity.</summary>
@@ -39,17 +40,6 @@ public abstract class ClientBase : AggregateRoot<Guid>, IAuditable
         Status = ClientStatus.Revoked;
         RevokedAt = DateTime.UtcNow;
         RevokedReason = reason;
-    }
-
-    /// <summary>
-    /// Replaces the settings.
-    /// </summary>
-    /// <param name="metadata">New settings</param>
-    public void SetMetadata(AppMetadata metadata)
-    {
-        metadata.Validate();
-
-        Metadata = metadata;
     }
 
     /// <summary>

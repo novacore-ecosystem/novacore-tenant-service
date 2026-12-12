@@ -6,3 +6,4 @@ global using NovaCore.Tenancy.Domain.Common;
 global using NovaCore.Tenancy.Domain.Enums;
 global using NovaCore.Tenancy.Domain.ValueObjects;
 global using NovaCore.Tenancy.Domain.Settings;
+global using NovaCore.Tenancy.Domain.Entities.Bootstrap;

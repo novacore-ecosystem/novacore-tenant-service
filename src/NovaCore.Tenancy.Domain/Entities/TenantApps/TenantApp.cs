@@ -3,7 +3,7 @@ namespace NovaCore.Tenancy.Domain.Entities.TenantApps;
 /// <summary>
 /// A tenant's right to use an app, with its per-app configuration.
 /// </summary>
-public sealed class TenantApp : AggregateRoot<Guid>, IAuditable
+public sealed class TenantApp : BootstrapOwner<TenantAppResource>
 {
     /// <summary>Owning tenant.</summary>
     public Guid TenantId { get; private set; }
@@ -13,10 +13,6 @@ public sealed class TenantApp : AggregateRoot<Guid>, IAuditable
     public TenantAppStatus Status { get; private set; }
     /// <summary>End of access; null means no end.</summary>
     public DateTime? ExpiresAt { get; private set; }
-    /// <summary>Settings of this tenant for the app.</summary>
-    public AppMetadata Metadata { get; private set; } = new();
-    /// <summary>Bootstrap content per language.</summary>
-    public ICollection<TenantAppResource> Resources { get; private set; } = [];
 
     private TenantApp()
     {
@@ -90,57 +86,6 @@ public sealed class TenantApp : AggregateRoot<Guid>, IAuditable
 
     #endregion
 
-    // ============================================================================
-    // Configuration
-    // Settings and bootstrap content the app reads for this tenant.
-    // ============================================================================
-    #region Configuration
-
-    /// <summary>
-    /// Replaces the settings.
-    /// </summary>
-    /// <param name="metadata">New settings</param>
-    public void SetMetadata(AppMetadata metadata)
-    {
-        metadata.Validate();
-
-        Metadata = metadata;
-    }
-
-    /// <summary>
-    /// Adds or replaces the content of a language; null is the fallback.
-    /// </summary>
-    /// <param name="languageCode">Language</param>
-    /// <param name="configurationJson">Configuration as JSON</param>
-    /// <param name="dictionaryJson">Dictionary as JSON</param>
-    public void SetResource(
-        LanguageCode? languageCode,
-        string configurationJson,
-        string dictionaryJson)
-    {
-        var existing = Resources.FirstOrDefault(r => r.LanguageCode == languageCode);
-        if (existing is not null)
-        {
-            existing.UpdateContent(configurationJson, dictionaryJson);
-            return;
-        }
-
-        Resources.Add(TenantAppResource.Create(
-            Id,
-            languageCode,
-            configurationJson,
-            dictionaryJson));
-    }
-
-    /// <summary>
-    /// Removes the content of a language.
-    /// </summary>
-    /// <param name="languageCode">Language</param>
-    public void RemoveResource(LanguageCode? languageCode)
-    {
-        var resource = Resources.FirstOrDefault(r => r.LanguageCode == languageCode);
-        if (resource is not null) Resources.Remove(resource);
-    }
-
-    #endregion
+    protected override TenantAppResource NewResource(LanguageCode? languageCode)
+        => TenantAppResource.For(Id, languageCode);
 }

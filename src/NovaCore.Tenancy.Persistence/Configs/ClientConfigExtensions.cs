@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Domain.Entities.Bootstrap;
 using NovaCore.Tenancy.Domain.Entities.Clients;
 
 namespace NovaCore.Tenancy.Persistence.Configs;
@@ -9,8 +10,10 @@ internal static class ClientConfigExtensions
     /// </summary>
     /// <param name="builder">Entity builder</param>
     /// <typeparam name="T">Client type</typeparam>
-    internal static void ConfigureClient<T>(this EntityTypeBuilder<T> builder)
-        where T : ClientBase
+    /// <typeparam name="TResource">Content type</typeparam>
+    internal static void ConfigureClient<T, TResource>(this EntityTypeBuilder<T> builder)
+        where T : ClientBase<TResource>
+        where TResource : ResourceBase
     {
         builder.HasKey(x => x.Id);
 
@@ -31,8 +34,7 @@ internal static class ClientConfigExtensions
         builder.Property(x => x.Status)
             .IsRequired();
 
-        builder.Property(x => x.Metadata)
-            .HasMetadataConversion();
+        builder.ConfigureBootstrapOwner<T, TResource>();
 
         builder.HasIndex(x => x.PublicKey)
             .IsUnique();

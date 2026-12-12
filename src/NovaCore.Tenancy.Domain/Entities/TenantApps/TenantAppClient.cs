@@ -5,7 +5,7 @@ namespace NovaCore.Tenancy.Domain.Entities.TenantApps;
 /// <summary>
 /// Client of an app created by a tenant, such as its admin site or its customer site.
 /// </summary>
-public sealed class TenantAppClient : ClientBase
+public sealed class TenantAppClient : ClientBase<TenantAppClientResource>
 {
     /// <summary>Tenant app the client belongs to.</summary>
     public Guid TenantAppId { get; private set; }
@@ -37,4 +37,7 @@ public sealed class TenantAppClient : ClientBase
 
         return client;
     }
+
+    protected override TenantAppClientResource NewResource(LanguageCode? languageCode)
+        => TenantAppClientResource.For(Id, languageCode);
 }

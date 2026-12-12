@@ -5,7 +5,7 @@ namespace NovaCore.Tenancy.Domain.Entities.Apps;
 /// <summary>
 /// Client of an app that belongs to no tenant, such as a page of the ecosystem or a root page.
 /// </summary>
-public sealed class AppClient : ClientBase
+public sealed class AppClient : ClientBase<AppClientResource>
 {
     /// <summary>App the client belongs to.</summary>
     public Guid AppId { get; private set; }
@@ -37,4 +37,7 @@ public sealed class AppClient : ClientBase
 
         return client;
     }
+
+    protected override AppClientResource NewResource(LanguageCode? languageCode)
+        => AppClientResource.For(Id, languageCode);
 }

@@ -6,7 +6,7 @@ public sealed class TenantAppClientConfig : IEntityTypeConfiguration<TenantAppCl
     {
         builder.ToTable("tenant_app_clients");
 
-        builder.ConfigureClient();
+        builder.ConfigureClient<TenantAppClient, TenantAppClientResource>();
 
         builder.HasOne<TenantApp>()
             .WithMany()

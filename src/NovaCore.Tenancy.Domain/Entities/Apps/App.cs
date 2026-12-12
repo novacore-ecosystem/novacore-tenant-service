@@ -3,7 +3,7 @@ namespace NovaCore.Tenancy.Domain.Entities.Apps;
 /// <summary>
 /// Front-end application of the ecosystem, shared by all tenants.
 /// </summary>
-public sealed class App : AggregateRoot<Guid>, IAuditable
+public sealed class App : BootstrapOwner<AppResource>
 {
     /// <summary>Stable identifier of the app.</summary>
     public AppCode Code { get; private set; } = null!;
@@ -13,8 +13,6 @@ public sealed class App : AggregateRoot<Guid>, IAuditable
     public string? Description { get; private set; }
     /// <summary>Whether tenants can use the app.</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Settings shared by every tenant.</summary>
-    public AppMetadata Metadata { get; private set; } = new();
     /// <summary>Localized names.</summary>
     public ICollection<AppTranslation> Translations { get; private set; } = [];
 
@@ -65,17 +63,6 @@ public sealed class App : AggregateRoot<Guid>, IAuditable
 
         Name = name;
         Description = description;
-    }
-
-    /// <summary>
-    /// Replaces the settings.
-    /// </summary>
-    /// <param name="metadata">New settings</param>
-    public void SetMetadata(AppMetadata metadata)
-    {
-        metadata.Validate();
-
-        Metadata = metadata;
     }
 
     /// <summary>
@@ -132,4 +119,7 @@ public sealed class App : AggregateRoot<Guid>, IAuditable
     }
 
     #endregion
+
+    protected override AppResource NewResource(LanguageCode? languageCode)
+        => AppResource.For(Id, languageCode);
 }

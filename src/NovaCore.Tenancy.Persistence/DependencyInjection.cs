@@ -101,13 +101,19 @@ public static class DependencyInjection
             builder.Entity<App>().IsRoot(x => x.Id);
             builder.Entity<AppTranslation>()
                 .BelongsTo<App>(x => x.Id);
+            builder.Entity<AppResource>()
+                .BelongsTo<App>(x => x.OwnerId);
             builder.Entity<AppClient>()
                 .BelongsTo<App>(x => x.AppId);
+            builder.Entity<AppClientResource>()
+                .BelongsTo<AppClient>(x => x.OwnerId);
             builder.Entity<TenantApp>().IsRoot(x => x.Id);
             builder.Entity<TenantAppResource>()
-                .BelongsTo<TenantApp>(x => x.TenantAppId);
+                .BelongsTo<TenantApp>(x => x.OwnerId);
             builder.Entity<TenantAppClient>()
                 .BelongsTo<TenantApp>(x => x.TenantAppId);
+            builder.Entity<TenantAppClientResource>()
+                .BelongsTo<TenantAppClient>(x => x.OwnerId);
             builder.Entity<ServiceDefinition>().IsRoot(x => x.Id);
             builder.Entity<ServiceConnectionTemplate>()
                 .BelongsTo<ServiceDefinition>(x => x.ServiceId);
