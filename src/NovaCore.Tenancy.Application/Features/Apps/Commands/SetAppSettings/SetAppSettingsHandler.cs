@@ -12,9 +12,10 @@ public sealed class SetAppSettingsHandler(
     {
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await appWriteService.UpdateAsync(
+            await appWriteService.SetSettingsAsync(
                 request.Id,
-                app => app.SetMetadata(app.Metadata.With(request.Registration, request.Branding)),
+                request.Registration,
+                request.Branding,
                 ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);

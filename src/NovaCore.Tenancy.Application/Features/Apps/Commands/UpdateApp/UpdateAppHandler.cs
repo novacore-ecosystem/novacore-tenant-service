@@ -12,15 +12,11 @@ public sealed class UpdateAppHandler(
     {
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await appWriteService.UpdateAsync(
+            await appWriteService.UpdateDetailsAsync(
                 request.Id,
-                app =>
-                {
-                    app.UpdateDetails(request.Name.Trim(), request.Description?.Trim());
-
-                    if (request.IsActive) app.Activate();
-                    else app.Deactivate();
-                },
+                request.Name.Trim(),
+                request.Description?.Trim(),
+                request.IsActive,
                 ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);

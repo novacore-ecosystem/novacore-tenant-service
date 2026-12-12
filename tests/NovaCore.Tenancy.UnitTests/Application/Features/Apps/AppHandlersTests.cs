@@ -33,15 +33,6 @@ public sealed class AppHandlersTests
 
     private static App CreateApp() => App.Create(AppCode.Create("console"), "Console");
 
-    private App ApplyChangesTo(App app)
-    {
-        _writes
-            .UpdateAsync(app.Id, Arg.Do<Action<App>>(change => change(app)), Arg.Any<CancellationToken>())
-            .Returns(Task.CompletedTask);
-
-        return app;
-    }
-
     [Fact]
     public async Task CreateApp_TakenCode_ThrowsConflict()
     {
@@ -65,34 +56,32 @@ public sealed class AppHandlersTests
     }
 
     [Fact]
-    public async Task SetAppSettings_KeepsSectionsThatAreNotSent()
+    public async Task SetAppSettings_PassesSectionsAndSaves()
     {
-        var app = ApplyChangesTo(CreateApp());
-        app.SetMetadata(new AppMetadata { Branding = new BrandingSettings { BusinessName = "Nova" } });
+        var id = Guid.CreateVersion7();
+        var registration = new RegistrationSettings { RequireApproval = true };
         var handler = new SetAppSettingsHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetAppSettingsCommand(
-            app.Id,
-            new RegistrationSettings { RequireApproval = true },
-            null));
+        await handler.Handle(new SetAppSettingsCommand(id, registration, null));
 
-        app.Metadata.Branding!.BusinessName.ShouldBe("Nova");
-        app.Metadata.Registration!.RequireApproval.ShouldBe(true);
+        await _writes.Received(1).SetSettingsAsync(id, registration, null, Arg.Any<CancellationToken>());
+        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]
-    public async Task SetAppResource_PartNotSent_KeepsCurrentValue()
+    public async Task SetAppResource_PassesPartsAndLanguage()
     {
-        var app = ApplyChangesTo(CreateApp());
-        var vi = LanguageCode.Create("vi");
-        app.SetResource(vi, "{\"a\":1}", "{\"k\":\"v\"}");
+        var id = Guid.CreateVersion7();
         var handler = new SetAppResourceHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetAppResourceCommand(app.Id, "vi", null, "{\"k\":\"new\"}"));
+        await handler.Handle(new SetAppResourceCommand(id, "vi", null, "{\"k\":\"new\"}"));
 
-        var resource = app.Resources.ShouldHaveSingleItem();
-        resource.ConfigurationJson.ShouldBe("{\"a\":1}");
-        resource.DictionaryJson.ShouldBe("{\"k\":\"new\"}");
+        await _writes.Received(1).SetResourceAsync(
+            id,
+            Arg.Is<LanguageCode?>(x => x!.Value == "vi"),
+            null,
+            "{\"k\":\"new\"}",
+            Arg.Any<CancellationToken>());
     }
 
     [Fact]

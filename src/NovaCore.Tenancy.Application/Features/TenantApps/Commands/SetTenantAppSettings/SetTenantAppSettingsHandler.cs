@@ -12,9 +12,10 @@ public sealed class SetTenantAppSettingsHandler(
     {
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await tenantAppWriteService.UpdateAsync(
+            await tenantAppWriteService.SetSettingsAsync(
                 request.Id,
-                tenantApp => tenantApp.SetMetadata(tenantApp.Metadata.With(request.Registration, request.Branding)),
+                request.Registration,
+                request.Branding,
                 ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);

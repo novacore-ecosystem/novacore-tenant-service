@@ -1,6 +1,7 @@
 using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.Tenancy.Domain.Entities.Apps;
 using NovaCore.Tenancy.Domain.Entities.TenantApps;
+using NovaCore.Tenancy.Domain.Enums;
 using NovaCore.Tenancy.Domain.Settings;
 using NovaCore.Tenancy.Domain.ValueObjects;
 
@@ -65,5 +66,31 @@ public sealed class BootstrapOwnerTests
         client.SetResource(null, "{}", "{}");
 
         client.Resources.ShouldHaveSingleItem().OwnerId.ShouldBe(client.Id);
+    }
+
+    [Fact]
+    public void PatchResource_PartNotGiven_KeepsCurrentValue()
+    {
+        var app = CreateApp();
+        var vi = LanguageCode.Create("vi");
+        app.SetResource(vi, "{\"a\":1}", "{\"k\":\"v\"}");
+
+        app.PatchResource(vi, null, "{\"k\":\"new\"}");
+
+        var resource = app.Resources.ShouldHaveSingleItem();
+        resource.ConfigurationJson.ShouldBe("{\"a\":1}");
+        resource.DictionaryJson.ShouldBe("{\"k\":\"new\"}");
+    }
+
+    [Fact]
+    public void ChangeStatus_Suspended_SuspendsGrantAndSetsEnd()
+    {
+        var tenantApp = TenantApp.Grant(Guid.CreateVersion7(), Guid.CreateVersion7());
+        var end = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        tenantApp.ChangeStatus(TenantAppStatus.Suspended, end);
+
+        tenantApp.Status.ShouldBe(TenantAppStatus.Suspended);
+        tenantApp.ExpiresAt.ShouldBe(end);
     }
 }

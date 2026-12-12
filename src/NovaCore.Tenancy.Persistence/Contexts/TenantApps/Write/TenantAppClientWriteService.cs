@@ -1,22 +1,28 @@
 using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
+using NovaCore.Tenancy.Domain.Enums;
 using NovaCore.Tenancy.Persistence.Contexts.TenantApps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantApps.Write;
 
 public sealed class TenantAppClientWriteService(ITenantAppClientRepository repository) : ITenantAppClientWriteService, IPersistenceService
 {
-    public Task AddAsync(
-        TenantAppClient entity,
-        CancellationToken ct = default) => repository.AddAsync(entity, ct);
-
-    public Task UpdateAsync(
-        Guid id,
-        Action<TenantAppClient> change,
+    public async Task AddAsync(
+        TenantAppClient client,
         CancellationToken ct = default)
-        => repository.UpdateAsync(
+    {
+        await repository.AddAsync(client, ct);
+    }
+
+    public async Task RevokeAsync(
+        Guid id,
+        ClientRevocationReason reason,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
             id,
             query => query.Include(x => x.Resources),
-            change,
+            client => client.Revoke(reason),
             ct);
+    }
 }

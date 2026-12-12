@@ -1,4 +1,6 @@
+using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.Tenancy.Domain.Entities.Apps;
+using NovaCore.Tenancy.Domain.Settings;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 
@@ -13,12 +15,52 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Loads an app with its content, applies a change and stages it.
+    /// Stages new details and the active flag of an app.
     /// </summary>
     /// <param name="id">App id</param>
-    /// <param name="change">Change to apply</param>
-    Task UpdateAsync(
+    /// <param name="name">Name</param>
+    /// <param name="description">Description</param>
+    /// <param name="isActive">Is active</param>
+    Task UpdateDetailsAsync(
         Guid id,
-        Action<App> change,
+        string name,
+        string? description,
+        bool isActive,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages new settings; a section left null is kept.
+    /// </summary>
+    /// <param name="id">App id</param>
+    /// <param name="registration">New registration section</param>
+    /// <param name="branding">New branding section</param>
+    Task SetSettingsAsync(
+        Guid id,
+        RegistrationSettings? registration,
+        BrandingSettings? branding,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages new content of a language; a part left null is kept.
+    /// </summary>
+    /// <param name="id">App id</param>
+    /// <param name="language">Language; null is the fallback</param>
+    /// <param name="configurationJson">New configuration</param>
+    /// <param name="dictionaryJson">New dictionary</param>
+    Task SetResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        string? configurationJson,
+        string? dictionaryJson,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages the removal of the content of a language.
+    /// </summary>
+    /// <param name="id">App id</param>
+    /// <param name="language">Language; null is the fallback</param>
+    Task RemoveResourceAsync(
+        Guid id,
+        LanguageCode? language,
         CancellationToken ct = default);
 }

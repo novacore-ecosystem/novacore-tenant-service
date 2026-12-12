@@ -80,35 +80,26 @@ public sealed class TenantAppHandlersTests
     }
 
     [Fact]
-    public async Task SetStatus_Suspend_SuspendsGrant()
+    public async Task SetStatus_PassesStatusAndEndOfAccess()
     {
-        var tenantApp = TenantApp.Grant(Guid.CreateVersion7(), Guid.CreateVersion7());
-        _writes
-            .UpdateAsync(tenantApp.Id, Arg.Do<Action<TenantApp>>(change => change(tenantApp)), Arg.Any<CancellationToken>())
-            .Returns(Task.CompletedTask);
+        var id = Guid.CreateVersion7();
         var handler = new SetTenantAppStatusHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetTenantAppStatusCommand(tenantApp.Id, TenantAppStatus.Suspended, null));
+        await handler.Handle(new SetTenantAppStatusCommand(id, TenantAppStatus.Suspended, null));
 
-        tenantApp.Status.ShouldBe(TenantAppStatus.Suspended);
+        await _writes.Received(1).SetStatusAsync(id, TenantAppStatus.Suspended, null, Arg.Any<CancellationToken>());
+        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]
-    public async Task SetSettings_RaisesRevisionAndKeepsOtherSections()
+    public async Task SetSettings_PassesSectionsAndSaves()
     {
-        var tenantApp = TenantApp.Grant(Guid.CreateVersion7(), Guid.CreateVersion7());
-        tenantApp.SetMetadata(new AppMetadata { Branding = new BrandingSettings { BusinessName = "Acme" } });
-        _writes
-            .UpdateAsync(tenantApp.Id, Arg.Do<Action<TenantApp>>(change => change(tenantApp)), Arg.Any<CancellationToken>())
-            .Returns(Task.CompletedTask);
+        var id = Guid.CreateVersion7();
+        var registration = new RegistrationSettings { RequireApproval = true };
         var handler = new SetTenantAppSettingsHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetTenantAppSettingsCommand(
-            tenantApp.Id,
-            new RegistrationSettings { RequireApproval = true },
-            null));
+        await handler.Handle(new SetTenantAppSettingsCommand(id, registration, null));
 
-        tenantApp.Revision.ShouldBe(2);
-        tenantApp.Metadata.Branding!.BusinessName.ShouldBe("Acme");
+        await _writes.Received(1).SetSettingsAsync(id, registration, null, Arg.Any<CancellationToken>());
     }
 }

@@ -11,21 +11,17 @@ public sealed class SetTenantAppResourceHandler(
         SetTenantAppResourceCommand request,
         CancellationToken ct = default)
     {
-        var language = string.IsNullOrWhiteSpace(request.Language) ? null : LanguageCode.Create(request.Language);
+        var language = string.IsNullOrWhiteSpace(request.Language)
+            ? null
+            : LanguageCode.Create(request.Language);
 
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await tenantAppWriteService.UpdateAsync(
+            await tenantAppWriteService.SetResourceAsync(
                 request.Id,
-                tenantApp =>
-                {
-                    var current = tenantApp.Resources.FirstOrDefault(x => x.LanguageCode == language);
-
-                    tenantApp.SetResource(
-                        language,
-                        request.ConfigurationJson ?? current?.ConfigurationJson ?? "{}",
-                        request.DictionaryJson ?? current?.DictionaryJson ?? "{}");
-                },
+                language,
+                request.ConfigurationJson,
+                request.DictionaryJson,
                 ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);

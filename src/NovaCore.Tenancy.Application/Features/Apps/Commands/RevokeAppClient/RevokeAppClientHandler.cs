@@ -13,10 +13,7 @@ public sealed class RevokeAppClientHandler(
     {
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await clientWriteService.UpdateAsync(
-                request.Id,
-                client => client.Revoke(ClientRevocationReason.AdminForced),
-                ct);
+            await clientWriteService.RevokeAsync(request.Id, ClientRevocationReason.AdminForced, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);
     }

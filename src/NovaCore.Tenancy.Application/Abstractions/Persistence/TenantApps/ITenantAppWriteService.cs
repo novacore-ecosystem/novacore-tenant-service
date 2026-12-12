@@ -1,4 +1,7 @@
+using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.Tenancy.Domain.Entities.TenantApps;
+using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Domain.Settings;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 
@@ -13,12 +16,50 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Loads a grant with its content, applies a change and stages it.
+    /// Stages a new state and end of access of a grant.
     /// </summary>
-    /// <param name="id">Tenant app id</param>
-    /// <param name="change">Change to apply</param>
-    Task UpdateAsync(
+    /// <param name="id">Grant id</param>
+    /// <param name="status">Requested state</param>
+    /// <param name="expiresAt">End of access</param>
+    Task SetStatusAsync(
         Guid id,
-        Action<TenantApp> change,
+        TenantAppStatus status,
+        DateTime? expiresAt,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages new settings; a section left null is kept.
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="registration">New registration section</param>
+    /// <param name="branding">New branding section</param>
+    Task SetSettingsAsync(
+        Guid id,
+        RegistrationSettings? registration,
+        BrandingSettings? branding,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages new content of a language; a part left null is kept.
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="language">Language; null is the fallback</param>
+    /// <param name="configurationJson">New configuration</param>
+    /// <param name="dictionaryJson">New dictionary</param>
+    Task SetResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        string? configurationJson,
+        string? dictionaryJson,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages the removal of the content of a language.
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="language">Language; null is the fallback</param>
+    Task RemoveResourceAsync(
+        Guid id,
+        LanguageCode? language,
         CancellationToken ct = default);
 }

@@ -11,11 +11,13 @@ public sealed class RemoveTenantAppResourceHandler(
         RemoveTenantAppResourceCommand request,
         CancellationToken ct = default)
     {
-        var language = string.IsNullOrWhiteSpace(request.Language) ? null : LanguageCode.Create(request.Language);
+        var language = string.IsNullOrWhiteSpace(request.Language)
+            ? null
+            : LanguageCode.Create(request.Language);
 
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await tenantAppWriteService.UpdateAsync(request.Id, tenantApp => tenantApp.RemoveResource(language), ct);
+            await tenantAppWriteService.RemoveResourceAsync(request.Id, language, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);
     }

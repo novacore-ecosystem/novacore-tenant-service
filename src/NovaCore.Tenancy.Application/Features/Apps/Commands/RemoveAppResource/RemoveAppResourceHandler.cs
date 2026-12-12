@@ -11,11 +11,13 @@ public sealed class RemoveAppResourceHandler(
         RemoveAppResourceCommand request,
         CancellationToken ct = default)
     {
-        var language = string.IsNullOrWhiteSpace(request.Language) ? null : LanguageCode.Create(request.Language);
+        var language = string.IsNullOrWhiteSpace(request.Language)
+            ? null
+            : LanguageCode.Create(request.Language);
 
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await appWriteService.UpdateAsync(request.Id, app => app.RemoveResource(language), ct);
+            await appWriteService.RemoveResourceAsync(request.Id, language, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);
     }

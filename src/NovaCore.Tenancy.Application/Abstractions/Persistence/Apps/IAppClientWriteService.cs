@@ -1,4 +1,5 @@
 using NovaCore.Tenancy.Domain.Entities.Apps;
+using NovaCore.Tenancy.Domain.Enums;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 
@@ -13,12 +14,12 @@ public interface IAppClientWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Loads a client with its content, applies a change and stages it.
+    /// Stages the revocation of a client.
     /// </summary>
     /// <param name="id">Client id</param>
-    /// <param name="change">Change to apply</param>
-    Task UpdateAsync(
+    /// <param name="reason">Why it is revoked</param>
+    Task RevokeAsync(
         Guid id,
-        Action<AppClient> change,
+        ClientRevocationReason reason,
         CancellationToken ct = default);
 }

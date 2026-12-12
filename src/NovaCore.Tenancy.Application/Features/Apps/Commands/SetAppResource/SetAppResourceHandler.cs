@@ -11,21 +11,17 @@ public sealed class SetAppResourceHandler(
         SetAppResourceCommand request,
         CancellationToken ct = default)
     {
-        var language = string.IsNullOrWhiteSpace(request.Language) ? null : LanguageCode.Create(request.Language);
+        var language = string.IsNullOrWhiteSpace(request.Language)
+            ? null
+            : LanguageCode.Create(request.Language);
 
         await unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            await appWriteService.UpdateAsync(
+            await appWriteService.SetResourceAsync(
                 request.Id,
-                app =>
-                {
-                    var current = app.Resources.FirstOrDefault(x => x.LanguageCode == language);
-
-                    app.SetResource(
-                        language,
-                        request.ConfigurationJson ?? current?.ConfigurationJson ?? "{}",
-                        request.DictionaryJson ?? current?.DictionaryJson ?? "{}");
-                },
+                language,
+                request.ConfigurationJson,
+                request.DictionaryJson,
                 ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);
