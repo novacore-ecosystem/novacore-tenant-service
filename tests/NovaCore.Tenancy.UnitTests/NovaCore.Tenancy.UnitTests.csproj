@@ -7,6 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\NovaCore.Tenancy.Application\NovaCore.Tenancy.Application.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Tenancy.Domain\NovaCore.Tenancy.Domain.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Tenancy.DbMigrator\NovaCore.Tenancy.DbMigrator.csproj" />
   </ItemGroup>
 
   <ItemGroup>
