@@ -24,11 +24,12 @@ The reference is `appsettings.json` of the API and the migrator: every `{{name}}
 |---|---|
 | `ConnectionStrings__DefaultConnection` | PostgreSQL of this service |
 | `Cache__ConnectionString` | Redis shared with consumers |
+| `Mongo__ConnectionString` | Mongo shared by services, holds the outbox |
 | `Kafka__BootstrapServers` | Brokers |
 | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
 | `Encryption__Keys__v1`, `Encryption__DistributionKey` | Base64 32-byte keys (`openssl rand -base64 32`). To rotate, add `v2` and set `Encryption__ActiveKeyId` |
 | `ServiceAccess__ApiKey` | Key of service-to-service gRPC calls |
-| `Logging__Seq__Url`, `Observability__ApmServerUrl` | Log and trace collectors |
+| `Logging__Seq__Url`, `Tracing__Endpoint` | Log and trace collectors |
 | `Seeders__operators__processors__seedRootOperator__Username` / `Email` / `Password` | First operator |
 | `Seeders__services__processors__seedServices__Items__0__...` | Services to register |
 
