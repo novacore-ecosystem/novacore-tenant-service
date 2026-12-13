@@ -55,7 +55,7 @@ public static class DependencyInjection
             .AddOperatorAuthentication()
             .AddBuildingBlockAuthorization()
             .AddSwaggerDocumentation(SwaggerOptions)
-            .AddHttpAuditMetadataProvider("Tenancy")
+            .AddHttpAuditMetadataProvider("tenancy-service")
             .AddCors(configuration)
             .AddCarter(new DependencyContextAssemblyCatalog(typeof(DependencyInjection).Assembly))
             .AddHealthCheckServices()
