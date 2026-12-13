@@ -1,5 +1,8 @@
 using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
+using NovaCore.BuildingBlock.Application.Abstractions.Services;
 using NovaCore.BuildingBlock.Application.Exceptions;
+using NovaCore.BuildingBlock.Contract.Tenants.Events;
+using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
@@ -21,6 +24,8 @@ public sealed class TenantAppHandlersTests
     private readonly ITenantAppReadService _reads = Substitute.For<ITenantAppReadService>();
     private readonly ITenantAppWriteService _writes = Substitute.For<ITenantAppWriteService>();
     private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
+    private readonly IEventOutbox _outbox = Substitute.For<IEventOutbox>();
+    private readonly ICurrentUserService _currentUser = Substitute.For<ICurrentUserService>();
 
     public TenantAppHandlersTests()
     {
@@ -33,7 +38,14 @@ public sealed class TenantAppHandlersTests
             });
     }
 
-    private GrantTenantAppHandler GrantHandler() => new(_tenants, _apps, _reads, _writes, _unitOfWork);
+    private GrantTenantAppHandler GrantHandler() => new(
+        _tenants,
+        _apps,
+        _reads,
+        _writes,
+        _unitOfWork,
+        _outbox,
+        _currentUser);
 
     private static AppDetailDto AppDetail(Guid id, bool isActive = true)
         => new(id, "console", "Console", null, isActive, 0, "{}", []);
@@ -76,6 +88,9 @@ public sealed class TenantAppHandlersTests
 
         await _writes.Received(1).AddAsync(
             Arg.Is<TenantApp>(x => x!.TenantId == tenantId && x.AppId == appId),
+            Arg.Any<CancellationToken>());
+        await _outbox.Received(1).PublishAsync(
+            Arg.Is<TenantAppLinkedIntegrationEvent>(x => x!.TenantId == tenantId && x.AppId == appId && x.AppCode == "console"),
             Arg.Any<CancellationToken>());
     }
 

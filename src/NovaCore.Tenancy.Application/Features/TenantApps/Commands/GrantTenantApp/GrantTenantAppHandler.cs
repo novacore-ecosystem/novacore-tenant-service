@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.Contract.Tenants.Events;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
@@ -12,7 +13,9 @@ public sealed class GrantTenantAppHandler(
     IAppReadService appReadService,
     ITenantAppReadService tenantAppReadService,
     ITenantAppWriteService tenantAppWriteService,
-    IUnitOfWork unitOfWork) : ICommandHandler<GrantTenantAppCommand, Guid>
+    IUnitOfWork unitOfWork,
+    IEventOutbox eventOutbox,
+    ICurrentUserService currentUser) : ICommandHandler<GrantTenantAppCommand, Guid>
 {
     public async Task<Guid> Handle(
         GrantTenantAppCommand request,
@@ -43,6 +46,13 @@ public sealed class GrantTenantAppHandler(
             await tenantAppWriteService.AddAsync(tenantApp, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }, ct: ct);
+
+        var appLinked = new TenantAppLinkedIntegrationEvent(
+            request.TenantId,
+            request.AppId,
+            app.Code,
+            currentUser.GetCorrelationId());
+        await eventOutbox.PublishAsync(appLinked, ct);
 
         return tenantApp.Id;
     }
