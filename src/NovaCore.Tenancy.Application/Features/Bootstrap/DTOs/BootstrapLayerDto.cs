@@ -4,7 +4,8 @@ public sealed record BootstrapLayerDto(
     int Revision,
     string MetadataJson,
     BootstrapResourceDto[] Resources,
-    Guid OwnerId = default);
+    Guid OwnerId = default,
+    Guid? TenantId = null);
 
 public sealed record BootstrapResourceDto(
     string? LanguageCode,

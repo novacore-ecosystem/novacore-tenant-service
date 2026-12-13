@@ -51,6 +51,27 @@ public sealed class ClientSettingsRefresherTests
     }
 
     [Fact]
+    public async Task Refresh_ClientOfATenant_CachesTenantId()
+    {
+        var tenantId = Guid.CreateVersion7();
+        BootstrapLayerDto[] layers =
+        [
+            new(1, "{}", [], _appId),
+            new(1, "{}", [], Guid.CreateVersion7(), tenantId),
+            new(1, "{}", [], _clientId)
+        ];
+        _reads.FindLayersAsync(Arg.Any<ClientPublicKey>(), Arg.Any<DateTime>(), Arg.Any<CancellationToken>())
+            .Returns(layers);
+
+        await _refresher.RefreshAsync(_scope);
+
+        await _cache.Received(1).SetAsync(
+            _key,
+            Arg.Is<ClientSettingsDocument>(x => x!.TenantId == tenantId && x.AppId == _appId),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task Refresh_UnusableClient_DropsEntry()
     {
         _reads.FindLayersAsync(Arg.Any<ClientPublicKey>(), Arg.Any<DateTime>(), Arg.Any<CancellationToken>())

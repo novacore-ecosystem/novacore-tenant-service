@@ -115,7 +115,9 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
         var app = await FindActiveAppAsync(tenantApp.AppId, ct);
         if (!tenantActive || app is null) return null;
 
-        return [ToLayer(app), ToLayer(tenantApp), ToLayer(client)];
+        var tenantLayer = ToLayer(tenantApp) with { TenantId = tenantApp.TenantId };
+
+        return [ToLayer(app), tenantLayer, ToLayer(client)];
     }
 
     /// <summary>

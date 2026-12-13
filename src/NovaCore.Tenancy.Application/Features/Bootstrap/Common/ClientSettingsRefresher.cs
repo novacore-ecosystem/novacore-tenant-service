@@ -52,12 +52,16 @@ public sealed class ClientSettingsRefresher(
 
         var bootstrap = bootstrapBuilder.Build(layers, null);
         var settings = AppMetadata.FromJson<AppMetadata>(bootstrap.Settings.ToJsonString());
+        var tenantId = layers
+            .Select(x => x.TenantId)
+            .FirstOrDefault(x => x is not null);
         var document = new ClientSettingsDocument(
             bootstrap.Version,
             layers[0].OwnerId,
             layers[^1].OwnerId,
             settings.Registration,
-            settings.Branding);
+            settings.Branding,
+            tenantId);
 
         await cache.SetAsync(
             key,
