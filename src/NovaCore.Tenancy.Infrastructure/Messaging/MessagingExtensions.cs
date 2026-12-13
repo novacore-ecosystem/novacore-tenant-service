@@ -9,6 +9,7 @@ using NovaCore.BuildingBlock.Messaging.Mongo;
 using NovaCore.BuildingBlock.Messaging.Mongo.Configuration;
 using NovaCore.BuildingBlock.Messaging.Outbox;
 using NovaCore.BuildingBlock.Messaging.Outbox.Configuration;
+using NovaCore.BuildingBlock.Persistence.Ef.AuditOutbox;
 
 namespace NovaCore.Tenancy.Infrastructure.Messaging;
 
@@ -42,6 +43,7 @@ internal static class MessagingExtensions
             Database = new MongoClient(mongo.ConnectionString).GetDatabase(mongo.Database)
         });
         services.AddOutbox(outbox);
+        services.AddAuditOutbox();
 
         return services;
     }
