@@ -1,13 +1,13 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.RemoveAppResource;
 
-namespace NovaCore.Tenancy.API.Endpoints.Apps;
+namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
 
 public sealed class RemoveAppResourceEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapDelete("/apps/{id:guid}/resources", async (
+        app.MapDelete("/admin/apps/{id:guid}/resources", async (
             [FromRoute] Guid id,
             [FromQuery] string? language,
             [FromServices] ISender sender,
@@ -17,7 +17,7 @@ public sealed class RemoveAppResourceEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Apps")
+        .WithTags("Apps (Admin)")
         .RequirePermissions(TenancyPermissions.App.Manage)
         .WithSummary("Tenancy_RemoveAppResource")
         .WithDisplayName("Remove App Resource API")

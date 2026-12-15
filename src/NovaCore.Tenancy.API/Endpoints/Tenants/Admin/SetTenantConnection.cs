@@ -2,7 +2,7 @@ using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.SetTenantConnection;
 using NovaCore.Tenancy.Domain.Enums;
 
-namespace NovaCore.Tenancy.API.Endpoints.Tenants;
+namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;
 
 public record SetTenantConnectionRequest(
     string ServiceCode,
@@ -14,7 +14,7 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/tenants/{id:guid}/connections", async (
+        app.MapPut("/admin/tenants/{id:guid}/connections", async (
             [FromRoute] Guid id,
             [FromBody] SetTenantConnectionRequest request,
             [FromServices] ISender sender,
@@ -29,7 +29,7 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Tenants")
+        .WithTags("Tenants (Admin)")
         .RequirePermissions(TenancyPermissions.Tenant.Manage)
         .WithSummary("Tenancy_SetTenantConnection")
         .WithDisplayName("Set Tenant Connection API")

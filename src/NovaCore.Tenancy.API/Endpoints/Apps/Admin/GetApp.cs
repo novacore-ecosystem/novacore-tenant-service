@@ -2,13 +2,13 @@ using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
 using NovaCore.Tenancy.Application.Features.Apps.Queries.GetApp;
 
-namespace NovaCore.Tenancy.API.Endpoints.Apps;
+namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
 
 public sealed class GetAppEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/apps/{id:guid}", async (
+        app.MapGet("/admin/apps/{id:guid}", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -17,7 +17,7 @@ public sealed class GetAppEndpoint : ICarterModule
             var response = await sender.Send(query, ct);
             return ApiResponse<AppDetailDto>.Ok(response);
         })
-        .WithTags("Apps")
+        .WithTags("Apps (Admin)")
         .RequirePermissions(TenancyPermissions.App.View)
         .WithSummary("Tenancy_GetApp")
         .WithDisplayName("Get App API")

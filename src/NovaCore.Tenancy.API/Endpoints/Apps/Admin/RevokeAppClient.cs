@@ -1,13 +1,13 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.RevokeAppClient;
 
-namespace NovaCore.Tenancy.API.Endpoints.Apps;
+namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
 
 public sealed class RevokeAppClientEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/app-clients/{id:guid}/revoke", async (
+        app.MapPut("/admin/app-clients/{id:guid}/revoke", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -16,7 +16,7 @@ public sealed class RevokeAppClientEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Apps")
+        .WithTags("Apps (Admin)")
         .RequirePermissions(TenancyPermissions.App.Manage)
         .WithSummary("Tenancy_RevokeAppClient")
         .WithDisplayName("Revoke App Client API")

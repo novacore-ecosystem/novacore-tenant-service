@@ -1,7 +1,7 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.CreateTenant;
 
-namespace NovaCore.Tenancy.API.Endpoints.Tenants;
+namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;
 
 public record CreateTenantRequest(
     string Code,
@@ -13,7 +13,7 @@ public sealed class CreateTenantEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/tenants", async (
+        app.MapPost("/admin/tenants", async (
             [FromBody] CreateTenantRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -26,7 +26,7 @@ public sealed class CreateTenantEndpoint : ICarterModule
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Tenants")
+        .WithTags("Tenants (Admin)")
         .RequirePermissions(TenancyPermissions.Tenant.Manage)
         .WithSummary("Tenancy_CreateTenant")
         .WithDisplayName("Create Tenant API")

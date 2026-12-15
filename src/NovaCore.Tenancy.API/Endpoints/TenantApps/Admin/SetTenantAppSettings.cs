@@ -2,7 +2,7 @@ using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
 using NovaCore.Tenancy.Domain.Settings;
 
-namespace NovaCore.Tenancy.API.Endpoints.TenantApps;
+namespace NovaCore.Tenancy.API.Endpoints.TenantApps.Admin;
 
 public sealed record SetTenantAppSettingsRequest(
     RegistrationSettings? Registration,
@@ -12,7 +12,7 @@ public sealed class SetTenantAppSettingsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/tenant-apps/{id:guid}/settings", async (
+        app.MapPut("/admin/tenant-apps/{id:guid}/settings", async (
             [FromRoute] Guid id,
             [FromBody] SetTenantAppSettingsRequest request,
             [FromServices] ISender sender,
@@ -25,7 +25,7 @@ public sealed class SetTenantAppSettingsEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("TenantApps")
+        .WithTags("TenantApps (Admin)")
         .RequirePermissions(TenancyPermissions.Tenant.Manage)
         .WithSummary("Tenancy_SetTenantAppSettings")
         .WithDisplayName("Set Tenant App Settings API")

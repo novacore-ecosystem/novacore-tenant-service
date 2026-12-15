@@ -1,7 +1,7 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.UpdateTenant;
 
-namespace NovaCore.Tenancy.API.Endpoints.Tenants;
+namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;
 
 public record UpdateTenantRequest(
     string Name,
@@ -12,7 +12,7 @@ public sealed class UpdateTenantEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/tenants/{id:guid}", async (
+        app.MapPut("/admin/tenants/{id:guid}", async (
             [FromRoute] Guid id,
             [FromBody] UpdateTenantRequest request,
             [FromServices] ISender sender,
@@ -26,7 +26,7 @@ public sealed class UpdateTenantEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Tenants")
+        .WithTags("Tenants (Admin)")
         .RequirePermissions(TenancyPermissions.Tenant.Manage)
         .WithSummary("Tenancy_UpdateTenant")
         .WithDisplayName("Update Tenant API")

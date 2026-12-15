@@ -2,7 +2,7 @@ using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
 using NovaCore.Tenancy.Application.Features.Tenants.Queries.ListTenants;
 
-namespace NovaCore.Tenancy.API.Endpoints.Tenants;
+namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;
 
 public sealed class ListTenantsEndpoint : ICarterModule
 {
@@ -18,7 +18,7 @@ public sealed class ListTenantsEndpoint : ICarterModule
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/tenants", async (
+        app.MapGet("/admin/tenants", async (
             [FromQuery] string? search,
             [FromQuery] int? page,
             [FromQuery] int? pageSize,
@@ -32,7 +32,7 @@ public sealed class ListTenantsEndpoint : ICarterModule
             var response = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<TenantListItemDto>>.Ok(response);
         })
-        .WithTags("Tenants")
+        .WithTags("Tenants (Admin)")
         .RequirePermissions(TenancyPermissions.Tenant.View)
         .WithSummary("Tenancy_ListTenants")
         .WithDisplayName("List Tenants API")

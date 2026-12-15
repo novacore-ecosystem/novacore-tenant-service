@@ -1,24 +1,24 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
-using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppResource;
+using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
 
-namespace NovaCore.Tenancy.API.Endpoints.TenantApps;
+namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
 
-public sealed record SetTenantAppResourceRequest(
+public sealed record SetAppResourceRequest(
     string? ConfigurationJson,
     string? DictionaryJson);
 
-public sealed class SetTenantAppResourceEndpoint : ICarterModule
+public sealed class SetAppResourceEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/tenant-apps/{id:guid}/resources", async (
+        app.MapPut("/admin/apps/{id:guid}/resources", async (
             [FromRoute] Guid id,
             [FromQuery] string? language,
-            [FromBody] SetTenantAppResourceRequest request,
+            [FromBody] SetAppResourceRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var command = new SetTenantAppResourceCommand(
+            var command = new SetAppResourceCommand(
                 id,
                 language,
                 request.ConfigurationJson,
@@ -26,10 +26,10 @@ public sealed class SetTenantAppResourceEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("TenantApps")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
-        .WithSummary("Tenancy_SetTenantAppResource")
-        .WithDisplayName("Set Tenant App Resource API")
+        .WithTags("Apps (Admin)")
+        .RequirePermissions(TenancyPermissions.App.Manage)
+        .WithSummary("Tenancy_SetAppResource")
+        .WithDisplayName("Set App Resource API")
         .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
         .Produces<ApiResponse<Guid>>();
     }

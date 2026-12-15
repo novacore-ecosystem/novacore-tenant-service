@@ -1,24 +1,24 @@
 using NovaCore.Tenancy.Application.Common.Permissions;
-using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
+using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppResource;
 
-namespace NovaCore.Tenancy.API.Endpoints.Apps;
+namespace NovaCore.Tenancy.API.Endpoints.TenantApps.Admin;
 
-public sealed record SetAppResourceRequest(
+public sealed record SetTenantAppResourceRequest(
     string? ConfigurationJson,
     string? DictionaryJson);
 
-public sealed class SetAppResourceEndpoint : ICarterModule
+public sealed class SetTenantAppResourceEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/apps/{id:guid}/resources", async (
+        app.MapPut("/admin/tenant-apps/{id:guid}/resources", async (
             [FromRoute] Guid id,
             [FromQuery] string? language,
-            [FromBody] SetAppResourceRequest request,
+            [FromBody] SetTenantAppResourceRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var command = new SetAppResourceCommand(
+            var command = new SetTenantAppResourceCommand(
                 id,
                 language,
                 request.ConfigurationJson,
@@ -26,10 +26,10 @@ public sealed class SetAppResourceEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Apps")
-        .RequirePermissions(TenancyPermissions.App.Manage)
-        .WithSummary("Tenancy_SetAppResource")
-        .WithDisplayName("Set App Resource API")
+        .WithTags("TenantApps (Admin)")
+        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .WithSummary("Tenancy_SetTenantAppResource")
+        .WithDisplayName("Set Tenant App Resource API")
         .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
         .Produces<ApiResponse<Guid>>();
     }
