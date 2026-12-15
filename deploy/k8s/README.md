@@ -23,8 +23,8 @@ The reference is `appsettings.json` of the API and the migrator: every `{{name}}
 | Key | Value |
 |---|---|
 | `ConnectionStrings__DefaultConnection` | PostgreSQL of this service |
-| `Cache__ConnectionString` | Redis shared with consumers |
-| `Mongo__ConnectionString` | Mongo shared by services, holds the outbox |
+| `Redis__ConnectionString` | Redis shared with consumers |
+| `ConnectionStrings__MongoDB` | Mongo shared by services, holds the outbox |
 | `Kafka__BootstrapServers` | Brokers |
 | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
 | `Encryption__Keys__v1`, `Encryption__DistributionKey` | Base64 32-byte keys (`openssl rand -base64 32`). To rotate, add `v2` and set `Encryption__ActiveKeyId` |

@@ -87,7 +87,7 @@ tests/
    | Key | Purpose |
    |---|---|
    | `ConnectionStrings__DefaultConnection` | This service's PostgreSQL database |
-   | `Cache__ConnectionString` | Redis |
+   | `Redis__ConnectionString` | Redis |
    | `Kafka__BootstrapServers` | Kafka brokers |
    | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens |
    | `Encryption__ActiveKeyId`, `Encryption__Keys__<id>` | AES-256 keys (base64) for stored secrets |
