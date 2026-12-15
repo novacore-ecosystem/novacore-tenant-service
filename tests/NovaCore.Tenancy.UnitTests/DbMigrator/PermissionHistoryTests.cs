@@ -1,5 +1,7 @@
+using NovaCore.BuildingBlock.Migration;
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
+using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.Models;
 
 namespace NovaCore.Tenancy.UnitTests.DbMigrator;
 
@@ -43,7 +45,7 @@ public sealed class PermissionHistoryTests
     [Fact]
     public void ShippedHistory_MatchesDeclaredPermissions()
     {
-        var folder = Path.Combine(AppContext.BaseDirectory, "PermissionHistory");
+        var folder = PermissionHistoryLoader.SeedsFolder;
         var catalog = PermissionCatalogFolder.Fold(PermissionHistoryLoader.Load(folder));
         var declared = typeof(TenancyPermissions).GetNestedTypes()
             .SelectMany(x => x.GetFields())
