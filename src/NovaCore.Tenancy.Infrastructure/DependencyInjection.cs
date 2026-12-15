@@ -31,8 +31,7 @@ public static class DependencyInjection
     {
         services
             .AddAppLogger()
-            .AddRedisCache(configuration["Cache:ConnectionString"]
-                ?? throw new InvalidOperationException("Cache:ConnectionString is not configured."))
+            .AddRedisCache(options => configuration.GetSection("Redis").Bind(options))
             .AddSecurity(configuration)
             .AddTokenIssuing(configuration)
             .AddConfigurationCache(configuration)
