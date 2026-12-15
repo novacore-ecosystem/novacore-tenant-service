@@ -19,7 +19,11 @@ public sealed class LoginHandler(
         var account = await operatorReadService.FindByUsernameAsync(username, ct);
 
         // One message for every failure so callers cannot probe which accounts exist
-        if (account is not { IsActive: true } || !passwordService.Verify(account.PasswordHash, request.Password))
+        if (account is not { IsActive: true })
+            throw new UnauthorizedException("Invalid username or password.");
+
+        var isPasswordValid = passwordService.Verify(account.PasswordHash, request.Password);
+        if (!isPasswordValid)
             throw new UnauthorizedException("Invalid username or password.");
 
         await operatorWriteService.RecordLoginAsync(account.Id, ct);

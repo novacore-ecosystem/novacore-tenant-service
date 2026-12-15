@@ -15,7 +15,8 @@ public sealed class CreateTenantHandler(
         CancellationToken ct = default)
     {
         var code = TenantCode.Create(request.Code);
-        if (await tenantReadService.IsCodeTakenAsync(code, ct))
+        var isCodeTaken = await tenantReadService.IsCodeTakenAsync(code, ct);
+        if (isCodeTaken)
             throw new ConflictException($"Tenant code '{code.Value}' already exists.");
 
         var tenant = Tenant.Create(

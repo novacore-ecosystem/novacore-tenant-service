@@ -14,7 +14,8 @@ public sealed class CreateAppHandler(
         CancellationToken ct = default)
     {
         var code = AppCode.Create(request.Code);
-        if (await appReadService.IsCodeTakenAsync(code, ct))
+        var isCodeTaken = await appReadService.IsCodeTakenAsync(code, ct);
+        if (isCodeTaken)
             throw new ConflictException($"App code '{code.Value}' already exists.");
 
         var app = App.Create(
