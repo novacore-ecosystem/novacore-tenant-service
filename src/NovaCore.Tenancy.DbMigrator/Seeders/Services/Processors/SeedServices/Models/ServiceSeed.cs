@@ -1,4 +1,4 @@
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices.Models;
 
 public sealed class ServiceSeed
 {
