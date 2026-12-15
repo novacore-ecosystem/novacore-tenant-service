@@ -1,11 +1,9 @@
-using NovaCore.BuildingBlock.Migration.Processors;
+namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator.Models;
 
-namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator;
-
-public sealed class SeedRootOperatorOptions : ProcessorOptions
+public sealed class RootOperatorSeed
 {
-    /// <summary>Fixed id of the root operator.</summary>
-    public Guid Id { get; set; }
+    /// <summary>Fixed id of the root operator; generated when empty.</summary>
+    public string? Id { get; set; }
     /// <summary>Sign-in name.</summary>
     public string Username { get; set; } = string.Empty;
     /// <summary>Contact address.</summary>

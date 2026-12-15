@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
+using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Entities.Services;
 using NovaCore.Tenancy.Domain.ValueObjects;
@@ -16,16 +17,21 @@ namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
 /// </remarks>
 public sealed class SeedServicesProcessor(
     TenancyDbContext dbContext,
-    ISecretProtector secretProtector) : ProcessorBase<SeedServicesOptions>
+    ISecretProtector secretProtector) : ProcessorBase<ProcessorOptions>
 {
     public override string Name => ServiceSeederKeys.SeedServices;
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {
-        foreach (var seed in Options.Items)
+        var files = SeedFiles.Resolve(Path.Combine(SeedFiles.DirectoryOf(typeof(SeedServicesProcessor)), "Seeds"));
+        foreach (var file in files)
         {
-            var service = await FindOrAddAsync(seed, ct);
-            AddMissingTemplates(service, seed);
+            var seeds = await SeedFiles.ReadAsync<List<ServiceSeed>>(file, ct);
+            foreach (var seed in seeds)
+            {
+                var service = await FindOrAddAsync(seed, ct);
+                AddMissingTemplates(service, seed);
+            }
         }
 
         await dbContext.SaveChangesAsync(ct);

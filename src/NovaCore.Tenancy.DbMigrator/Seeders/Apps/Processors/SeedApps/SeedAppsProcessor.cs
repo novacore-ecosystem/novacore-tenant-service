@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
+using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Entities.Apps;
 using NovaCore.Tenancy.Domain.ValueObjects;
 using NovaCore.Tenancy.Persistence.Engine;
+using NovaCore.Tenancy.DbMigrator.Seeders.Apps.Processors.SeedApps.Models;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Apps.Processors.SeedApps;
 
@@ -13,21 +15,26 @@ namespace NovaCore.Tenancy.DbMigrator.Seeders.Apps.Processors.SeedApps;
 /// </summary>
 public sealed class SeedAppsProcessor(
     TenancyDbContext dbContext,
-    ILogger<SeedAppsProcessor> logger) : ProcessorBase<SeedAppsOptions>
+    ILogger<SeedAppsProcessor> logger) : ProcessorBase<ProcessorOptions>
 {
     public override string Name => AppSeederKeys.SeedApps;
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {
-        foreach (var seed in Options.Items)
+        var files = SeedFiles.Resolve(Path.Combine(SeedFiles.DirectoryOf(typeof(SeedAppsProcessor)), "Seeds"));
+        foreach (var file in files)
         {
-            var app = await EnsureAppAsync(seed, ct);
+            var seeds = await SeedFiles.ReadAsync<List<AppSeed>>(file, ct);
+            foreach (var seed in seeds)
+            {
+                var app = await EnsureAppAsync(seed, ct);
 
-            foreach (var clientSeed in seed.Clients)
-                await EnsureClientAsync(
-                    app,
-                    clientSeed,
-                    ct);
+                foreach (var clientSeed in seed.Clients)
+                    await EnsureClientAsync(
+                        app,
+                        clientSeed,
+                        ct);
+            }
         }
     }
 
