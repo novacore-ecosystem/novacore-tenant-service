@@ -9,14 +9,22 @@ namespace NovaCore.Tenancy.UnitTests.Domain.Entities.Bootstrap;
 
 public sealed class BootstrapOwnerTests
 {
-    private static App CreateApp() => App.Create(AppCode.Create("console"), "Console");
+    private static App CreateApp() => App.Create(
+        AppCode.Create("console"),
+        "Console");
 
     [Fact]
     public void SetMetadata_RaisesRevision()
     {
         var app = CreateApp();
 
-        app.SetMetadata(new AppMetadata { Branding = new BrandingSettings { BusinessName = "Nova" } });
+        app.SetMetadata(new AppMetadata
+        {
+            Branding = new BrandingSettings
+            {
+                BusinessName = "Nova",
+            },
+        });
 
         app.Revision.ShouldBe(1);
     }
@@ -30,14 +38,19 @@ public sealed class BootstrapOwnerTests
         app.SetResource(vi, "{}", "{\"a\":\"1\"}");
         app.SetResource(vi, "{}", "{\"a\":\"2\"}");
 
-        app.Resources.ShouldHaveSingleItem().DictionaryJson.ShouldBe("{\"a\":\"2\"}");
+        app.Resources
+            .ShouldHaveSingleItem()
+            .DictionaryJson
+            .ShouldBe("{\"a\":\"2\"}");
         app.Revision.ShouldBe(2);
     }
 
     [Fact]
     public void SetResource_NullLanguage_IsTheFallback()
     {
-        var tenantApp = TenantApp.Grant(Guid.CreateVersion7(), Guid.CreateVersion7());
+        var tenantApp = TenantApp.Grant(
+            Guid.CreateVersion7(),
+            Guid.CreateVersion7());
 
         tenantApp.SetResource(null, "{}", "{}");
 
@@ -56,7 +69,8 @@ public sealed class BootstrapOwnerTests
 
     [Fact]
     public void SetResource_InvalidJson_Throws()
-        => Should.Throw<Exception>(() => CreateApp().SetResource(null, "not json", "{}"));
+        => Should.Throw<Exception>(() => CreateApp()
+            .SetResource(null, "not json", "{}"));
 
     [Fact]
     public void ClientResource_BelongsToClient()
@@ -85,8 +99,17 @@ public sealed class BootstrapOwnerTests
     [Fact]
     public void ChangeStatus_Suspended_SuspendsGrantAndSetsEnd()
     {
-        var tenantApp = TenantApp.Grant(Guid.CreateVersion7(), Guid.CreateVersion7());
-        var end = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        var tenantApp = TenantApp.Grant(
+            Guid.CreateVersion7(),
+            Guid.CreateVersion7());
+        var end = new DateTime(
+            2027,
+            1,
+            1,
+            0,
+            0,
+            0,
+            DateTimeKind.Utc);
 
         tenantApp.ChangeStatus(TenantAppStatus.Suspended, end);
 

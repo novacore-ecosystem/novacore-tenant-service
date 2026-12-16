@@ -23,7 +23,10 @@ public sealed class AppHandlersTests
     public AppHandlersTests()
     {
         _unitOfWork
-            .ExecuteTransactionAsync(Arg.Any<Func<Task>>(), Arg.Any<Func<Task>?>(), Arg.Any<CancellationToken>())
+            .ExecuteTransactionAsync(
+                Arg.Any<Func<Task>>(),
+                Arg.Any<Func<Task>?>(),
+                Arg.Any<CancellationToken>())
             .Returns(async call =>
             {
                 await call.ArgAt<Func<Task>>(0)();
@@ -31,41 +34,75 @@ public sealed class AppHandlersTests
             });
     }
 
-    private static App CreateApp() => App.Create(AppCode.Create("console"), "Console");
+    private static App CreateApp() => App.Create(
+        AppCode.Create("console"),
+        "Console");
 
     [Fact]
     public async Task CreateApp_TakenCode_ThrowsConflict()
     {
-        _reads.IsCodeTakenAsync(Arg.Any<AppCode>(), Arg.Any<CancellationToken>()).Returns(true);
-        var handler = new CreateAppHandler(_reads, _writes, _unitOfWork);
+        _reads
+            .IsCodeTakenAsync(Arg.Any<AppCode>(), Arg.Any<CancellationToken>())
+            .Returns(true);
+        var handler = new CreateAppHandler(
+            _reads,
+            _writes,
+            _unitOfWork);
 
-        await Should.ThrowAsync<ConflictException>(() => handler.Handle(new CreateAppCommand("console", "Console", null)));
+        await Should.ThrowAsync<ConflictException>(() => handler.Handle(
+            new CreateAppCommand(
+                "console",
+                "Console",
+                null)));
     }
 
     [Fact]
     public async Task CreateApp_Free_StagesAppAndSaves()
     {
-        var handler = new CreateAppHandler(_reads, _writes, _unitOfWork);
+        var handler = new CreateAppHandler(
+            _reads,
+            _writes,
+            _unitOfWork);
 
-        await handler.Handle(new CreateAppCommand("console", " Console ", null));
+        await handler.Handle(
+            new CreateAppCommand(
+                "console",
+                " Console ",
+                null));
 
         await _writes.Received(1).AddAsync(
             Arg.Is<App>(x => x!.Name == "Console" && x.Code.Value == "console"),
             Arg.Any<CancellationToken>());
-        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
+        await _unitOfWork
+            .Received(1)
+            .SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task SetAppSettings_PassesSectionsAndSaves()
     {
         var id = Guid.CreateVersion7();
-        var registration = new RegistrationSettings { RequireApproval = true };
+        var registration = new RegistrationSettings
+        {
+            RequireApproval = true,
+        };
         var handler = new SetAppSettingsHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetAppSettingsCommand(id, registration, null));
+        await handler.Handle(new SetAppSettingsCommand(
+            id,
+            registration,
+            null));
 
-        await _writes.Received(1).SetSettingsAsync(id, registration, null, Arg.Any<CancellationToken>());
-        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
+        await _writes
+            .Received(1)
+            .SetSettingsAsync(
+                id,
+                registration,
+                null,
+                Arg.Any<CancellationToken>());
+        await _unitOfWork
+            .Received(1)
+            .SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -74,7 +111,12 @@ public sealed class AppHandlersTests
         var id = Guid.CreateVersion7();
         var handler = new SetAppResourceHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetAppResourceCommand(id, "vi", null, "{\"k\":\"new\"}"));
+        await handler.Handle(
+            new SetAppResourceCommand(
+                id,
+                "vi",
+                null,
+                "{\"k\":\"new\"}"));
 
         await _writes.Received(1).SetResourceAsync(
             id,
@@ -87,23 +129,50 @@ public sealed class AppHandlersTests
     [Fact]
     public async Task CreateAppClient_UnknownApp_ThrowsNotFound()
     {
-        _reads.GetDetailAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns((AppDetailDto?)null);
-        var handler = new CreateAppClientHandler(_reads, _clientWrites, _unitOfWork);
+        _reads
+            .GetDetailAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
+            .Returns((AppDetailDto?)null);
+        var handler = new CreateAppClientHandler(
+            _reads,
+            _clientWrites,
+            _unitOfWork);
 
-        await Should.ThrowAsync<NotFoundException>(() => handler.Handle(new CreateAppClientCommand(Guid.CreateVersion7(), "web", null)));
+        await Should.ThrowAsync<NotFoundException>(() => handler.Handle(
+            new CreateAppClientCommand(
+                Guid.CreateVersion7(),
+                "web",
+                null)));
     }
 
     [Fact]
     public async Task CreateAppClient_Valid_ReturnsGeneratedKey()
     {
         var id = Guid.CreateVersion7();
-        _reads.GetDetailAsync(id, Arg.Any<CancellationToken>())
-            .Returns(new AppDetailDto(id, "console", "Console", null, true, 0, "{}", []));
-        var handler = new CreateAppClientHandler(_reads, _clientWrites, _unitOfWork);
+        _reads
+            .GetDetailAsync(id, Arg.Any<CancellationToken>())
+            .Returns(
+                new AppDetailDto(
+                    id,
+                    "console",
+                    "Console",
+                    null,
+                    true,
+                    0,
+                    "{}",
+                    []));
+        var handler = new CreateAppClientHandler(
+            _reads,
+            _clientWrites,
+            _unitOfWork);
 
-        var result = await handler.Handle(new CreateAppClientCommand(id, " web ", null));
+        var result = await handler.Handle(
+            new CreateAppClientCommand(id, " web ", null));
 
         result.PublicKey.Length.ShouldBe(ClientPublicKey.Length);
-        await _clientWrites.Received(1).AddAsync(Arg.Is<AppClient>(x => x!.Name == "web"), Arg.Any<CancellationToken>());
+        await _clientWrites
+            .Received(1)
+            .AddAsync(
+                Arg.Is<AppClient>(x => x!.Name == "web"),
+                Arg.Any<CancellationToken>());
     }
 }

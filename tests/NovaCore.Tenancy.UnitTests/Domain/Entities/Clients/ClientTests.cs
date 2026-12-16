@@ -17,7 +17,9 @@ public sealed class ClientTests
 
     [Fact]
     public void TenantAppClient_Create_RequiresTenantApp()
-        => Should.Throw<Exception>(() => TenantAppClient.Create(Guid.Empty, "admin"));
+        => Should.Throw<Exception>(() => TenantAppClient.Create(
+            Guid.Empty,
+            "admin"));
 
     [Fact]
     public void Revoke_StopsUsageAndKeepsReason()
@@ -33,12 +35,17 @@ public sealed class ClientTests
     [Fact]
     public void IsUsable_AfterExpiry_IsFalse()
     {
-        var client = AppClient.Create(Guid.CreateVersion7(), "site", DateTime.UtcNow.AddMinutes(1));
+        var client = AppClient.Create(
+            Guid.CreateVersion7(),
+            "site",
+            DateTime.UtcNow.AddMinutes(1));
 
         client.IsUsable(DateTime.UtcNow.AddMinutes(2)).ShouldBeFalse();
     }
 
     [Fact]
     public void Create_WithoutName_Throws()
-        => Should.Throw<Exception>(() => AppClient.Create(Guid.CreateVersion7(), " "));
+        => Should.Throw<Exception>(() => AppClient.Create(
+            Guid.CreateVersion7(),
+            " "));
 }

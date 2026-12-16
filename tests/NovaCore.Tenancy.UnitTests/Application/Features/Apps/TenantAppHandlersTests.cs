@@ -30,7 +30,10 @@ public sealed class TenantAppHandlersTests
     public TenantAppHandlersTests()
     {
         _unitOfWork
-            .ExecuteTransactionAsync(Arg.Any<Func<Task>>(), Arg.Any<Func<Task>?>(), Arg.Any<CancellationToken>())
+            .ExecuteTransactionAsync(
+                Arg.Any<Func<Task>>(),
+                Arg.Any<Func<Task>?>(),
+                Arg.Any<CancellationToken>())
             .Returns(async call =>
             {
                 await call.ArgAt<Func<Task>>(0)();
@@ -48,20 +51,45 @@ public sealed class TenantAppHandlersTests
         _currentUser);
 
     private static AppDetailDto AppDetail(Guid id, bool isActive = true)
-        => new(id, "console", "Console", null, isActive, 0, "{}", []);
+        => new(
+            id,
+            "console",
+            "Console",
+            null,
+            isActive,
+            0,
+            "{}",
+            []);
 
     private static TenantDetailDto TenantDetail(Guid id)
-        => new(id, "acme", "Acme", null, null, TenantStatus.Active, 1, DateTime.UtcNow, DateTime.UtcNow);
+        => new(
+            id,
+            "acme",
+            "Acme",
+            null,
+            null,
+            TenantStatus.Active,
+            1,
+            DateTime.UtcNow,
+            DateTime.UtcNow);
 
     [Fact]
     public async Task Grant_InactiveApp_ThrowsConflict()
     {
         var tenantId = Guid.CreateVersion7();
         var appId = Guid.CreateVersion7();
-        _tenants.GetDetailAsync(tenantId, Arg.Any<CancellationToken>()).Returns(TenantDetail(tenantId));
-        _apps.GetDetailAsync(appId, Arg.Any<CancellationToken>()).Returns(AppDetail(appId, isActive: false));
+        _tenants
+            .GetDetailAsync(tenantId, Arg.Any<CancellationToken>())
+            .Returns(TenantDetail(tenantId));
+        _apps
+            .GetDetailAsync(appId, Arg.Any<CancellationToken>())
+            .Returns(AppDetail(appId, isActive: false));
 
-        await Should.ThrowAsync<ConflictException>(() => GrantHandler().Handle(new GrantTenantAppCommand(tenantId, appId, null)));
+        await Should.ThrowAsync<ConflictException>(() => GrantHandler()
+            .Handle(new GrantTenantAppCommand(
+                tenantId,
+                appId,
+                null)));
     }
 
     [Fact]
@@ -69,11 +97,24 @@ public sealed class TenantAppHandlersTests
     {
         var tenantId = Guid.CreateVersion7();
         var appId = Guid.CreateVersion7();
-        _tenants.GetDetailAsync(tenantId, Arg.Any<CancellationToken>()).Returns(TenantDetail(tenantId));
-        _apps.GetDetailAsync(appId, Arg.Any<CancellationToken>()).Returns(AppDetail(appId));
-        _reads.IsGrantedAsync(tenantId, appId, Arg.Any<CancellationToken>()).Returns(true);
+        _tenants
+            .GetDetailAsync(tenantId, Arg.Any<CancellationToken>())
+            .Returns(TenantDetail(tenantId));
+        _apps
+            .GetDetailAsync(appId, Arg.Any<CancellationToken>())
+            .Returns(AppDetail(appId));
+        _reads
+            .IsGrantedAsync(
+                tenantId,
+                appId,
+                Arg.Any<CancellationToken>())
+            .Returns(true);
 
-        await Should.ThrowAsync<ConflictException>(() => GrantHandler().Handle(new GrantTenantAppCommand(tenantId, appId, null)));
+        await Should.ThrowAsync<ConflictException>(() => GrantHandler()
+            .Handle(new GrantTenantAppCommand(
+                tenantId,
+                appId,
+                null)));
     }
 
     [Fact]
@@ -81,10 +122,18 @@ public sealed class TenantAppHandlersTests
     {
         var tenantId = Guid.CreateVersion7();
         var appId = Guid.CreateVersion7();
-        _tenants.GetDetailAsync(tenantId, Arg.Any<CancellationToken>()).Returns(TenantDetail(tenantId));
-        _apps.GetDetailAsync(appId, Arg.Any<CancellationToken>()).Returns(AppDetail(appId));
+        _tenants
+            .GetDetailAsync(tenantId, Arg.Any<CancellationToken>())
+            .Returns(TenantDetail(tenantId));
+        _apps
+            .GetDetailAsync(appId, Arg.Any<CancellationToken>())
+            .Returns(AppDetail(appId));
 
-        await GrantHandler().Handle(new GrantTenantAppCommand(tenantId, appId, null));
+        await GrantHandler()
+            .Handle(new GrantTenantAppCommand(
+                tenantId,
+                appId,
+                null));
 
         await _writes.Received(1).AddAsync(
             Arg.Is<TenantApp>(x => x!.TenantId == tenantId && x.AppId == appId),
@@ -100,21 +149,46 @@ public sealed class TenantAppHandlersTests
         var id = Guid.CreateVersion7();
         var handler = new SetTenantAppStatusHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetTenantAppStatusCommand(id, TenantAppStatus.Suspended, null));
+        await handler.Handle(
+            new SetTenantAppStatusCommand(
+                id,
+                TenantAppStatus.Suspended,
+                null));
 
-        await _writes.Received(1).SetStatusAsync(id, TenantAppStatus.Suspended, null, Arg.Any<CancellationToken>());
-        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
+        await _writes
+            .Received(1)
+            .SetStatusAsync(
+                id,
+                TenantAppStatus.Suspended,
+                null,
+                Arg.Any<CancellationToken>());
+        await _unitOfWork
+            .Received(1)
+            .SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task SetSettings_PassesSectionsAndSaves()
     {
         var id = Guid.CreateVersion7();
-        var registration = new RegistrationSettings { RequireApproval = true };
+        var registration = new RegistrationSettings
+        {
+            RequireApproval = true,
+        };
         var handler = new SetTenantAppSettingsHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetTenantAppSettingsCommand(id, registration, null));
+        await handler.Handle(
+            new SetTenantAppSettingsCommand(
+                id,
+                registration,
+                null));
 
-        await _writes.Received(1).SetSettingsAsync(id, registration, null, Arg.Any<CancellationToken>());
+        await _writes
+            .Received(1)
+            .SetSettingsAsync(
+                id,
+                registration,
+                null,
+                Arg.Any<CancellationToken>());
     }
 }

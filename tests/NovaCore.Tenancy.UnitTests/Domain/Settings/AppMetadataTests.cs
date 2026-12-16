@@ -16,7 +16,11 @@ public sealed class AppMetadataTests
                 RequireApproval = true,
                 Fields = new RegistrationFields
                 {
-                    Phone = new FieldRule { Required = true, Timing = FieldTiming.AtRegistration },
+                    Phone = new FieldRule
+                    {
+                        Required = true,
+                        Timing = FieldTiming.AtRegistration,
+                    },
                 },
             },
         };
@@ -24,13 +28,20 @@ public sealed class AppMetadataTests
         var restored = MetadataBase.FromJson<AppMetadata>(metadata.ToJson());
 
         restored.Registration!.RequireApproval.ShouldBe(true);
-        restored.Registration.Fields!.Phone!.Timing.ShouldBe(FieldTiming.AtRegistration);
+        restored.Registration.Fields!.Phone!.Timing.ShouldBe(
+            FieldTiming.AtRegistration);
     }
 
     [Fact]
     public void UnsetKeys_AreAbsentFromJson()
     {
-        var metadata = new AppMetadata { Branding = new BrandingSettings { LogoUrl = "https://x/logo.png" } };
+        var metadata = new AppMetadata
+        {
+            Branding = new BrandingSettings
+            {
+                LogoUrl = "https://x/logo.png",
+            },
+        };
 
         var json = metadata.ToJson();
 

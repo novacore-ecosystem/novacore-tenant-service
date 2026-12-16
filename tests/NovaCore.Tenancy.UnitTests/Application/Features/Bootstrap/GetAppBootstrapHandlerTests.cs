@@ -16,25 +16,38 @@ public sealed class GetAppBootstrapHandlerTests
 
     public GetAppBootstrapHandlerTests()
     {
-        _handler = new GetAppBootstrapHandler(_reads, new AppBootstrapBuilder(), TimeProvider.System);
+        _handler = new GetAppBootstrapHandler(
+            _reads,
+            new AppBootstrapBuilder(),
+            TimeProvider.System);
     }
 
     [Fact]
     public async Task Handle_UnknownKey_ThrowsUnauthorized()
     {
-        _reads.FindLayersAsync(Arg.Any<ClientPublicKey>(), Arg.Any<DateTime>(), Arg.Any<CancellationToken>())
+        _reads
+            .FindLayersAsync(
+                Arg.Any<ClientPublicKey>(),
+                Arg.Any<DateTime>(),
+                Arg.Any<CancellationToken>())
             .Returns((BootstrapLayerDto[]?)null);
 
-        await Should.ThrowAsync<UnauthorizedException>(() => _handler.Handle(new GetAppBootstrapQuery(_key, null, null)));
+        await Should.ThrowAsync<UnauthorizedException>(() => _handler.Handle(
+            new GetAppBootstrapQuery(_key, null, null)));
     }
 
     [Fact]
     public async Task Handle_SameVersion_IsNotModified()
     {
-        _reads.FindLayersAsync(Arg.Any<ClientPublicKey>(), Arg.Any<DateTime>(), Arg.Any<CancellationToken>())
+        _reads
+            .FindLayersAsync(
+                Arg.Any<ClientPublicKey>(),
+                Arg.Any<DateTime>(),
+                Arg.Any<CancellationToken>())
             .Returns([new BootstrapLayerDto(3, "{}", [])]);
 
-        var result = await _handler.Handle(new GetAppBootstrapQuery(_key, null, "3"));
+        var result = await _handler.Handle(
+            new GetAppBootstrapQuery(_key, null, "3"));
 
         result.NotModified.ShouldBeTrue();
         result.Bootstrap.ShouldBeNull();
@@ -43,10 +56,15 @@ public sealed class GetAppBootstrapHandlerTests
     [Fact]
     public async Task Handle_NewVersion_ReturnsDocument()
     {
-        _reads.FindLayersAsync(Arg.Any<ClientPublicKey>(), Arg.Any<DateTime>(), Arg.Any<CancellationToken>())
+        _reads
+            .FindLayersAsync(
+                Arg.Any<ClientPublicKey>(),
+                Arg.Any<DateTime>(),
+                Arg.Any<CancellationToken>())
             .Returns([new BootstrapLayerDto(4, "{}", [])]);
 
-        var result = await _handler.Handle(new GetAppBootstrapQuery(_key, null, "3"));
+        var result = await _handler.Handle(
+            new GetAppBootstrapQuery(_key, null, "3"));
 
         result.Bootstrap!.Version.ShouldBe("4");
     }

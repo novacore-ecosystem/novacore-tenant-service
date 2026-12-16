@@ -10,13 +10,28 @@ public sealed class AppBootstrapBuilderTests
     private static BootstrapLayerDto Layer(
         int revision,
         string metadata = "{}",
-        params BootstrapResourceDto[] resources) => new(revision, metadata, resources);
+        params BootstrapResourceDto[] resources) => new(
+            revision,
+            metadata,
+            resources);
 
     [Fact]
     public void Build_HigherLayerOverridesOnlyItsKeys()
     {
-        var app = Layer(1, "{}", new BootstrapResourceDto(null, "{}", "{\"home.title\":\"Hello\",\"home.sub\":\"Sub\"}"));
-        var client = Layer(2, "{}", new BootstrapResourceDto(null, "{}", "{\"home.title\":\"Custom\"}"));
+        var app = Layer(
+            1,
+            "{}",
+            new BootstrapResourceDto(
+                null,
+                "{}",
+                "{\"home.title\":\"Hello\",\"home.sub\":\"Sub\"}"));
+        var client = Layer(
+            2,
+            "{}",
+            new BootstrapResourceDto(
+                null,
+                "{}",
+                "{\"home.title\":\"Custom\"}"));
 
         var result = _builder.Build([app, client], null);
 
@@ -30,8 +45,14 @@ public sealed class AppBootstrapBuilderTests
         var layer = Layer(
             1,
             "{}",
-            new BootstrapResourceDto(null, "{}", "{\"a\":\"en\",\"b\":\"en\"}"),
-            new BootstrapResourceDto("vi", "{}", "{\"a\":\"vi\"}"));
+            new BootstrapResourceDto(
+                null,
+                "{}",
+                "{\"a\":\"en\",\"b\":\"en\"}"),
+            new BootstrapResourceDto(
+                "vi",
+                "{}",
+                "{\"a\":\"vi\"}"));
 
         var result = _builder.Build([layer], "vi");
 
@@ -42,20 +63,32 @@ public sealed class AppBootstrapBuilderTests
     [Fact]
     public void Build_NestedSettingsMergeDeeply()
     {
-        var app = Layer(1, "{\"registration\":{\"requireApproval\":false,\"fields\":{\"phone\":{\"required\":false}}}}");
-        var tenantApp = Layer(1, "{\"registration\":{\"fields\":{\"phone\":{\"required\":true}}}}");
+        var app = Layer(
+            1,
+            "{\"registration\":{\"requireApproval\":false,\"fields\":{\"phone\":{\"required\":false}}}}");
+        var tenantApp = Layer(
+            1,
+            "{\"registration\":{\"fields\":{\"phone\":{\"required\":true}}}}");
 
         var result = _builder.Build([app, tenantApp], null);
 
-        result.Settings["registration"]!["requireApproval"]!.GetValue<bool>().ShouldBeFalse();
-        result.Settings["registration"]!["fields"]!["phone"]!["required"]!.GetValue<bool>().ShouldBeTrue();
+        result.Settings["registration"]!["requireApproval"]!
+            .GetValue<bool>()
+            .ShouldBeFalse();
+        result.Settings["registration"]!["fields"]!["phone"]!["required"]!
+            .GetValue<bool>()
+            .ShouldBeTrue();
     }
 
     [Fact]
     public void Build_VersionChangesWhenAnyLayerChanges()
     {
-        var before = _builder.Build([Layer(1), Layer(2), Layer(3)], null).Version;
-        var after = _builder.Build([Layer(1), Layer(2), Layer(4)], null).Version;
+        var before = _builder.Build(
+            [Layer(1), Layer(2), Layer(3)],
+            null).Version;
+        var after = _builder.Build(
+            [Layer(1), Layer(2), Layer(4)],
+            null).Version;
 
         before.ShouldBe("1.2.3");
         after.ShouldNotBe(before);

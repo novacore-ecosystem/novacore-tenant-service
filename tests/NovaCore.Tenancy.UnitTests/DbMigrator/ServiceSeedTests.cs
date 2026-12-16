@@ -10,16 +10,23 @@ public sealed class ServiceSeedTests
     [Fact]
     public async Task Read_ProviderGivenByName_IsParsed()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.seed.json");
+        var path = Path.Combine(
+            Path.GetTempPath(),
+            $"{Guid.NewGuid():N}.seed.json");
         await File.WriteAllTextAsync(
             path,
             """[{ "code": "order", "name": "Order", "connections": [{ "name": "default", "provider": "PostgreSql", "template": "t" }] }]""");
 
         try
         {
-            var file = new SeedFile("services", path, false);
+            var file = new SeedFile(
+                "services",
+                path,
+                false);
 
-            var seeds = await SeedFiles.ReadAsync<List<ServiceSeed>>(file, CancellationToken.None);
+            var seeds = await SeedFiles.ReadAsync<List<ServiceSeed>>(
+                file,
+                CancellationToken.None);
 
             seeds[0].Connections[0].Provider.ShouldBe(DataProvider.PostgreSql);
         }
