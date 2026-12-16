@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.ValueObjects;
-
 namespace NovaCore.Tenancy.Application.Features.Apps.Commands.CreateApp;
 
 public sealed class CreateAppValidator : AbstractValidator<CreateAppCommand>

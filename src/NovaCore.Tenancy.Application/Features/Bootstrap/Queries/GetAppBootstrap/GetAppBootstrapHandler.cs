@@ -1,6 +1,5 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Bootstrap;
 using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.Queries.GetAppBootstrap;
 

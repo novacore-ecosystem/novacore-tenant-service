@@ -1,5 +1,4 @@
 using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 

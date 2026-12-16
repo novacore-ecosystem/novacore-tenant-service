@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.ValueObjects;
-
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Services;
 
 public interface IServiceReadService

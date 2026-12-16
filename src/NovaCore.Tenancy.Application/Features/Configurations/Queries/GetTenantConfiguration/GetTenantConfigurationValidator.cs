@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.ValueObjects;
-
 namespace NovaCore.Tenancy.Application.Features.Configurations.Queries.GetTenantConfiguration;
 
 public sealed class GetTenantConfigurationValidator : AbstractValidator<GetTenantConfigurationQuery>
