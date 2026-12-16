@@ -1,12 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Domain.ValueObjects;
-using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Domain.Entities.Operators;
-using NovaCore.Tenancy.Persistence.Engine;
 using NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator.Models;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator;

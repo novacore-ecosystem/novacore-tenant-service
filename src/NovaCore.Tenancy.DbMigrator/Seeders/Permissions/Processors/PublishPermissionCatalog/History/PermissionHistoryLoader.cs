@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Seeds;
 using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.Models;
 

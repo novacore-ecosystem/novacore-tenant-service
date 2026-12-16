@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Logging;
-
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;

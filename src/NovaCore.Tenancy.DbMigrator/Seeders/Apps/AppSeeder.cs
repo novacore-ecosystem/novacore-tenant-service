@@ -1,9 +1,6 @@
-using Microsoft.Extensions.Logging;
-
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
 using NovaCore.Tenancy.DbMigrator.Seeders.Apps.Processors.SeedApps;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Apps;
 

@@ -1,8 +1,5 @@
-using Microsoft.Extensions.Logging;
-
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
-using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
