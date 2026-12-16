@@ -3,11 +3,11 @@ using System.Text.RegularExpressions;
 namespace NovaCore.Tenancy.Domain.ValueObjects;
 
 /// <summary>
-/// Stable snake_case identifier of a back-end service.
+/// Stable snake_case identifier of a back-end service
 /// </summary>
 public sealed partial class ServiceCode : StringValueObject
 {
-    /// <summary>Longest accepted value.</summary>
+    /// <summary>Longest accepted value</summary>
     public const int MaxLength = 100;
 
     private ServiceCode(string value) : base(value)
@@ -15,7 +15,7 @@ public sealed partial class ServiceCode : StringValueObject
     }
 
     /// <summary>
-    /// Creates a normalized value.
+    /// Creates a normalized value
     /// </summary>
     /// <param name="value">Raw value</param>
     /// <returns>The value object</returns>
@@ -28,21 +28,23 @@ public sealed partial class ServiceCode : StringValueObject
     }
 
     /// <summary>
-    /// Whether the value is acceptable.
+    /// Whether the value is acceptable
     /// </summary>
     /// <param name="value">Raw value</param>
     /// <returns>True when valid</returns>
-    public static bool IsValid(string? value) => GetValidationError(value) is null;
+    public static bool IsValid(
+        string? value) => GetValidationError(value) is null;
 
     /// <summary>
-    /// Normalizes a raw value.
+    /// Normalizes a raw value
     /// </summary>
     /// <param name="value">Raw value</param>
     /// <returns>Normalized value</returns>
-    private static string Normalize(string value) => value.Trim().ToLowerInvariant();
+    private static string Normalize(
+        string value) => value.Trim().ToLowerInvariant();
 
     /// <summary>
-    /// Finds why a value is not acceptable.
+    /// Finds why a value is not acceptable
     /// </summary>
     /// <param name="value">Raw value</param>
     /// <returns>The error, or null when valid</returns>

@@ -1,25 +1,25 @@
 namespace NovaCore.Tenancy.Domain.Entities.Tenants;
 
 /// <summary>
-/// Top-level owner of data and apps.
+/// Top-level owner of data and apps
 /// </summary>
 public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
 {
-    /// <summary>Stable key used in database names and requests.</summary>
+    /// <summary>Stable key used in database names and requests</summary>
     public TenantCode Code { get; private set; } = null!;
-    /// <summary>Display name.</summary>
+    /// <summary>Display name</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>Logo address.</summary>
+    /// <summary>Logo address</summary>
     public string? LogoUrl { get; private set; }
-    /// <summary>Favicon address.</summary>
+    /// <summary>Favicon address</summary>
     public string? FaviconUrl { get; private set; }
-    /// <summary>Lifecycle state.</summary>
+    /// <summary>Lifecycle state</summary>
     public TenantStatus Status { get; private set; }
-    /// <summary>Configuration version, raised on every change consumers must see.</summary>
+    /// <summary>Configuration version, raised on every change consumers must see</summary>
     public int Version { get; private set; }
-    /// <summary>Whether the tenant is soft deleted.</summary>
+    /// <summary>Whether the tenant is soft deleted</summary>
     public bool IsDeleted { get; private set; }
-    /// <summary>When the tenant was deleted.</summary>
+    /// <summary>When the tenant was deleted</summary>
     public DateTime? DeletedAt { get; private set; }
 
     private Tenant()
@@ -27,7 +27,7 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
     }
 
     /// <summary>
-    /// Creates an active tenant.
+    /// Creates an active tenant
     /// </summary>
     /// <param name="code">Tenant code</param>
     /// <param name="name">Display name</param>
@@ -61,7 +61,7 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
     #region Profile
 
     /// <summary>
-    /// Changes name and branding.
+    /// Changes name and branding
     /// </summary>
     /// <param name="name">Display name</param>
     /// <param name="logoUrl">Logo address</param>
@@ -88,27 +88,27 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
     #region Lifecycle
 
     /// <summary>
-    /// Allows the tenant to serve requests.
+    /// Allows the tenant to serve requests
     /// </summary>
     public void Activate() => ChangeStatus(TenantStatus.Active);
 
     /// <summary>
-    /// Blocks the tenant temporarily.
+    /// Blocks the tenant temporarily
     /// </summary>
     public void Suspend() => ChangeStatus(TenantStatus.Suspended);
 
     /// <summary>
-    /// Turns the tenant off.
+    /// Turns the tenant off
     /// </summary>
     public void Disable() => ChangeStatus(TenantStatus.Disabled);
 
     /// <summary>
-    /// Signals that the tenant configuration changed.
+    /// Signals that the tenant configuration changed
     /// </summary>
     public void IncrementVersion() => Version++;
 
     /// <summary>
-    /// Soft deletes the tenant.
+    /// Soft deletes the tenant
     /// </summary>
     public void MarkDeleted()
     {
@@ -121,7 +121,7 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
     }
 
     /// <summary>
-    /// Moves to another status.
+    /// Moves to another status
     /// </summary>
     /// <param name="status">New status</param>
     private void ChangeStatus(TenantStatus status)

@@ -3,13 +3,13 @@ using System.Security.Cryptography;
 namespace NovaCore.Tenancy.Domain.ValueObjects;
 
 /// <summary>
-/// Random public key that identifies a client.
+/// Random public key that identifies a client
 /// </summary>
 public sealed class ClientPublicKey : StringValueObject
 {
     private const int _entropyBytes = 32;
 
-    /// <summary>Length of the hex representation.</summary>
+    /// <summary>Length of the hex representation</summary>
     public const int Length = _entropyBytes * 2;
 
     private ClientPublicKey(string value) : base(value)
@@ -17,7 +17,7 @@ public sealed class ClientPublicKey : StringValueObject
     }
 
     /// <summary>
-    /// Restores an existing key.
+    /// Restores an existing key
     /// </summary>
     /// <param name="value">Hex key</param>
     /// <returns>The key</returns>
@@ -30,14 +30,16 @@ public sealed class ClientPublicKey : StringValueObject
     }
 
     /// <summary>
-    /// Generates a new key.
+    /// Generates a new key
     /// </summary>
     /// <returns>The key</returns>
     public static ClientPublicKey Generate()
-        => new(Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(_entropyBytes)));
+        => new(
+            Convert.ToHexStringLower(
+                RandomNumberGenerator.GetBytes(_entropyBytes)));
 
     /// <summary>
-    /// Whether the value looks like a key.
+    /// Whether the value looks like a key
     /// </summary>
     /// <param name="value">Hex key</param>
     /// <returns>True when valid</returns>

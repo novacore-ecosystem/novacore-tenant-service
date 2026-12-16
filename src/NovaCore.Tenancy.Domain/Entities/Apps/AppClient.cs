@@ -3,11 +3,11 @@ using NovaCore.Tenancy.Domain.Entities.Clients;
 namespace NovaCore.Tenancy.Domain.Entities.Apps;
 
 /// <summary>
-/// Client of an app that belongs to no tenant, such as a page of the ecosystem or a root page.
+/// Client of an app that belongs to no tenant, such as a page of the ecosystem or a root page
 /// </summary>
 public sealed class AppClient : ClientBase<AppClientResource>
 {
-    /// <summary>App the client belongs to.</summary>
+    /// <summary>App the client belongs to</summary>
     public Guid AppId { get; private set; }
 
     private AppClient()
@@ -15,7 +15,7 @@ public sealed class AppClient : ClientBase<AppClientResource>
     }
 
     /// <summary>
-    /// Issues a client key for an app.
+    /// Issues a client key for an app
     /// </summary>
     /// <param name="appId">App id</param>
     /// <param name="name">Display name</param>

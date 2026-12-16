@@ -1,19 +1,19 @@
 namespace NovaCore.Tenancy.Domain.Entities.Apps;
 
 /// <summary>
-/// Front-end application of the ecosystem, shared by all tenants.
+/// Front-end application of the ecosystem, shared by all tenants
 /// </summary>
 public sealed class App : BootstrapOwner<AppResource>
 {
-    /// <summary>Stable identifier of the app.</summary>
+    /// <summary>Stable identifier of the app</summary>
     public AppCode Code { get; private set; } = null!;
-    /// <summary>Default display name.</summary>
+    /// <summary>Default display name</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the app is for.</summary>
+    /// <summary>What the app is for</summary>
     public string? Description { get; private set; }
-    /// <summary>Whether tenants can use the app.</summary>
+    /// <summary>Whether tenants can use the app</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Localized names.</summary>
+    /// <summary>Localized names</summary>
     public ICollection<AppTranslation> Translations { get; private set; } = [];
 
     private App()
@@ -21,7 +21,7 @@ public sealed class App : BootstrapOwner<AppResource>
     }
 
     /// <summary>
-    /// Creates an active app.
+    /// Creates an active app
     /// </summary>
     /// <param name="code">App code</param>
     /// <param name="name">Display name</param>
@@ -51,7 +51,7 @@ public sealed class App : BootstrapOwner<AppResource>
     #region Details & lifecycle
 
     /// <summary>
-    /// Changes name and description.
+    /// Changes name and description
     /// </summary>
     /// <param name="name">Display name</param>
     /// <param name="description">Description</param>
@@ -66,12 +66,12 @@ public sealed class App : BootstrapOwner<AppResource>
     }
 
     /// <summary>
-    /// Makes the app available.
+    /// Makes the app available
     /// </summary>
     public void Activate() => IsActive = true;
 
     /// <summary>
-    /// Makes the app unavailable.
+    /// Makes the app unavailable
     /// </summary>
     public void Deactivate() => IsActive = false;
 
@@ -84,7 +84,7 @@ public sealed class App : BootstrapOwner<AppResource>
     #region Translations
 
     /// <summary>
-    /// Adds or replaces a translation.
+    /// Adds or replaces a translation
     /// </summary>
     /// <param name="languageCode">Language</param>
     /// <param name="displayName">Localized name</param>
@@ -109,7 +109,7 @@ public sealed class App : BootstrapOwner<AppResource>
     }
 
     /// <summary>
-    /// Removes a translation.
+    /// Removes a translation
     /// </summary>
     /// <param name="languageCode">Language</param>
     public void RemoveTranslation(LanguageCode languageCode)

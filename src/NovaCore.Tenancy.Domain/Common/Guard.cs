@@ -3,12 +3,12 @@ using System.Text.Json;
 namespace NovaCore.Tenancy.Domain.Common;
 
 /// <summary>
-/// Shared argument checks of the domain.
+/// Shared argument checks of the domain
 /// </summary>
 public static class Guard
 {
     /// <summary>
-    /// Whether the text is well-formed JSON.
+    /// Whether the text is well-formed JSON
     /// </summary>
     /// <param name="json">JSON text</param>
     /// <returns>True when it can be parsed</returns>
@@ -28,7 +28,7 @@ public static class Guard
     }
 
     /// <summary>
-    /// Throws when the text is not well-formed JSON.
+    /// Throws when the text is not well-formed JSON
     /// </summary>
     /// <param name="json">JSON text</param>
     /// <param name="label">Field name used in the error</param>
@@ -41,7 +41,7 @@ public static class Guard
     }
 
     /// <summary>
-    /// Throws when the text is empty.
+    /// Throws when the text is empty
     /// </summary>
     /// <param name="value">Text</param>
     /// <param name="label">Field name used in the error</param>
@@ -52,9 +52,8 @@ public static class Guard
         if (string.IsNullOrWhiteSpace(value))
             throw ExceptionFactory.RequiredField($"{label} cannot be empty.");
     }
-
     /// <summary>
-    /// Throws when the id is empty.
+    /// Throws when the id is empty
     /// </summary>
     /// <param name="value">Id</param>
     /// <param name="label">Field name used in the error</param>

@@ -1,17 +1,17 @@
 namespace NovaCore.Tenancy.Domain.Entities.TenantApps;
 
 /// <summary>
-/// A tenant's right to use an app, with its per-app configuration.
+/// A tenant's right to use an app, with its per-app configuration
 /// </summary>
 public sealed class TenantApp : BootstrapOwner<TenantAppResource>
 {
-    /// <summary>Owning tenant.</summary>
+    /// <summary>Owning tenant</summary>
     public Guid TenantId { get; private set; }
-    /// <summary>Granted app.</summary>
+    /// <summary>Granted app</summary>
     public Guid AppId { get; private set; }
-    /// <summary>Access state.</summary>
+    /// <summary>Access state</summary>
     public TenantAppStatus Status { get; private set; }
-    /// <summary>End of access; null means no end.</summary>
+    /// <summary>End of access; null means no end</summary>
     public DateTime? ExpiresAt { get; private set; }
 
     private TenantApp()
@@ -19,7 +19,7 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
     }
 
     /// <summary>
-    /// Grants an app to a tenant.
+    /// Grants an app to a tenant
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <param name="appId">App id</param>
@@ -50,7 +50,7 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
     #region Access
 
     /// <summary>
-    /// Whether the app can be used at a given moment.
+    /// Whether the app can be used at a given moment
     /// </summary>
     /// <param name="now">Moment to check</param>
     /// <returns>True when active and not expired</returns>
@@ -58,12 +58,12 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
         => Status == TenantAppStatus.Active && (ExpiresAt is null || ExpiresAt > now);
 
     /// <summary>
-    /// Restores access.
+    /// Restores access
     /// </summary>
     public void Activate() => Status = TenantAppStatus.Active;
 
     /// <summary>
-    /// Blocks access temporarily.
+    /// Blocks access temporarily
     /// </summary>
     public void Suspend()
     {
@@ -74,18 +74,18 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
     }
 
     /// <summary>
-    /// Withdraws access.
+    /// Withdraws access
     /// </summary>
     public void Revoke() => Status = TenantAppStatus.Revoked;
 
     /// <summary>
-    /// Changes the end of access.
+    /// Changes the end of access
     /// </summary>
     /// <param name="expiresAt">End of access</param>
     public void Renew(DateTime? expiresAt) => ExpiresAt = expiresAt;
 
     /// <summary>
-    /// Moves the grant to a state and sets the end of access.
+    /// Moves the grant to a state and sets the end of access
     /// </summary>
     /// <param name="status">Requested state</param>
     /// <param name="expiresAt">End of access</param>

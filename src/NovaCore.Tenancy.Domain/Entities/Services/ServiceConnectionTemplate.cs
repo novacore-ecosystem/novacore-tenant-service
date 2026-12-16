@@ -3,17 +3,17 @@ using NovaCore.BuildingBlock.Domain.Attributes;
 namespace NovaCore.Tenancy.Domain.Entities.Services;
 
 /// <summary>
-/// Default connection of a service, with tenant placeholders.
+/// Default connection of a service, with tenant placeholders
 /// </summary>
 public sealed class ServiceConnectionTemplate : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Owning service.</summary>
+    /// <summary>Owning service</summary>
     public Guid ServiceId { get; private set; }
-    /// <summary>Connection name.</summary>
+    /// <summary>Connection name</summary>
     public ConnectionName Name { get; private set; } = null!;
-    /// <summary>Target technology.</summary>
+    /// <summary>Target technology</summary>
     public DataProvider Provider { get; private set; }
-    /// <summary>Encrypted template.</summary>
+    /// <summary>Encrypted template</summary>
     [AuditIgnore]
     public EncryptedValue Template { get; private set; } = null!;
 
@@ -22,7 +22,7 @@ public sealed class ServiceConnectionTemplate : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a template.
+    /// Creates a template
     /// </summary>
     /// <param name="serviceId">Service id</param>
     /// <param name="name">Connection name</param>
@@ -46,7 +46,7 @@ public sealed class ServiceConnectionTemplate : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the target.
+    /// Replaces the target
     /// </summary>
     /// <param name="provider">Data provider</param>
     /// <param name="template">Encrypted template</param>

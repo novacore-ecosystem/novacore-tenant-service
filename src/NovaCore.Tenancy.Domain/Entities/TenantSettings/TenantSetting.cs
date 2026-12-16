@@ -3,20 +3,20 @@ using NovaCore.BuildingBlock.Domain.Attributes;
 namespace NovaCore.Tenancy.Domain.Entities.TenantSettings;
 
 /// <summary>
-/// Key/value configuration of a tenant, optionally for one service.
+/// Key/value configuration of a tenant, optionally for one service
 /// </summary>
 public sealed class TenantSetting : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Owning tenant.</summary>
+    /// <summary>Owning tenant</summary>
     public Guid TenantId { get; private set; }
-    /// <summary>Target service; null applies to all services.</summary>
+    /// <summary>Target service; null applies to all services</summary>
     public Guid? ServiceId { get; private set; }
-    /// <summary>Setting key.</summary>
+    /// <summary>Setting key</summary>
     public SettingKey Key { get; private set; } = null!;
-    /// <summary>Plain value, or cipher text when secret.</summary>
+    /// <summary>Plain value, or cipher text when secret</summary>
     [AuditIgnore]
     public string Value { get; private set; } = string.Empty;
-    /// <summary>Whether the value is encrypted.</summary>
+    /// <summary>Whether the value is encrypted</summary>
     public bool IsSecret { get; private set; }
 
     private TenantSetting()
@@ -24,7 +24,7 @@ public sealed class TenantSetting : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a setting.
+    /// Creates a setting
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <param name="serviceId">Service id</param>
@@ -60,7 +60,7 @@ public sealed class TenantSetting : AggregateRoot<Guid>, IAuditable
     #region Value
 
     /// <summary>
-    /// Replaces the value.
+    /// Replaces the value
     /// </summary>
     /// <param name="value">Plain value or cipher text</param>
     /// <param name="isSecret">Is secret</param>

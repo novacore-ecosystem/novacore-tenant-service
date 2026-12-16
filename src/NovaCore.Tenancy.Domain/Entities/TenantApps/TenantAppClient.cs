@@ -3,11 +3,11 @@ using NovaCore.Tenancy.Domain.Entities.Clients;
 namespace NovaCore.Tenancy.Domain.Entities.TenantApps;
 
 /// <summary>
-/// Client of an app created by a tenant, such as its admin site or its customer site.
+/// Client of an app created by a tenant, such as its admin site or its customer site
 /// </summary>
 public sealed class TenantAppClient : ClientBase<TenantAppClientResource>
 {
-    /// <summary>Tenant app the client belongs to.</summary>
+    /// <summary>Tenant app the client belongs to</summary>
     public Guid TenantAppId { get; private set; }
 
     private TenantAppClient()
@@ -15,7 +15,7 @@ public sealed class TenantAppClient : ClientBase<TenantAppClientResource>
     }
 
     /// <summary>
-    /// Issues a client key for a tenant app.
+    /// Issues a client key for a tenant app
     /// </summary>
     /// <param name="tenantAppId">Tenant app id</param>
     /// <param name="name">Display name</param>
@@ -38,6 +38,7 @@ public sealed class TenantAppClient : ClientBase<TenantAppClientResource>
         return client;
     }
 
-    protected override TenantAppClientResource NewResource(LanguageCode? languageCode)
+    protected override TenantAppClientResource NewResource(
+        LanguageCode? languageCode)
         => TenantAppClientResource.For(Id, languageCode);
 }

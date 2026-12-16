@@ -1,19 +1,19 @@
 namespace NovaCore.Tenancy.Domain.Entities.Services;
 
 /// <summary>
-/// Back-end service that consumes tenant configuration.
+/// Back-end service that consumes tenant configuration
 /// </summary>
 public sealed class ServiceDefinition : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Stable identifier of the service.</summary>
+    /// <summary>Stable identifier of the service</summary>
     public ServiceCode Code { get; private set; } = null!;
-    /// <summary>Display name.</summary>
+    /// <summary>Display name</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the service does.</summary>
+    /// <summary>What the service does</summary>
     public string? Description { get; private set; }
-    /// <summary>Whether the service is in use.</summary>
+    /// <summary>Whether the service is in use</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Connections used by tenants without their own.</summary>
+    /// <summary>Connections used by tenants without their own</summary>
     public ICollection<ServiceConnectionTemplate> ConnectionTemplates { get; private set; } = [];
 
     private ServiceDefinition()
@@ -21,7 +21,7 @@ public sealed class ServiceDefinition : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Registers a service.
+    /// Registers a service
     /// </summary>
     /// <param name="code">Service code</param>
     /// <param name="name">Display name</param>
@@ -51,7 +51,7 @@ public sealed class ServiceDefinition : AggregateRoot<Guid>, IAuditable
     #region Details & lifecycle
 
     /// <summary>
-    /// Changes name and description.
+    /// Changes name and description
     /// </summary>
     /// <param name="name">Display name</param>
     /// <param name="description">Description</param>
@@ -66,12 +66,12 @@ public sealed class ServiceDefinition : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Puts the service in use.
+    /// Puts the service in use
     /// </summary>
     public void Activate() => IsActive = true;
 
     /// <summary>
-    /// Takes the service out of use.
+    /// Takes the service out of use
     /// </summary>
     public void Deactivate() => IsActive = false;
 
@@ -84,7 +84,7 @@ public sealed class ServiceDefinition : AggregateRoot<Guid>, IAuditable
     #region Connection templates
 
     /// <summary>
-    /// Adds or replaces a default connection.
+    /// Adds or replaces a default connection
     /// </summary>
     /// <param name="name">Connection name</param>
     /// <param name="provider">Data provider</param>
@@ -109,7 +109,7 @@ public sealed class ServiceDefinition : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Removes a default connection.
+    /// Removes a default connection
     /// </summary>
     /// <param name="name">Connection name</param>
     public void RemoveConnectionTemplate(ConnectionName name)

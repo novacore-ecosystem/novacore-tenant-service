@@ -3,7 +3,7 @@ using NovaCore.Tenancy.Domain.Entities.Bootstrap;
 namespace NovaCore.Tenancy.Domain.Entities.TenantApps;
 
 /// <summary>
-/// Bootstrap content of a tenant app for one language.
+/// Bootstrap content of a tenant app for one language
 /// </summary>
 public sealed class TenantAppResource : ResourceBase
 {
@@ -15,7 +15,10 @@ public sealed class TenantAppResource : ResourceBase
         Guid ownerId,
         LanguageCode? languageCode)
     {
-        var resource = new TenantAppResource { Id = Guid.CreateVersion7() };
+        var resource = new TenantAppResource
+        {
+            Id = Guid.CreateVersion7(),
+        };
         resource.Attach(ownerId, languageCode);
 
         return resource;
