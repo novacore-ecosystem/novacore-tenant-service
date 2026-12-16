@@ -1,4 +1,3 @@
-using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
 using NovaCore.Tenancy.Application.Features.Tenants.Queries.ListTenants;
 

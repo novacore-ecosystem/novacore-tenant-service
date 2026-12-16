@@ -1,4 +1,3 @@
-using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.CreateTenant;
 
 namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;

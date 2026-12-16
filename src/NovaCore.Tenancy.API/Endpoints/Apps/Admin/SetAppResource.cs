@@ -1,4 +1,3 @@
-using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;

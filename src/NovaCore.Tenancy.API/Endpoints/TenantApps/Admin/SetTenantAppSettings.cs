@@ -1,4 +1,3 @@
-using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
 using NovaCore.Tenancy.Domain.Settings;
 

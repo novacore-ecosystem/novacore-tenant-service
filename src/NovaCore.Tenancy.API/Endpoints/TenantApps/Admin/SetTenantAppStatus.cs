@@ -1,4 +1,3 @@
-using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppStatus;
 using NovaCore.Tenancy.Domain.Enums;
 

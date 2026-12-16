@@ -1,4 +1,3 @@
-using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.RemoveTenantAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.TenantApps.Admin;
