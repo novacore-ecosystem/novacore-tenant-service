@@ -8,7 +8,7 @@ using NovaCore.Tenancy.Persistence.Engine;
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Apps;
 
 /// <summary>
-/// Seeds the apps of the ecosystem and their tenant-less clients.
+/// Seeds the apps of the ecosystem and their tenant-less clients
 /// </summary>
 public sealed class AppSeeder(
     TenancyDbContext dbContext,
@@ -21,7 +21,9 @@ public sealed class AppSeeder(
         CancellationToken ct)
     {
         await RunProcessorAsync(
-            new SeedAppsProcessor(dbContext, loggerFactory.CreateLogger<SeedAppsProcessor>()),
+            new SeedAppsProcessor(
+                dbContext,
+                loggerFactory.CreateLogger<SeedAppsProcessor>()),
             ct);
     }
 }

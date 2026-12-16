@@ -9,7 +9,7 @@ using NovaCore.Tenancy.Persistence.Engine;
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators;
 
 /// <summary>
-/// Seeds accounts that administer this service.
+/// Seeds accounts that administer this service
 /// </summary>
 public sealed class OperatorSeeder(
     TenancyDbContext dbContext,
