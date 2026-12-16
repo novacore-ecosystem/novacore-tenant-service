@@ -18,25 +18,28 @@ public sealed class ListTenantsEndpoint : ICarterModule
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/tenants", async (
-            [FromQuery] string? search,
-            [FromQuery] int? page,
-            [FromQuery] int? pageSize,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new ListTenantsQuery(
-                search,
-                page ?? 1,
-                pageSize ?? 20);
-            var response = await sender.Send(query, ct);
-            return ApiResponse<PaginatedResult<TenantListItemDto>>.Ok(response);
-        })
-        .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.View)
-        .WithSummary("Tenancy_ListTenants")
-        .WithDisplayName("List Tenants API")
-        .WithDescription(_description.JoinToString("\n"))
-        .Produces<ApiResponse<PaginatedResult<TenantListItemDto>>>();
+        app
+            .MapGet(
+                "/admin/tenants",
+                async (
+                    [FromQuery] string? search,
+                    [FromQuery] int? page,
+                    [FromQuery] int? pageSize,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new ListTenantsQuery(
+                        search,
+                        page ?? 1,
+                        pageSize ?? 20);
+                    var response = await sender.Send(query, ct);
+                    return ApiResponse<PaginatedResult<TenantListItemDto>>.Ok(response);
+                })
+            .WithTags("Tenants (Admin)")
+            .RequirePermissions(TenancyPermissions.Tenant.View)
+            .WithSummary("Tenancy_ListTenants")
+            .WithDisplayName("List Tenants API")
+            .WithDescription(_description.JoinToString("\n"))
+            .Produces<ApiResponse<PaginatedResult<TenantListItemDto>>>();
     }
 }

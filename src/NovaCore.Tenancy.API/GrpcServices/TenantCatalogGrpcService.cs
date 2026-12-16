@@ -7,13 +7,16 @@ using NovaCore.BuildingBlock.Contract.Grpc.Tenants.V1;
 
 namespace NovaCore.Tenancy.API.GrpcServices;
 
-public sealed class TenantCatalogGrpcService(ISender sender) : TenantGrpcService.TenantGrpcServiceBase
+public sealed class TenantCatalogGrpcService(
+    ISender sender) : TenantGrpcService.TenantGrpcServiceBase
 {
     public override async Task<TenantConfigurationReply> GetTenantConfiguration(
         GetTenantConfigurationRequest request,
         ServerCallContext context)
     {
-        Guid? tenantId = Guid.TryParse(request.TenantId, out var id) ? id : null;
+        Guid? tenantId = Guid.TryParse(request.TenantId, out var id)
+            ? id
+            : null;
         var query = new GetTenantConfigurationQuery(
             request.ServiceCode,
             tenantId,
@@ -39,11 +42,12 @@ public sealed class TenantCatalogGrpcService(ISender sender) : TenantGrpcService
     }
 
     /// <summary>
-    /// Maps a document to its wire form.
+    /// Maps a document to its wire form
     /// </summary>
     /// <param name="document">Configuration document</param>
     /// <returns>The reply</returns>
-    private static TenantConfigurationReply ToReply(TenantConfigurationDocument document)
+    private static TenantConfigurationReply ToReply(
+        TenantConfigurationDocument document)
     {
         var reply = new TenantConfigurationReply
         {

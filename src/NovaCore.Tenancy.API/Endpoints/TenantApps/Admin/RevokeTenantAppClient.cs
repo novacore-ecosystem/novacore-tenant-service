@@ -7,19 +7,22 @@ public sealed class RevokeTenantAppClientEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/tenant-app-clients/{id:guid}/revoke", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new RevokeTenantAppClientCommand(id);
-            await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
-        .WithSummary("Tenancy_RevokeTenantAppClient")
-        .WithDisplayName("Revoke Tenant App Client API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPut(
+                "/admin/tenant-app-clients/{id:guid}/revoke",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new RevokeTenantAppClientCommand(id);
+                    await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("TenantApps (Admin)")
+            .RequirePermissions(TenancyPermissions.Tenant.Manage)
+            .WithSummary("Tenancy_RevokeTenantAppClient")
+            .WithDisplayName("Revoke Tenant App Client API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

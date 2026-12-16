@@ -8,18 +8,23 @@ public sealed class GetTenantEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/tenants/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var response = await sender.Send(new GetTenantQuery(id), ct);
-            return ApiResponse<TenantDetailDto>.Ok(response);
-        })
-        .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.View)
-        .WithSummary("Tenancy_GetTenant")
-        .WithDisplayName("Get Tenant API")
-        .Produces<ApiResponse<TenantDetailDto>>();
+        app
+            .MapGet(
+                "/admin/tenants/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var response = await sender.Send(
+                        new GetTenantQuery(id),
+                        ct);
+                    return ApiResponse<TenantDetailDto>.Ok(response);
+                })
+            .WithTags("Tenants (Admin)")
+            .RequirePermissions(TenancyPermissions.Tenant.View)
+            .WithSummary("Tenancy_GetTenant")
+            .WithDisplayName("Get Tenant API")
+            .Produces<ApiResponse<TenantDetailDto>>();
     }
 }
