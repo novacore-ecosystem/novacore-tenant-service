@@ -1,9 +1,7 @@
 using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.Tenancy.Domain.Entities.Apps;
 using NovaCore.Tenancy.Domain.Entities.TenantApps;
-using NovaCore.Tenancy.Domain.Enums;
 using NovaCore.Tenancy.Domain.Settings;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.UnitTests.Domain.Entities.Bootstrap;
 

@@ -1,5 +1,4 @@
 using NovaCore.BuildingBlock.Domain.Metadata;
-using NovaCore.Tenancy.Domain.Enums;
 using NovaCore.Tenancy.Domain.Settings;
 
 namespace NovaCore.Tenancy.UnitTests.Domain.Settings;

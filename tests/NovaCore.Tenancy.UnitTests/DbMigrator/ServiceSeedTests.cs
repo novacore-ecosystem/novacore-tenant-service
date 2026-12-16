@@ -1,7 +1,6 @@
 using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Seeds;
 using NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices.Models;
-using NovaCore.Tenancy.Domain.Enums;
 
 namespace NovaCore.Tenancy.UnitTests.DbMigrator;
 

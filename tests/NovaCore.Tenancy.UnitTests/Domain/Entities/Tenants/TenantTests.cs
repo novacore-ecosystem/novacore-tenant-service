@@ -1,6 +1,4 @@
 using NovaCore.Tenancy.Domain.Entities.Tenants;
-using NovaCore.Tenancy.Domain.Enums;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.UnitTests.Domain.Entities.Tenants;
 

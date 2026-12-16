@@ -3,7 +3,6 @@ using NovaCore.Tenancy.Application.Abstractions.Persistence.Bootstrap;
 using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 using NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 using NovaCore.Tenancy.Application.Features.Bootstrap.Queries.GetAppBootstrap;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Bootstrap;
 

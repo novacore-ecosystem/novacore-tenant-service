@@ -12,7 +12,6 @@ using NovaCore.Tenancy.Application.Features.TenantApps.Commands.GrantTenantApp;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppStatus;
 using NovaCore.Tenancy.Domain.Entities.TenantApps;
-using NovaCore.Tenancy.Domain.Enums;
 using NovaCore.Tenancy.Domain.Settings;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Apps;

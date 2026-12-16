@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.ValueObjects;
-
 namespace NovaCore.Tenancy.UnitTests.Domain.ValueObjects;
 
 public sealed class TenantCodeTests

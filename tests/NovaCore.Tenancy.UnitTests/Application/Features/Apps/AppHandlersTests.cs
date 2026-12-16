@@ -9,7 +9,6 @@ using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppSettings;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
 using NovaCore.Tenancy.Domain.Entities.Apps;
 using NovaCore.Tenancy.Domain.Settings;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Apps;
 
