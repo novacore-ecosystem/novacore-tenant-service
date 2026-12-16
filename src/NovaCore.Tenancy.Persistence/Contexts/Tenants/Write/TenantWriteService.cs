@@ -1,4 +1,3 @@
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.Tenancy.Persistence.Contexts.Tenants.Repositories;
 

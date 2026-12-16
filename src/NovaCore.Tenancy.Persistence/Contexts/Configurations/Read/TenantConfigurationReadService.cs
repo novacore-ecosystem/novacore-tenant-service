@@ -1,7 +1,5 @@
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Configurations;
 using NovaCore.Tenancy.Application.Features.Configurations.DTOs;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Configurations.Read;
 

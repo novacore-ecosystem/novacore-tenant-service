@@ -1,4 +1,3 @@
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Domain.Enums;
 using NovaCore.Tenancy.Persistence.Contexts.TenantApps.Repositories;

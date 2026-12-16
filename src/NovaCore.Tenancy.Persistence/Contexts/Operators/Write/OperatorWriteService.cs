@@ -1,5 +1,4 @@
 using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Operators;
 using NovaCore.Tenancy.Persistence.Contexts.Operators.Repositories;
 
