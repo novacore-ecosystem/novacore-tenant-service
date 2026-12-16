@@ -20,7 +20,7 @@ public static class DependencyInjection
     private const string _serviceName = "tenancy-service";
 
     /// <summary>
-    /// Registers external concerns of the API.
+    /// Registers external concerns of the API
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -31,7 +31,9 @@ public static class DependencyInjection
     {
         services
             .AddAppLogger()
-            .AddRedisCache(options => configuration.GetSection("Redis").Bind(options))
+            .AddRedisCache(options => configuration
+                .GetSection("Redis")
+                .Bind(options))
             .AddSecurity(configuration)
             .AddTokenIssuing(configuration)
             .AddConfigurationCache(configuration)
@@ -41,7 +43,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers Kafka and the outbox so a tool outside the API can queue events.
+    /// Registers Kafka and the outbox so a tool outside the API can queue events
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -56,7 +58,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers secret encryption and password hashing.
+    /// Registers secret encryption and password hashing
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -65,7 +67,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOptions<EncryptionSettings>()
+        services
+            .AddOptions<EncryptionSettings>()
             .Bind(configuration.GetSection(EncryptionSettings.Section))
             .Validate(
                 IsComplete,
@@ -80,7 +83,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers operator token issuing.
+    /// Registers operator token issuing
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -89,9 +92,12 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOptions<JwtSettings>()
+        services
+            .AddOptions<JwtSettings>()
             .Bind(configuration.GetSection(JwtSettings.Section))
-            .Validate(HasSigningSettings, "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
+            .Validate(
+                HasSigningSettings,
+                "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
             .ValidateOnStart();
         services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
 
@@ -99,7 +105,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers the shared configuration cache.
+    /// Registers the shared configuration cache
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -108,7 +114,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<TenantCacheSettings>(configuration.GetSection(TenantCacheSettings.Section));
+        services.Configure<TenantCacheSettings>(
+            configuration.GetSection(TenantCacheSettings.Section));
         services.AddScoped<ITenantConfigurationCache, TenantConfigurationCache>();
         services.AddScoped<IClientSettingsCache, ClientSettingsCache>();
         services.AddHostedService<ClientSettingsWarmup>();
@@ -117,7 +124,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Whether the signing settings are complete.
+    /// Whether the signing settings are complete
     /// </summary>
     /// <param name="settings">JWT settings</param>
     /// <returns>True when complete</returns>
@@ -127,7 +134,7 @@ public static class DependencyInjection
             && !string.IsNullOrWhiteSpace(settings.Audience);
 
     /// <summary>
-    /// Whether every required key is present and usable.
+    /// Whether every required key is present and usable
     /// </summary>
     /// <param name="settings">Encryption settings</param>
     /// <returns>True when usable</returns>
@@ -137,7 +144,7 @@ public static class DependencyInjection
             && IsKey(settings.DistributionKey);
 
     /// <summary>
-    /// Whether the text is a base64 key of the right size.
+    /// Whether the text is a base64 key of the right size
     /// </summary>
     /// <param name="value">Base64 text</param>
     /// <returns>True when usable</returns>
@@ -145,6 +152,9 @@ public static class DependencyInjection
     {
         Span<byte> buffer = stackalloc byte[SecretCipher.KeySize + 1];
 
-        return Convert.TryFromBase64String(value, buffer, out var written) && written == SecretCipher.KeySize;
+        return Convert.TryFromBase64String(
+            value,
+            buffer,
+            out var written) && written == SecretCipher.KeySize;
     }
 }

@@ -7,7 +7,7 @@ using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 namespace NovaCore.Tenancy.Infrastructure.Caching;
 
 /// <summary>
-/// Fills the client settings cache when the service starts.
+/// Fills the client settings cache when the service starts
 /// </summary>
 /// <remarks>
 /// A failure is logged and does not stop the service; the next change rewrites the entries it touches.

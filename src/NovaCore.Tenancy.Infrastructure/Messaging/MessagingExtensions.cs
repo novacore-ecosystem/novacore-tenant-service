@@ -18,7 +18,7 @@ internal static class MessagingExtensions
     private const string _outboxSection = "Outbox";
 
     /// <summary>
-    /// Registers Kafka and the Mongo-backed outbox that feeds it.
+    /// Registers Kafka and the Mongo-backed outbox that feeds it
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -29,9 +29,15 @@ internal static class MessagingExtensions
         IConfiguration configuration,
         string serviceName)
     {
-        var kafka = configuration.GetSection("Kafka").Get<KafkaOptions>() ?? new();
-        var outbox = configuration.GetSection(_outboxSection).Get<OutboxOptions>() ?? new();
-        var mongo = configuration.GetSection(MongoSettings.Section).Get<MongoSettings>() ?? new();
+        var kafka = configuration
+            .GetSection("Kafka")
+            .Get<KafkaOptions>() ?? new();
+        var outbox = configuration
+            .GetSection(_outboxSection)
+            .Get<OutboxOptions>() ?? new();
+        var mongo = configuration
+            .GetSection(MongoSettings.Section)
+            .Get<MongoSettings>() ?? new();
         var mongoConnectionString = configuration.GetConnectionString("MongoDB")
             ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
 
@@ -40,7 +46,7 @@ internal static class MessagingExtensions
         services.AddKafkaMessaging(serviceName, kafka);
         services.AddMongoOutbox(new MongoOutboxOptions
         {
-            Database = new MongoClient(mongoConnectionString).GetDatabase(mongo.Database)
+            Database = new MongoClient(mongoConnectionString).GetDatabase(mongo.Database),
         });
         services.AddOutbox(outbox);
         services.AddAuditOutbox();
