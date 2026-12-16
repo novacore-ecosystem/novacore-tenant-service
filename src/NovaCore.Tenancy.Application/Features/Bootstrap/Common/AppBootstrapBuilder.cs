@@ -29,7 +29,8 @@ public sealed class AppBootstrapBuilder
         {
             JsonMerge.Apply(settings, JsonMerge.Parse(layer.MetadataJson));
 
-            foreach (var resource in Select(layer, languageCode))
+            var layerResources = Select(layer, languageCode);
+            foreach (var resource in layerResources)
             {
                 JsonMerge.Apply(
                     configuration,
