@@ -21,11 +21,13 @@ public sealed class CreateTenantAppClientHandler(
             request.Name.Trim(),
             request.ExpiresAt);
 
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await clientWriteService.AddAsync(client, ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await clientWriteService.AddAsync(client, ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
 
         return new TenantAppClientCreatedDto(client.Id, client.PublicKey.Value);
     }

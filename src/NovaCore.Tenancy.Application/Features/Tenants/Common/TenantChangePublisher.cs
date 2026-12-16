@@ -4,7 +4,7 @@ using NovaCore.Tenancy.Domain.Entities.Tenants;
 namespace NovaCore.Tenancy.Application.Features.Tenants.Common;
 
 /// <summary>
-/// Commits a tenant change, drops stale cached configuration and announces the change.
+/// Commits a tenant change, drops stale cached configuration and announces the change
 /// </summary>
 /// <remarks>
 /// The event goes out after the commit, so a crash in between loses the event but not the data;
@@ -17,7 +17,7 @@ public sealed class TenantChangePublisher(
     ICurrentUserService currentUser)
 {
     /// <summary>
-    /// Runs a change in one transaction, then invalidates the cache and publishes the version event.
+    /// Runs a change in one transaction, then invalidates the cache and publishes the version event
     /// </summary>
     /// <param name="change">Change that returns the affected tenant</param>
     /// <returns>The affected tenant</returns>

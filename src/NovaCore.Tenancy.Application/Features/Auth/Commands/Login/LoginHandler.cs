@@ -16,13 +16,17 @@ public sealed class LoginHandler(
         CancellationToken ct = default)
     {
         var username = Operator.NormalizeUsername(request.Username);
-        var account = await operatorReadService.FindByUsernameAsync(username, ct);
+        var account = await operatorReadService.FindByUsernameAsync(
+            username,
+            ct);
 
         // One message for every failure so callers cannot probe which accounts exist
         if (account is not { IsActive: true })
             throw new UnauthorizedException("Invalid username or password.");
 
-        var isPasswordValid = passwordService.Verify(account.PasswordHash, request.Password);
+        var isPasswordValid = passwordService.Verify(
+            account.PasswordHash,
+            request.Password);
         if (!isPasswordValid)
             throw new UnauthorizedException("Invalid username or password.");
 

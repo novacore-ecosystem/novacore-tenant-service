@@ -6,7 +6,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnection
 public interface ITenantConnectionWriteService
 {
     /// <summary>
-    /// Stages a new or changed connection.
+    /// Stages a new or changed connection
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <param name="serviceId">Service id</param>

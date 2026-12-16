@@ -5,7 +5,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 public interface ITenantAppReadService
 {
     /// <summary>
-    /// Lists the apps granted to a tenant.
+    /// Lists the apps granted to a tenant
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <returns>A collection of grants ordered by app code</returns>
@@ -14,7 +14,7 @@ public interface ITenantAppReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Gets a grant with its settings and the languages it has content for.
+    /// Gets a grant with its settings and the languages it has content for
     /// </summary>
     /// <param name="id">Tenant app id</param>
     /// <returns>The grant, or null</returns>
@@ -23,7 +23,7 @@ public interface ITenantAppReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether the tenant already holds the app.
+    /// Whether the tenant already holds the app
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <param name="appId">App id</param>

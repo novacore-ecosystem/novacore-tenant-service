@@ -10,14 +10,16 @@ public sealed class SetTenantAppStatusHandler(
         SetTenantAppStatusCommand request,
         CancellationToken ct = default)
     {
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await tenantAppWriteService.SetStatusAsync(
-                request.Id,
-                request.Status,
-                request.ExpiresAt,
-                ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await tenantAppWriteService.SetStatusAsync(
+                    request.Id,
+                    request.Status,
+                    request.ExpiresAt,
+                    ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
     }
 }

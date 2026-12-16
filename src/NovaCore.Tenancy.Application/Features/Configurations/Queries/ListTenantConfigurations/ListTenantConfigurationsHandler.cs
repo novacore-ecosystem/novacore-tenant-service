@@ -17,6 +17,8 @@ public sealed class ListTenantConfigurationsHandler(
         var serviceCode = ServiceCode.Create(request.ServiceCode);
         var sources = await configurationReadService.ListAsync(serviceCode, ct);
 
-        return [.. sources.Select(source => configurationBuilder.Build(serviceCode.Value, source))];
+        return [.. sources.Select(source => configurationBuilder.Build(
+            serviceCode.Value,
+            source))];
     }
 }

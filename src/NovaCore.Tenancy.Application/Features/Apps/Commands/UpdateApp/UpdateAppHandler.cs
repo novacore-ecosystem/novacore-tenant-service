@@ -10,15 +10,17 @@ public sealed class UpdateAppHandler(
         UpdateAppCommand request,
         CancellationToken ct = default)
     {
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await appWriteService.UpdateDetailsAsync(
-                request.Id,
-                request.Name.Trim(),
-                request.Description?.Trim(),
-                request.IsActive,
-                ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await appWriteService.UpdateDetailsAsync(
+                    request.Id,
+                    request.Name.Trim(),
+                    request.Description?.Trim(),
+                    request.IsActive,
+                    ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
     }
 }

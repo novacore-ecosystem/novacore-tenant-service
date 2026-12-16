@@ -7,7 +7,7 @@ using NovaCore.Tenancy.Domain.ValueObjects;
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 
 /// <summary>
-/// Rebuilds the cached settings of clients from the database.
+/// Rebuilds the cached settings of clients from the database
 /// </summary>
 /// <remarks>
 /// A client that can no longer be used loses its cache entry, so readers reject it.
@@ -19,7 +19,7 @@ public sealed class ClientSettingsRefresher(
     TimeProvider timeProvider)
 {
     /// <summary>
-    /// Refreshes the clients of a scope.
+    /// Refreshes the clients of a scope
     /// </summary>
     /// <param name="scope">Clients to refresh</param>
     public async Task RefreshAsync(
@@ -32,7 +32,7 @@ public sealed class ClientSettingsRefresher(
     }
 
     /// <summary>
-    /// Writes or drops the entry of one client.
+    /// Writes or drops the entry of one client
     /// </summary>
     /// <param name="key">Public key of the client</param>
     private async Task RefreshClientAsync(
@@ -51,7 +51,8 @@ public sealed class ClientSettingsRefresher(
         }
 
         var bootstrap = bootstrapBuilder.Build(layers, null);
-        var settings = AppMetadata.FromJson<AppMetadata>(bootstrap.Settings.ToJsonString());
+        var settings = AppMetadata.FromJson<AppMetadata>(
+            bootstrap.Settings.ToJsonString());
         var tenantId = layers
             .Select(x => x.TenantId)
             .FirstOrDefault(x => x is not null);

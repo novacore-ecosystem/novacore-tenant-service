@@ -8,5 +8,7 @@ public sealed record SetTenantAppStatusCommand(
     TenantAppStatus Status,
     DateTime? ExpiresAt) : ICommand, IAffectsClientSettings
 {
-    public ClientSettingsScope Scope => new(ClientSettingsScopeKind.TenantApp, Id);
+    public ClientSettingsScope Scope => new(
+        ClientSettingsScopeKind.TenantApp,
+        Id);
 }

@@ -12,11 +12,12 @@ namespace NovaCore.Tenancy.Application;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers the use cases.
+    /// Registers the use cases
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    public static IServiceCollection AddApplication(this IServiceCollection services)
+    public static IServiceCollection AddApplication(
+        this IServiceCollection services)
     {
         services
             .AddUseCases()
@@ -27,11 +28,12 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers handlers and validators.
+    /// Registers handlers and validators
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddUseCases(this IServiceCollection services)
+    private static IServiceCollection AddUseCases(
+        this IServiceCollection services)
     {
         var assembly = typeof(DependencyInjection).Assembly;
         services.AddMediatR(config => config.RegisterServicesFromAssembly(assembly));
@@ -41,17 +43,20 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers logic shared by several handlers.
+    /// Registers logic shared by several handlers
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddFeatureServices(this IServiceCollection services)
+    private static IServiceCollection AddFeatureServices(
+        this IServiceCollection services)
     {
         services.AddScoped<TenantChangePublisher>();
         services.AddScoped<TenantConfigurationBuilder>();
         services.AddScoped<AppBootstrapBuilder>();
         services.AddScoped<ClientSettingsRefresher>();
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ClientSettingsRefreshBehavior<,>));
+        services.AddTransient(
+            typeof(IPipelineBehavior<,>),
+            typeof(ClientSettingsRefreshBehavior<,>));
         services.TryAddSingleton(TimeProvider.System);
 
         return services;

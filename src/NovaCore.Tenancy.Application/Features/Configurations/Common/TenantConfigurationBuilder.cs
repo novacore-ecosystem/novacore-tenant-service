@@ -5,18 +5,19 @@ using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 namespace NovaCore.Tenancy.Application.Features.Configurations.Common;
 
 /// <summary>
-/// Merges stored configuration of a tenant into the document a service reads.
+/// Merges stored configuration of a tenant into the document a service reads
 /// </summary>
 /// <remarks>
 /// A tenant connection wins over the service template of the same name; a service setting wins over a global one.
 /// </remarks>
-public sealed class TenantConfigurationBuilder(ITenantSecretProtector secretProtector)
+public sealed class TenantConfigurationBuilder(
+    ITenantSecretProtector secretProtector)
 {
     private const string _tenantPlaceholder = "{tenantKey}";
     private const string _servicePlaceholder = "{serviceKey}";
 
     /// <summary>
-    /// Builds the document.
+    /// Builds the document
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="source">Stored configuration</param>
@@ -34,7 +35,7 @@ public sealed class TenantConfigurationBuilder(ITenantSecretProtector secretProt
             BuildSettings(source.Settings));
 
     /// <summary>
-    /// Resolves one connection per name.
+    /// Resolves one connection per name
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="source">Stored configuration</param>
@@ -51,7 +52,8 @@ public sealed class TenantConfigurationBuilder(ITenantSecretProtector secretProt
             .Where(x => !overridden.Contains(x.Name))
             .Select(x => ToDocument(
                 x,
-                secretProtector.Unprotect(x.CipherText)
+                secretProtector
+                    .Unprotect(x.CipherText)
                     .Replace(
                         _tenantPlaceholder,
                         source.TenantCode,
@@ -62,29 +64,35 @@ public sealed class TenantConfigurationBuilder(ITenantSecretProtector secretProt
                         StringComparison.Ordinal)));
 
         var fromOverrides = source.Overrides
-            .Select(x => ToDocument(x, secretProtector.Unprotect(x.CipherText)));
+            .Select(x => ToDocument(
+                x,
+                secretProtector.Unprotect(x.CipherText)));
 
         return [.. fromOverrides, .. fromTemplates];
     }
 
     /// <summary>
-    /// Resolves one value per setting key.
+    /// Resolves one value per setting key
     /// </summary>
     /// <param name="settings">Stored settings</param>
     /// <returns>A collection of settings</returns>
-    private TenantSettingDocument[] BuildSettings(IReadOnlyList<StoredSettingDto> settings)
+    private TenantSettingDocument[] BuildSettings(
+        IReadOnlyList<StoredSettingDto> settings)
         => [.. settings
             .GroupBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
-            .Select(group => group.OrderByDescending(x => x.IsServiceSpecific).First())
+            .Select(group => group
+                .OrderByDescending(x => x.IsServiceSpecific)
+                .First())
             .Select(x => new TenantSettingDocument(
                 x.Key,
                 x.IsSecret
-                    ? secretProtector.ProtectForDistribution(secretProtector.Unprotect(x.Value))
+                    ? secretProtector.ProtectForDistribution(
+                        secretProtector.Unprotect(x.Value))
                     : x.Value,
                 x.IsSecret))];
 
     /// <summary>
-    /// Encrypts a resolved connection for consumers.
+    /// Encrypts a resolved connection for consumers
     /// </summary>
     /// <param name="connection">Stored connection</param>
     /// <param name="connectionString">Resolved connection string</param>

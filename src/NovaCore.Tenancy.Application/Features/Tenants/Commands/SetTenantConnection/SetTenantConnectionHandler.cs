@@ -19,15 +19,20 @@ public sealed class SetTenantConnectionHandler(
         CancellationToken ct = default)
     {
         var serviceCode = ServiceCode.Create(request.ServiceCode);
-        var serviceId = await serviceReadService.FindActiveIdAsync(serviceCode, ct)
+        var serviceId = await serviceReadService.FindActiveIdAsync(
+            serviceCode,
+            ct)
             ?? throw new NotFoundException("Service", serviceCode.Value);
 
-        var value = EncryptedValue.Create(secretProtector.Protect(request.ConnectionString));
+        var value = EncryptedValue.Create(
+            secretProtector.Protect(request.ConnectionString));
 
         await changePublisher.CommitAsync(
             async () =>
             {
-                var tenant = await tenantWriteService.IncrementVersionAsync(request.TenantId, ct);
+                var tenant = await tenantWriteService.IncrementVersionAsync(
+                    request.TenantId,
+                    ct);
                 await connectionWriteService.SetAsync(
                     tenant.Id,
                     serviceId,

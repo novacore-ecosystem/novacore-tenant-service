@@ -17,7 +17,8 @@ public sealed class GetTenantConfigurationHandler(
         CancellationToken ct = default)
     {
         var serviceCode = ServiceCode.Create(request.ServiceCode);
-        var tenantCode = TenantCode.Create(await ResolveTenantCodeAsync(request, ct));
+        var tenantCode = TenantCode.Create(
+            await ResolveTenantCodeAsync(request, ct));
 
         var cached = await configurationCache.GetAsync(
             serviceCode.Value,
@@ -40,7 +41,7 @@ public sealed class GetTenantConfigurationHandler(
     }
 
     /// <summary>
-    /// Gets the tenant code of the request.
+    /// Gets the tenant code of the request
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>The tenant code</returns>

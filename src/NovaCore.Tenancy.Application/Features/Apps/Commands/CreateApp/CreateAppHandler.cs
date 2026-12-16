@@ -23,11 +23,13 @@ public sealed class CreateAppHandler(
             request.Name.Trim(),
             request.Description?.Trim());
 
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await appWriteService.AddAsync(app, ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await appWriteService.AddAsync(app, ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
 
         return app.Id;
     }

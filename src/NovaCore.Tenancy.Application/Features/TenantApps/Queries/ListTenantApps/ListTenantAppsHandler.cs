@@ -3,7 +3,8 @@ using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
 
 namespace NovaCore.Tenancy.Application.Features.TenantApps.Queries.ListTenantApps;
 
-public sealed class ListTenantAppsHandler(ITenantAppReadService tenantAppReadService)
+public sealed class ListTenantAppsHandler(
+    ITenantAppReadService tenantAppReadService)
     : IQueryHandler<ListTenantAppsQuery, TenantAppListItemDto[]>
 {
     public async Task<TenantAppListItemDto[]> Handle(

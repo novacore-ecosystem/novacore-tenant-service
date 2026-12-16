@@ -6,7 +6,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 public interface ITenantReadService
 {
     /// <summary>
-    /// Gets a tenant with its details.
+    /// Gets a tenant with its details
     /// </summary>
     /// <param name="id">Tenant id</param>
     /// <returns>The tenant, or null</returns>
@@ -15,7 +15,7 @@ public interface ITenantReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Pages through tenants.
+    /// Pages through tenants
     /// </summary>
     /// <param name="search">Part of the name, or an exact code</param>
     /// <param name="pageNumber">Page number</param>
@@ -28,7 +28,7 @@ public interface ITenantReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether a code is taken, deleted tenants included.
+    /// Whether a code is taken, deleted tenants included
     /// </summary>
     /// <param name="code">Tenant code</param>
     /// <returns>True when taken</returns>

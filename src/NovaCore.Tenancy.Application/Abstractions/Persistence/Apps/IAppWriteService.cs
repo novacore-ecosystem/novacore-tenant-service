@@ -7,7 +7,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 public interface IAppWriteService
 {
     /// <summary>
-    /// Stages a new app.
+    /// Stages a new app
     /// </summary>
     /// <param name="app">App entity</param>
     Task AddAsync(
@@ -15,7 +15,7 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages new details and the active flag of an app.
+    /// Stages new details and the active flag of an app
     /// </summary>
     /// <param name="id">App id</param>
     /// <param name="name">Name</param>
@@ -29,7 +29,7 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages new settings; a section left null is kept.
+    /// Stages new settings; a section left null is kept
     /// </summary>
     /// <param name="id">App id</param>
     /// <param name="registration">New registration section</param>
@@ -41,7 +41,7 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages new content of a language; a part left null is kept.
+    /// Stages new content of a language; a part left null is kept
     /// </summary>
     /// <param name="id">App id</param>
     /// <param name="language">Language; null is the fallback</param>
@@ -55,7 +55,7 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages the removal of the content of a language.
+    /// Stages the removal of the content of a language
     /// </summary>
     /// <param name="id">App id</param>
     /// <param name="language">Language; null is the fallback</param>

@@ -3,7 +3,7 @@ using MediatR;
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 
 /// <summary>
-/// Refreshes the cached client settings after a request that changed them.
+/// Refreshes the cached client settings after a request that changed them
 /// </summary>
 public sealed class ClientSettingsRefreshBehavior<TRequest, TResponse>(
     ClientSettingsRefresher refresher) : IPipelineBehavior<TRequest, TResponse>

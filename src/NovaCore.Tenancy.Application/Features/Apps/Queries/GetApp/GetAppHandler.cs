@@ -4,7 +4,8 @@ using NovaCore.Tenancy.Domain.Entities.Apps;
 
 namespace NovaCore.Tenancy.Application.Features.Apps.Queries.GetApp;
 
-public sealed class GetAppHandler(IAppReadService appReadService) : IQueryHandler<GetAppQuery, AppDetailDto>
+public sealed class GetAppHandler(
+    IAppReadService appReadService) : IQueryHandler<GetAppQuery, AppDetailDto>
 {
     public async Task<AppDetailDto> Handle(
         GetAppQuery request,

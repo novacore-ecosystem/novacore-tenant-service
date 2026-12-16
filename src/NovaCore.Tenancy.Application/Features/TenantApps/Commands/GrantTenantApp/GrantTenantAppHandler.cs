@@ -41,11 +41,13 @@ public sealed class GrantTenantAppHandler(
             request.AppId,
             request.ExpiresAt);
 
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await tenantAppWriteService.AddAsync(tenantApp, ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await tenantAppWriteService.AddAsync(tenantApp, ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
 
         var appLinked = new TenantAppLinkedIntegrationEvent(
             request.TenantId,

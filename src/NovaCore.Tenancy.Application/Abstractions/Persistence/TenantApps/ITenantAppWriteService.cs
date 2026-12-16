@@ -8,7 +8,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 public interface ITenantAppWriteService
 {
     /// <summary>
-    /// Stages a new grant.
+    /// Stages a new grant
     /// </summary>
     /// <param name="tenantApp">Grant entity</param>
     Task AddAsync(
@@ -16,7 +16,7 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages a new state and end of access of a grant.
+    /// Stages a new state and end of access of a grant
     /// </summary>
     /// <param name="id">Grant id</param>
     /// <param name="status">Requested state</param>
@@ -28,7 +28,7 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages new settings; a section left null is kept.
+    /// Stages new settings; a section left null is kept
     /// </summary>
     /// <param name="id">Grant id</param>
     /// <param name="registration">New registration section</param>
@@ -40,7 +40,7 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages new content of a language; a part left null is kept.
+    /// Stages new content of a language; a part left null is kept
     /// </summary>
     /// <param name="id">Grant id</param>
     /// <param name="language">Language; null is the fallback</param>
@@ -54,7 +54,7 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages the removal of the content of a language.
+    /// Stages the removal of the content of a language
     /// </summary>
     /// <param name="id">Grant id</param>
     /// <param name="language">Language; null is the fallback</param>

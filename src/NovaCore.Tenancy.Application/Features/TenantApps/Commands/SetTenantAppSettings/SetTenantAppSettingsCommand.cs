@@ -8,5 +8,7 @@ public sealed record SetTenantAppSettingsCommand(
     RegistrationSettings? Registration,
     BrandingSettings? Branding) : ICommand, IAffectsClientSettings
 {
-    public ClientSettingsScope Scope => new(ClientSettingsScopeKind.TenantApp, Id);
+    public ClientSettingsScope Scope => new(
+        ClientSettingsScopeKind.TenantApp,
+        Id);
 }
