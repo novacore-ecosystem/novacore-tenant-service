@@ -6,7 +6,8 @@ using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Tenants.Read;
 
-public sealed class TenantReadService(TenancyDbContext dbContext) : ITenantReadService, IPersistenceService
+public sealed class TenantReadService(
+    TenancyDbContext dbContext) : ITenantReadService, IPersistenceService
 {
     public Task<TenantDetailDto?> GetDetailAsync(
         Guid id,
@@ -63,7 +64,7 @@ public sealed class TenantReadService(TenancyDbContext dbContext) : ITenantReadS
             .AnyAsync(x => x.Code == code, ct);
 
     /// <summary>
-    /// Applies the search text.
+    /// Applies the search text
     /// </summary>
     /// <param name="query">Tenant query</param>
     /// <param name="search">Part of the name, or an exact code</param>

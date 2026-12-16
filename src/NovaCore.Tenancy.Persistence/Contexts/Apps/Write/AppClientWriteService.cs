@@ -5,7 +5,8 @@ using NovaCore.Tenancy.Persistence.Contexts.Apps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Apps.Write;
 
-public sealed class AppClientWriteService(IAppClientRepository repository) : IAppClientWriteService, IPersistenceService
+public sealed class AppClientWriteService(
+    IAppClientRepository repository) : IAppClientWriteService, IPersistenceService
 {
     public async Task AddAsync(
         AppClient client,

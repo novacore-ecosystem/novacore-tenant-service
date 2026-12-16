@@ -4,7 +4,8 @@ using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Operators.Read;
 
-public sealed class OperatorReadService(TenancyDbContext dbContext) : IOperatorReadService, IPersistenceService
+public sealed class OperatorReadService(
+    TenancyDbContext dbContext) : IOperatorReadService, IPersistenceService
 {
     public Task<Operator?> FindByUsernameAsync(
         string username,

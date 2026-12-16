@@ -4,7 +4,8 @@ using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Services.Read;
 
-public sealed class ServiceReadService(TenancyDbContext dbContext) : IServiceReadService, IPersistenceService
+public sealed class ServiceReadService(
+    TenancyDbContext dbContext) : IServiceReadService, IPersistenceService
 {
     public Task<Guid?> FindActiveIdAsync(
         ServiceCode code,

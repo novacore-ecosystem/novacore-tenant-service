@@ -4,7 +4,8 @@ using NovaCore.Tenancy.Persistence.Contexts.Tenants.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Tenants.Write;
 
-public sealed class TenantWriteService(ITenantRepository repository) : ITenantWriteService, IPersistenceService
+public sealed class TenantWriteService(
+    ITenantRepository repository) : ITenantWriteService, IPersistenceService
 {
     public Task AddAsync(
         Tenant tenant,
@@ -33,7 +34,7 @@ public sealed class TenantWriteService(ITenantRepository repository) : ITenantWr
             ct);
 
     /// <summary>
-    /// Loads a tenant and applies a change to it.
+    /// Loads a tenant and applies a change to it
     /// </summary>
     /// <param name="id">Tenant id</param>
     /// <param name="change">Domain change</param>

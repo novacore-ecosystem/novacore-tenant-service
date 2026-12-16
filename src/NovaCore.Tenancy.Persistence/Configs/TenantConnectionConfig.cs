@@ -8,36 +8,43 @@ public sealed class TenantConnectionConfig : IEntityTypeConfiguration<TenantConn
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasConversion(
                 x => x.Value,
                 x => ConnectionName.Create(x))
             .HasMaxLength(ConnectionName.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Provider)
+        builder
+            .Property(x => x.Provider)
             .IsRequired();
 
-        builder.Property(x => x.Value)
+        builder
+            .Property(x => x.Value)
             .HasConversion(
                 x => x.Value,
                 x => EncryptedValue.Create(x))
             .IsRequired();
 
-        builder.HasOne<Tenant>()
+        builder
+            .HasOne<Tenant>()
             .WithMany()
             .HasForeignKey(x => x.TenantId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne<ServiceDefinition>()
+        builder
+            .HasOne<ServiceDefinition>()
             .WithMany()
             .HasForeignKey(x => x.ServiceId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.TenantId, x.ServiceId, x.Name })
+        builder
+            .HasIndex(x => new { x.TenantId, x.ServiceId, x.Name })
             .IsUnique();
         builder.HasIndex(x => x.ServiceId);
 

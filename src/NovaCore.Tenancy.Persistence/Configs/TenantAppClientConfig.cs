@@ -8,7 +8,8 @@ public sealed class TenantAppClientConfig : IEntityTypeConfiguration<TenantAppCl
 
         builder.ConfigureClient<TenantAppClient, TenantAppClientResource>();
 
-        builder.HasOne<TenantApp>()
+        builder
+            .HasOne<TenantApp>()
             .WithMany()
             .HasForeignKey(x => x.TenantAppId)
             .OnDelete(DeleteBehavior.Cascade);

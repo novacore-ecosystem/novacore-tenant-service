@@ -5,7 +5,8 @@ using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantApps.Read;
 
-public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAppReadService, IPersistenceService
+public sealed class TenantAppReadService(
+    TenancyDbContext dbContext) : ITenantAppReadService, IPersistenceService
 {
     public async Task<TenantAppListItemDto[]> ListAsync(
         Guid tenantId,
@@ -40,7 +41,9 @@ public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAp
             .FirstOrDefaultAsync(x => x.Id == id, ct);
         if (tenantApp is null) return null;
 
-        var app = await dbContext.Apps.AsNoTracking().FirstAsync(x => x.Id == tenantApp.AppId, ct);
+        var app = await dbContext.Apps
+            .AsNoTracking()
+            .FirstAsync(x => x.Id == tenantApp.AppId, ct);
 
         return new TenantAppDetailDto(
             tenantApp.Id,
@@ -58,5 +61,7 @@ public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAp
         Guid tenantId,
         Guid appId,
         CancellationToken ct = default)
-        => dbContext.TenantApps.AnyAsync(x => x.TenantId == tenantId && x.AppId == appId, ct);
+        => dbContext.TenantApps.AnyAsync(
+            x => x.TenantId == tenantId && x.AppId == appId,
+            ct);
 }

@@ -8,33 +8,41 @@ public sealed class TenantConfig : IEntityTypeConfiguration<Tenant>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasConversion(
                 x => x.Value,
                 x => TenantCode.Create(x))
             .HasMaxLength(TenantCode.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(200)
             .IsRequired();
 
-        builder.Property(x => x.LogoUrl)
+        builder
+            .Property(x => x.LogoUrl)
             .HasMaxLength(500);
 
-        builder.Property(x => x.FaviconUrl)
+        builder
+            .Property(x => x.FaviconUrl)
             .HasMaxLength(500);
 
-        builder.Property(x => x.Status)
+        builder
+            .Property(x => x.Status)
             .IsRequired();
 
-        builder.Property(x => x.Version)
+        builder
+            .Property(x => x.Version)
             .IsRequired();
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
         builder.HasIndex(x => x.Status);
 

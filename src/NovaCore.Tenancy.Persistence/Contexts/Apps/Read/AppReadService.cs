@@ -5,9 +5,11 @@ using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Apps.Read;
 
-public sealed class AppReadService(TenancyDbContext dbContext) : IAppReadService, IPersistenceService
+public sealed class AppReadService(
+    TenancyDbContext dbContext) : IAppReadService, IPersistenceService
 {
-    public async Task<AppListItemDto[]> ListAsync(CancellationToken ct = default)
+    public async Task<AppListItemDto[]> ListAsync(
+        CancellationToken ct = default)
     {
         var apps = await dbContext.Apps
             .AsNoTracking()

@@ -5,7 +5,8 @@ using NovaCore.Tenancy.Persistence.Contexts.TenantConnections.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantConnections.Write;
 
-public sealed class TenantConnectionWriteService(ITenantConnectionRepository repository)
+public sealed class TenantConnectionWriteService(
+    ITenantConnectionRepository repository)
     : ITenantConnectionWriteService, IPersistenceService
 {
     public async Task SetAsync(

@@ -55,7 +55,7 @@ public sealed class TenantConfigurationReadService(TenancyDbContext dbContext)
     }
 
     /// <summary>
-    /// Loads connections and settings of tenants for an active service.
+    /// Loads connections and settings of tenants for an active service
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="tenants">A collection of tenants</param>

@@ -7,7 +7,8 @@ using NovaCore.Tenancy.Persistence.Contexts.TenantApps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantApps.Write;
 
-public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITenantAppWriteService, IPersistenceService
+public sealed class TenantAppWriteService(
+    ITenantAppRepository repository) : ITenantAppWriteService, IPersistenceService
 {
     public async Task AddAsync(
         TenantApp tenantApp,
@@ -38,7 +39,8 @@ public sealed class TenantAppWriteService(ITenantAppRepository repository) : ITe
         await repository.UpdateAsync(
             id,
             query => query.Include(x => x.Resources),
-            tenantApp => tenantApp.SetMetadata(tenantApp.Metadata.With(registration, branding)),
+            tenantApp => tenantApp.SetMetadata(
+                tenantApp.Metadata.With(registration, branding)),
             ct);
     }
 

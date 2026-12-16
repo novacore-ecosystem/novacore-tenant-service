@@ -7,11 +7,12 @@ namespace NovaCore.Tenancy.Persistence.Configs;
 internal static class MetadataConversion
 {
     /// <summary>
-    /// Stores the settings as a jsonb document and tracks changes made in place.
+    /// Stores the settings as a jsonb document and tracks changes made in place
     /// </summary>
     /// <param name="property">Property builder</param>
     /// <returns>The same builder</returns>
-    internal static PropertyBuilder<AppMetadata> HasMetadataConversion(this PropertyBuilder<AppMetadata> property)
+    internal static PropertyBuilder<AppMetadata> HasMetadataConversion(
+        this PropertyBuilder<AppMetadata> property)
         => property
             .HasConversion(
                 x => x.ToJson(),

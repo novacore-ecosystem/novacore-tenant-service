@@ -8,7 +8,8 @@ using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Bootstrap.Read;
 
-public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstrapReadService, IPersistenceService
+public sealed class BootstrapReadService(
+    TenancyDbContext dbContext) : IBootstrapReadService, IPersistenceService
 {
     public async Task<BootstrapLayerDto[]?> FindLayersAsync(
         ClientPublicKey clientKey,
@@ -30,10 +31,12 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
             .Include(x => x.Resources)
             .FirstOrDefaultAsync(x => x.PublicKey == clientKey, ct);
 
-        return tenantAppClient is null ? null : await FindForTenantAppClientAsync(
-            tenantAppClient,
-            now,
-            ct);
+        return tenantAppClient is null
+            ? null
+            : await FindForTenantAppClientAsync(
+                tenantAppClient,
+                now,
+                ct);
     }
 
     public async Task<string[]> ListClientKeysAsync(
@@ -57,7 +60,7 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
                 tenantClients.Where(x => false)),
             _ => (
                 appClients.Where(x => false),
-                tenantClients.Where(x => x.Id == scope.Id))
+                tenantClients.Where(x => x.Id == scope.Id)),
         };
 
         var appValues = await appKeys
@@ -74,7 +77,7 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
     }
 
     /// <summary>
-    /// Reads the levels of a client that belongs to no tenant.
+    /// Reads the levels of a client that belongs to no tenant
     /// </summary>
     /// <param name="client">The client</param>
     /// <param name="now">Moment to judge validity</param>
@@ -88,11 +91,13 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
 
         var app = await FindActiveAppAsync(client.AppId, ct);
 
-        return app is null ? null : [ToLayer(app), ToLayer(client)];
+        return app is null
+            ? null
+            : [ToLayer(app), ToLayer(client)];
     }
 
     /// <summary>
-    /// Reads the levels of a client created by a tenant.
+    /// Reads the levels of a client created by a tenant
     /// </summary>
     /// <param name="client">The client</param>
     /// <param name="now">Moment to judge validity</param>
@@ -111,7 +116,9 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
         if (tenantApp is null || !tenantApp.IsUsable(now)) return null;
 
         var tenantActive = await dbContext.Tenants
-            .AnyAsync(x => x.Id == tenantApp.TenantId && x.Status == TenantStatus.Active, ct);
+            .AnyAsync(
+                x => x.Id == tenantApp.TenantId && x.Status == TenantStatus.Active,
+                ct);
         var app = await FindActiveAppAsync(tenantApp.AppId, ct);
         if (!tenantActive || app is null) return null;
 
@@ -121,7 +128,7 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
     }
 
     /// <summary>
-    /// Loads an app that tenants can use.
+    /// Loads an app that tenants can use
     /// </summary>
     /// <param name="appId">App id</param>
     /// <returns>The app, or null when missing or inactive</returns>
@@ -134,12 +141,13 @@ public sealed class BootstrapReadService(TenancyDbContext dbContext) : IBootstra
             .FirstOrDefaultAsync(x => x.Id == appId && x.IsActive, ct);
 
     /// <summary>
-    /// Maps an owner to a level.
+    /// Maps an owner to a level
     /// </summary>
     /// <param name="owner">Owner with content loaded</param>
     /// <typeparam name="TResource">Content type</typeparam>
     /// <returns>The level</returns>
-    private static BootstrapLayerDto ToLayer<TResource>(BootstrapOwner<TResource> owner)
+    private static BootstrapLayerDto ToLayer<TResource>(
+        BootstrapOwner<TResource> owner)
         where TResource : ResourceBase
         => new(
             owner.Revision,
