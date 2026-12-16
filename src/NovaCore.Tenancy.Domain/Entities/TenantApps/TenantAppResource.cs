@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.Entities.Bootstrap;
-
 namespace NovaCore.Tenancy.Domain.Entities.TenantApps;
 
 /// <summary>
