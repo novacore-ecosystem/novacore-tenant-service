@@ -13,11 +13,12 @@ public sealed class UpdateTenantEndpoint : ICarterModule
         "# Update Tenant API",
         "",
         "## User story",
-        "As a user with the right permission, I can update tenant.",
+        "As a platform admin, I change a tenant's name, logo or favicon.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
+        "- `name` max 200, `logoUrl` and `faviconUrl` max 500.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,11 +8,12 @@ public sealed class RevokeAppClientEndpoint : ICarterModule
         "# Revoke App Client API",
         "",
         "## User story",
-        "As a user with the right permission, I can revoke app client.",
+        "As a platform admin, I revoke a client key so it can no longer bootstrap.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
+        "- A revoked key stays revoked; issue a new client for a replacement.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

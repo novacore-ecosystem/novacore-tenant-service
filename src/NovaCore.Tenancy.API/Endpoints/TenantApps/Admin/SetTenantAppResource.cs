@@ -12,11 +12,12 @@ public sealed class SetTenantAppResourceEndpoint : ICarterModule
         "# Set Tenant App Resource API",
         "",
         "## User story",
-        "As a user with the right permission, I can set tenant app resource.",
+        "As a tenant admin, I publish tenant specific configuration and dictionary JSON for an app.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
+        "- Both values are JSON text and are layered over the app defaults. `language` max 10.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

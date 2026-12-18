@@ -12,11 +12,12 @@ public sealed class SetAppResourceEndpoint : ICarterModule
         "# Set App Resource API",
         "",
         "## User story",
-        "As a user with the right permission, I can set app resource.",
+        "As a platform admin, I publish the configuration JSON and dictionary JSON an application serves to its clients.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
+        "- Both values are JSON text. `language` (max 10) selects the dictionary language.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

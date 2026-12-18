@@ -13,11 +13,12 @@ public sealed class UpdateAppEndpoint : ICarterModule
         "# Update App API",
         "",
         "## User story",
-        "As a user with the right permission, I can update app.",
+        "As a platform admin, I rename an application, change its description or switch it on or off.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
+        "- `isActive` false blocks new grants to tenants (grant returns 409).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

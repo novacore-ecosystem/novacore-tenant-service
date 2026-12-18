@@ -12,11 +12,12 @@ public sealed class GrantTenantAppEndpoint : ICarterModule
         "# Grant Tenant App API",
         "",
         "## User story",
-        "As a user with the right permission, I can grant tenant app.",
+        "As a platform admin, I give a tenant access to an application.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `tenantId`.",
+        "- Returns 409 when the app is inactive or the tenant already holds it. `expiresAt` is optional (UTC).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

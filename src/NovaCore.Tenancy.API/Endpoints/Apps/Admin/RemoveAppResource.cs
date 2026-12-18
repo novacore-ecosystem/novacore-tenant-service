@@ -8,11 +8,12 @@ public sealed class RemoveAppResourceEndpoint : ICarterModule
         "# Remove App Resource API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove app resource.",
+        "As a platform admin, I remove the configuration or dictionary an application serves to its clients.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
+        "- Use the `language` query value to remove one dictionary language.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

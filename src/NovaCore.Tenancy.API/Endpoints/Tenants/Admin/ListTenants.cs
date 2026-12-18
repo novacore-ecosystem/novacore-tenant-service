@@ -9,10 +9,11 @@ public sealed class ListTenantsEndpoint : ICarterModule
         "# List Tenants API",
         "",
         "## User story",
-        "As a user with the right permission, I can list tenants.",
+        "As a platform admin, I search and page through tenants.",
         "",
         "## Notes",
         "- Requires permission `tenant:view`.",
+        "- `search` max 200. `pageNumber` starts at 1; `pageSize` is limited by the service.",
     ];
 
     private static readonly string[] _description =

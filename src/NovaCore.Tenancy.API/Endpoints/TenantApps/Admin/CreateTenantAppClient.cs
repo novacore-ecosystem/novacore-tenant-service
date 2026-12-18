@@ -13,11 +13,12 @@ public sealed class CreateTenantAppClientEndpoint : ICarterModule
         "# Create Tenant App Client API",
         "",
         "## User story",
-        "As a user with the right permission, I can create tenant app client.",
+        "As a tenant admin, I issue a public client key for an app my tenant holds.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
+        "- The response contains the new client id and its public key. `expiresAt` is optional (UTC).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

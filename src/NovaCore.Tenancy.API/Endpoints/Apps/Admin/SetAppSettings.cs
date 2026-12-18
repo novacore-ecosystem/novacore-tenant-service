@@ -13,11 +13,12 @@ public sealed class SetAppSettingsEndpoint : ICarterModule
         "# Set App Settings API",
         "",
         "## User story",
-        "As a user with the right permission, I can set app settings.",
+        "As a platform admin, I set the registration and branding defaults of an application.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
+        "- Tenant app settings can override these per tenant.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

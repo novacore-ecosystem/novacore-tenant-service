@@ -9,7 +9,7 @@ public sealed class ListTenantAppsEndpoint : ICarterModule
         "# List Tenant Apps API",
         "",
         "## User story",
-        "As a user with the right permission, I can list tenant apps.",
+        "As a tenant admin, I list the apps a tenant holds.",
         "",
         "## Notes",
         "- Requires permission `tenant:view`.",

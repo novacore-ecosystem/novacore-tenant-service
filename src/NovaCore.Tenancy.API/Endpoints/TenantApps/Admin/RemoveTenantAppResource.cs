@@ -8,11 +8,12 @@ public sealed class RemoveTenantAppResourceEndpoint : ICarterModule
         "# Remove Tenant App Resource API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove tenant app resource.",
+        "As a tenant admin, I remove the tenant specific configuration or dictionary of an app.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
+        "- Use the `language` query value to remove one dictionary language.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

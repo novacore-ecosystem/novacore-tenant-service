@@ -10,10 +10,13 @@ public sealed class GetAppBootstrapEndpoint : ICarterModule
         "# Get App Bootstrap API",
         "",
         "## User story",
-        "As a user with the right permission, I can get app bootstrap.",
+        "As a frontend, I fetch the merged configuration, dictionary and branding for my client key.",
         "",
         "## Notes",
         "- Public endpoint.",
+        "- Public endpoint; send the client key in the tenant client key header and an optional `language` (max 10).",
+        "- Send the last `version` in `If-None-Match`; when it is unchanged the response says so and carries no body.",
+        "- An unknown, revoked or expired client key returns 401.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

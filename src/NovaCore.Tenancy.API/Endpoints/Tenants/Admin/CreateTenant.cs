@@ -14,10 +14,11 @@ public sealed class CreateTenantEndpoint : ICarterModule
         "# Create Tenant API",
         "",
         "## User story",
-        "As a user with the right permission, I can create tenant.",
+        "As a platform admin, I create a tenant.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
+        "- `code` must be a valid tenant code and unique (409 when taken). `name` max 200, `logoUrl` and `faviconUrl` max 500.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

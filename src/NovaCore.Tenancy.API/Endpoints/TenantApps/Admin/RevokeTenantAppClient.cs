@@ -8,7 +8,7 @@ public sealed class RevokeTenantAppClientEndpoint : ICarterModule
         "# Revoke Tenant App Client API",
         "",
         "## User story",
-        "As a user with the right permission, I can revoke tenant app client.",
+        "As a tenant admin, I revoke a client key of a tenant app.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",

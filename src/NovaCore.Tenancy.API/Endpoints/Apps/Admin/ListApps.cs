@@ -9,7 +9,7 @@ public sealed class ListAppsEndpoint : ICarterModule
         "# List Apps API",
         "",
         "## User story",
-        "As a user with the right permission, I can list apps.",
+        "As a platform admin, I list the registered applications.",
         "",
         "## Notes",
         "- Requires permission `app:view`.",

@@ -13,10 +13,11 @@ public sealed class CreateAppEndpoint : ICarterModule
         "# Create App API",
         "",
         "## User story",
-        "As a user with the right permission, I can create app.",
+        "As a platform admin, I register a new application that tenants can be granted.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
+        "- `code` is unique; creating a duplicate returns 409. `name` max 200, `description` max 1000.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

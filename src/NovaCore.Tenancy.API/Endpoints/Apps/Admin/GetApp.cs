@@ -9,7 +9,7 @@ public sealed class GetAppEndpoint : ICarterModule
         "# Get App API",
         "",
         "## User story",
-        "As a user with the right permission, I can get app.",
+        "As a platform admin, I read an application with its settings, resources and clients.",
         "",
         "## Notes",
         "- Requires permission `app:view`.",

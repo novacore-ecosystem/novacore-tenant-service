@@ -9,7 +9,7 @@ public sealed class GetTenantEndpoint : ICarterModule
         "# Get Tenant API",
         "",
         "## User story",
-        "As a user with the right permission, I can get tenant.",
+        "As a platform admin, I read one tenant.",
         "",
         "## Notes",
         "- Requires permission `tenant:view`.",

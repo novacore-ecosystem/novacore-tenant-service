@@ -13,11 +13,12 @@ public sealed class SetTenantAppSettingsEndpoint : ICarterModule
         "# Set Tenant App Settings API",
         "",
         "## User story",
-        "As a user with the right permission, I can set tenant app settings.",
+        "As a tenant admin, I set the registration and branding settings of an app for my tenant.",
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
+        "- These override the app level defaults.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -12,10 +12,12 @@ public sealed class LoginEndpoint : ICarterModule
         "# Operator Login API",
         "",
         "## User story",
-        "As a user with the right permission, I can login.",
+        "As a user, I sign in with username and password.",
         "",
         "## Notes",
         "- Public endpoint.",
+        "- Public endpoint. Wrong username or password returns 401 with the same message for both.",
+        "- `username` max 100, `password` max 200.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

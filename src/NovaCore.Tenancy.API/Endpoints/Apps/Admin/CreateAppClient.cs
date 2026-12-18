@@ -13,11 +13,12 @@ public sealed class CreateAppClientEndpoint : ICarterModule
         "# Create App Client API",
         "",
         "## User story",
-        "As a user with the right permission, I can create app client.",
+        "As a platform admin, I issue a public client key for an application so its frontend can bootstrap.",
         "",
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
+        "- The response contains the new client id and its public key. `expiresAt` is optional (UTC).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
