@@ -16,7 +16,7 @@ public sealed class LoginEndpoint : ICarterModule
         "",
         "## Notes",
         "- Public endpoint.",
-        "- Public endpoint. Wrong username or password returns 401 with the same message for both.",
+        "- Wrong username or password returns 401 with the same message for both.",
         "- `username` max 100, `password` max 200.",
     ];
 
