@@ -4,25 +4,34 @@ namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
 
 public sealed class RemoveAppResourceEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Remove App Resource API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can remove app resource.",
+        "",
+        "## Notes",
+        "- Requires permission `app:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapDelete(
-                "/admin/apps/{id:guid}/resources",
-                async (
-                    [FromRoute] Guid id,
-                    [FromQuery] string? language,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new RemoveAppResourceCommand(id, language);
-                    await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Apps (Admin)")
-            .RequirePermissions(TenancyPermissions.App.Manage)
-            .WithSummary("Tenancy_RemoveAppResource")
-            .WithDisplayName("Remove App Resource API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapDelete("/admin/apps/{id:guid}/resources", async (
+            [FromRoute] Guid id,
+            [FromQuery] string? language,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new RemoveAppResourceCommand(id, language);
+            await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Apps (Admin)")
+        .RequirePermissions(TenancyPermissions.App.Manage)
+        .WithSummary("Tenancy_RemoveAppResource")
+        .WithDisplayName("Remove App Resource API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

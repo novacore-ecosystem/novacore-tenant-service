@@ -5,25 +5,34 @@ namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;
 
 public sealed class GetTenantEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Tenant API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can get tenant.",
+        "",
+        "## Notes",
+        "- Requires permission `tenant:view`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/tenants/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var response = await sender.Send(
-                        new GetTenantQuery(id),
-                        ct);
-                    return ApiResponse<TenantDetailDto>.Ok(response);
-                })
-            .WithTags("Tenants (Admin)")
-            .RequirePermissions(TenancyPermissions.Tenant.View)
-            .WithSummary("Tenancy_GetTenant")
-            .WithDisplayName("Get Tenant API")
-            .Produces<ApiResponse<TenantDetailDto>>();
+        app.MapGet("/admin/tenants/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var response = await sender.Send(
+                new GetTenantQuery(id),
+                ct);
+            return ApiResponse<TenantDetailDto>.Ok(response);
+        })
+        .WithTags("Tenants (Admin)")
+        .RequirePermissions(TenancyPermissions.Tenant.View)
+        .WithSummary("Tenancy_GetTenant")
+        .WithDisplayName("Get Tenant API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<TenantDetailDto>>();
     }
 }

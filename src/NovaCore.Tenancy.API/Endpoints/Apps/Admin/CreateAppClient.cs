@@ -9,28 +9,37 @@ public sealed record CreateAppClientRequest(
 
 public sealed class CreateAppClientEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create App Client API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create app client.",
+        "",
+        "## Notes",
+        "- Requires permission `app:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/apps/{id:guid}/clients",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] CreateAppClientRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateAppClientCommand(
-                        id,
-                        request.Name,
-                        request.ExpiresAt);
-                    var response = await sender.Send(command, ct);
-                    return ApiResponse<AppClientCreatedDto>.Ok(response);
-                })
-            .WithTags("Apps (Admin)")
-            .RequirePermissions(TenancyPermissions.App.Manage)
-            .WithSummary("Tenancy_CreateAppClient")
-            .WithDisplayName("Create App Client API")
-            .Produces<ApiResponse<AppClientCreatedDto>>();
+        app.MapPost("/admin/apps/{id:guid}/clients", async (
+            [FromRoute] Guid id,
+            [FromBody] CreateAppClientRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateAppClientCommand(
+                id,
+                request.Name,
+                request.ExpiresAt);
+            var response = await sender.Send(command, ct);
+            return ApiResponse<AppClientCreatedDto>.Ok(response);
+        })
+        .WithTags("Apps (Admin)")
+        .RequirePermissions(TenancyPermissions.App.Manage)
+        .WithSummary("Tenancy_CreateAppClient")
+        .WithDisplayName("Create App Client API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<AppClientCreatedDto>>();
     }
 }

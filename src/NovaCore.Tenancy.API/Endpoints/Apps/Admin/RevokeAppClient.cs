@@ -4,24 +4,33 @@ namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
 
 public sealed class RevokeAppClientEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Revoke App Client API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can revoke app client.",
+        "",
+        "## Notes",
+        "- Requires permission `app:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/app-clients/{id:guid}/revoke",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new RevokeAppClientCommand(id);
-                    await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Apps (Admin)")
-            .RequirePermissions(TenancyPermissions.App.Manage)
-            .WithSummary("Tenancy_RevokeAppClient")
-            .WithDisplayName("Revoke App Client API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPut("/admin/app-clients/{id:guid}/revoke", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new RevokeAppClientCommand(id);
+            await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Apps (Admin)")
+        .RequirePermissions(TenancyPermissions.App.Manage)
+        .WithSummary("Tenancy_RevokeAppClient")
+        .WithDisplayName("Revoke App Client API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

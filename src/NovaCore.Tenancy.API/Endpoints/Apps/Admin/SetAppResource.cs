@@ -8,31 +8,40 @@ public sealed record SetAppResourceRequest(
 
 public sealed class SetAppResourceEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set App Resource API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set app resource.",
+        "",
+        "## Notes",
+        "- Requires permission `app:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/apps/{id:guid}/resources",
-                async (
-                    [FromRoute] Guid id,
-                    [FromQuery] string? language,
-                    [FromBody] SetAppResourceRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetAppResourceCommand(
-                        id,
-                        language,
-                        request.ConfigurationJson,
-                        request.DictionaryJson);
-                    await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Apps (Admin)")
-            .RequirePermissions(TenancyPermissions.App.Manage)
-            .WithSummary("Tenancy_SetAppResource")
-            .WithDisplayName("Set App Resource API")
-            .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPut("/admin/apps/{id:guid}/resources", async (
+            [FromRoute] Guid id,
+            [FromQuery] string? language,
+            [FromBody] SetAppResourceRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetAppResourceCommand(
+                id,
+                language,
+                request.ConfigurationJson,
+                request.DictionaryJson);
+            await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Apps (Admin)")
+        .RequirePermissions(TenancyPermissions.App.Manage)
+        .WithSummary("Tenancy_SetAppResource")
+        .WithDisplayName("Set App Resource API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
+        .Produces<ApiResponse<Guid>>();
     }
 }
