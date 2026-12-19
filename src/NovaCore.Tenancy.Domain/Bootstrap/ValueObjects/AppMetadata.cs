@@ -7,8 +7,11 @@ namespace NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 /// </summary>
 public sealed class AppMetadata : MetadataBase
 {
+    /// <summary>Key of the registration group</summary>
+    public const string RegistrationKey = "registration";
+
     /// <summary>How accounts are created</summary>
-    [Metadata("registration")]
+    [Metadata(RegistrationKey)]
     public RegistrationSettings? Registration { get => Get<RegistrationSettings>(); set => Set(value); }
 
     /// <summary>
@@ -26,6 +29,32 @@ public sealed class AppMetadata : MetadataBase
         if (branding is not null) copy.Branding = branding;
 
         return copy;
+    }
+
+    /// <summary>
+    /// Copies the settings with the given registration properties changed
+    /// </summary>
+    /// <param name="patch">Registration settings holding only the properties to change</param>
+    /// <returns>The new settings</returns>
+    public AppMetadata WithRegistration(RegistrationSettings patch)
+    {
+        var copy = FromJson<AppMetadata>(ToJson());
+        copy.Registration = SettingsPatch.Merge(Registration, patch);
+
+        return copy;
+    }
+
+    /// <summary>
+    /// Copies the settings without a group, so the level above decides again
+    /// </summary>
+    /// <param name="key">Key of the group</param>
+    /// <returns>The new settings</returns>
+    public AppMetadata Without(string key)
+    {
+        var values = new Dictionary<string, object?>(ToDictionary());
+        values.Remove(key);
+
+        return Create<AppMetadata>(values);
     }
 
     /// <summary>Identity of the business shown by the app</summary>

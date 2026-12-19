@@ -1,3 +1,5 @@
+using System.Text.Json.Nodes;
+
 namespace NovaCore.Tenancy.Domain.Bootstrap;
 
 /// <summary>
@@ -72,6 +74,38 @@ public abstract class BootstrapOwner<TResource> : AggregateRoot<Guid>, IAuditabl
     }
 
     /// <summary>
+    /// Changes the given registration properties and keeps the others
+    /// </summary>
+    /// <param name="patch">Registration settings holding only the properties to change</param>
+    public void PatchRegistration(RegistrationSettings patch)
+        => SetMetadata(Metadata.WithRegistration(patch));
+
+    /// <summary>
+    /// Removes the registration group so the level above decides again
+    /// </summary>
+    public void ResetRegistration()
+        => SetMetadata(Metadata.Without(AppMetadata.RegistrationKey));
+
+    /// <summary>
+    /// Merges partial content into a language; a null value in a patch removes its key
+    /// </summary>
+    /// <param name="languageCode">Language</param>
+    /// <param name="configurationPatch">Partial configuration; null leaves it as it is</param>
+    /// <param name="dictionaryPatch">Partial dictionary; null leaves it as it is</param>
+    public void MergeResource(
+        LanguageCode? languageCode,
+        JsonObject? configurationPatch,
+        JsonObject? dictionaryPatch)
+    {
+        var current = Resources.FirstOrDefault(r => r.LanguageCode == languageCode);
+
+        SetResource(
+            languageCode,
+            Merge(current?.ConfigurationJson, configurationPatch),
+            Merge(current?.DictionaryJson, dictionaryPatch));
+    }
+
+    /// <summary>
     /// Removes the content of a language
     /// </summary>
     /// <param name="languageCode">Language</param>
@@ -82,6 +116,26 @@ public abstract class BootstrapOwner<TResource> : AggregateRoot<Guid>, IAuditabl
 
         Resources.Remove(resource);
         Revision++;
+    }
+
+    /// <summary>
+    /// Applies a patch over stored JSON text
+    /// </summary>
+    /// <param name="stored">Stored JSON text; null is an empty object</param>
+    /// <param name="patch">Partial object; null changes nothing</param>
+    /// <returns>The merged JSON text</returns>
+    private static string Merge(
+        string? stored,
+        JsonObject? patch)
+    {
+        var target = JsonNode.Parse(stored ?? "{}") as JsonObject ?? [];
+        if (patch is not null)
+            JsonMergePatch.Apply(
+                target,
+                patch,
+                NullPatchMode.Remove);
+
+        return target.ToJsonString();
     }
 
     /// <summary>
