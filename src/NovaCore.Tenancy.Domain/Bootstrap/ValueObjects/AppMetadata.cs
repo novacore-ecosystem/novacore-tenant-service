@@ -15,23 +15,6 @@ public sealed class AppMetadata : MetadataBase
     public RegistrationSettings? Registration { get => Get<RegistrationSettings>(); set => Set(value); }
 
     /// <summary>
-    /// Copies the settings with the given sections replaced; a section left null is kept
-    /// </summary>
-    /// <param name="registration">New registration section</param>
-    /// <param name="branding">New branding section</param>
-    /// <returns>The new settings</returns>
-    public AppMetadata With(
-        RegistrationSettings? registration,
-        BrandingSettings? branding)
-    {
-        var copy = FromJson<AppMetadata>(ToJson());
-        if (registration is not null) copy.Registration = registration;
-        if (branding is not null) copy.Branding = branding;
-
-        return copy;
-    }
-
-    /// <summary>
     /// Copies the settings with the given registration properties changed
     /// </summary>
     /// <param name="patch">Registration settings holding only the properties to change</param>
@@ -56,8 +39,4 @@ public sealed class AppMetadata : MetadataBase
 
         return Create<AppMetadata>(values);
     }
-
-    /// <summary>Identity of the business shown by the app</summary>
-    [Metadata("branding")]
-    public BrandingSettings? Branding { get => Get<BrandingSettings>(); set => Set(value); }
 }

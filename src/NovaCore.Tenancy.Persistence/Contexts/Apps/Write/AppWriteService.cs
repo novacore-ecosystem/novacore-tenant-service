@@ -35,19 +35,6 @@ public sealed class AppWriteService(
             ct);
     }
 
-    public async Task SetSettingsAsync(
-        Guid id,
-        RegistrationSettings? registration,
-        BrandingSettings? branding,
-        CancellationToken ct = default)
-    {
-        await repository.UpdateAsync(
-            id,
-            query => query.Include(x => x.Resources),
-            app => app.SetMetadata(app.Metadata.With(registration, branding)),
-            ct);
-    }
-
     public async Task SetResourceAsync(
         Guid id,
         LanguageCode? language,

@@ -30,18 +30,6 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages new settings; a section left null is kept
-    /// </summary>
-    /// <param name="id">App id</param>
-    /// <param name="registration">New registration section</param>
-    /// <param name="branding">New branding section</param>
-    Task SetSettingsAsync(
-        Guid id,
-        RegistrationSettings? registration,
-        BrandingSettings? branding,
-        CancellationToken ct = default);
-
-    /// <summary>
     /// Stages new content of a language; a part left null is kept
     /// </summary>
     /// <param name="id">App id</param>

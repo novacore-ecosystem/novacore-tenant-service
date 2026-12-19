@@ -42,7 +42,7 @@ public sealed class ClientSettingsRefresherTests
                 _appId),
             new(
                 2,
-                """{"branding":{"BusinessName":"Acme"}}""",
+                """{"registration":{"Fields":{"Phone":{"Required":true}}}}""",
                 [],
                 _clientId),
         ];
@@ -67,7 +67,7 @@ public sealed class ClientSettingsRefresherTests
         document.AppId.ShouldBe(_appId);
         document.ClientId.ShouldBe(_clientId);
         document.Registration.ShouldNotBeNull().RequireApproval.ShouldBe(true);
-        document.Branding.ShouldNotBeNull().BusinessName.ShouldBe("Acme");
+        document.Registration!.Fields!.Phone!.Required.ShouldBe(true);
     }
 
     [Fact]

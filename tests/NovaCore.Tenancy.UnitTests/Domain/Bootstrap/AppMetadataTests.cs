@@ -36,17 +36,16 @@ public sealed class AppMetadataTests
     {
         var metadata = new AppMetadata
         {
-            Branding = new BrandingSettings
+            Registration = new RegistrationSettings
             {
-                LogoUrl = "https://x/logo.png",
+                RequireApproval = true,
             },
         };
 
         var json = metadata.ToJson();
 
-        json.ShouldContain("branding");
-        json.ShouldNotContain("registration");
-        json.ShouldNotContain("BusinessName");
+        json.ShouldContain("registration");
+        json.ShouldNotContain("Fields");
     }
 
     [Fact]

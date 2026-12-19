@@ -7,5 +7,4 @@ public sealed record ClientSettingsDocument(
     Guid AppId,
     Guid ClientId,
     RegistrationSettings? Registration,
-    BrandingSettings? Branding,
     Guid? TenantId = null);

@@ -5,7 +5,7 @@ using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.CreateApp;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.CreateAppClient;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
-using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppSettings;
+using NovaCore.Tenancy.Application.Features.Apps.Commands.PatchAppRegistration;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
 using NovaCore.Tenancy.Domain.Apps;
 using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
@@ -78,26 +78,24 @@ public sealed class AppHandlersTests
     }
 
     [Fact]
-    public async Task SetAppSettings_PassesSectionsAndSaves()
+    public async Task PatchAppRegistration_PassesThePatchAndSaves()
     {
         var id = Guid.CreateVersion7();
         var registration = new RegistrationSettings
         {
             RequireApproval = true,
         };
-        var handler = new SetAppSettingsHandler(_writes, _unitOfWork);
+        var handler = new PatchAppRegistrationHandler(_writes, _unitOfWork);
 
-        await handler.Handle(new SetAppSettingsCommand(
+        await handler.Handle(new PatchAppRegistrationCommand(
             id,
-            registration,
-            null));
+            registration));
 
         await _writes
             .Received(1)
-            .SetSettingsAsync(
+            .PatchRegistrationAsync(
                 id,
                 registration,
-                null,
                 Arg.Any<CancellationToken>());
         await _unitOfWork
             .Received(1)

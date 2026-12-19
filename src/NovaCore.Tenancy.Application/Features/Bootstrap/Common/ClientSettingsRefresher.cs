@@ -60,7 +60,6 @@ public sealed class ClientSettingsRefresher(
             layers[0].OwnerId,
             layers[^1].OwnerId,
             settings.Registration,
-            settings.Branding,
             tenantId);
 
         await cache.SetAsync(

@@ -18,9 +18,9 @@ public sealed class BootstrapOwnerTests
 
         app.SetMetadata(new AppMetadata
         {
-            Branding = new BrandingSettings
+            Registration = new RegistrationSettings
             {
-                BusinessName = "Nova",
+                RequireApproval = true,
             },
         });
 

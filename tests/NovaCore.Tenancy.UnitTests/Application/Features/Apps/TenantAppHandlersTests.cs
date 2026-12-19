@@ -9,7 +9,7 @@ using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
 using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.GrantTenantApp;
-using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
+using NovaCore.Tenancy.Application.Features.TenantApps.Commands.PatchTenantAppRegistration;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppStatus;
 using NovaCore.Tenancy.Domain.TenantApps;
 using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
@@ -168,27 +168,25 @@ public sealed class TenantAppHandlersTests
     }
 
     [Fact]
-    public async Task SetSettings_PassesSectionsAndSaves()
+    public async Task PatchRegistration_PassesThePatchAndSaves()
     {
         var id = Guid.CreateVersion7();
         var registration = new RegistrationSettings
         {
             RequireApproval = true,
         };
-        var handler = new SetTenantAppSettingsHandler(_writes, _unitOfWork);
+        var handler = new PatchTenantAppRegistrationHandler(_writes, _unitOfWork);
 
         await handler.Handle(
-            new SetTenantAppSettingsCommand(
+            new PatchTenantAppRegistrationCommand(
                 id,
-                registration,
-                null));
+                registration));
 
         await _writes
             .Received(1)
-            .SetSettingsAsync(
+            .PatchRegistrationAsync(
                 id,
                 registration,
-                null,
                 Arg.Any<CancellationToken>());
     }
 }
