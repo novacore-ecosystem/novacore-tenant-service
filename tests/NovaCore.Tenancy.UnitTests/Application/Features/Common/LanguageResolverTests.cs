@@ -33,4 +33,14 @@ public sealed class LanguageResolverTests
     {
         Should.Throw<Exception>(() => new LanguageResolver("xx"));
     }
+
+    [Theory]
+    [InlineData(null, "vi", "vi")]
+    [InlineData("fr", "vi", "vi")]
+    [InlineData("en", "vi", "en")]
+    [InlineData("fr", "xx", "en")]
+    public void Resolve_UsesTheOwnerDefaultBeforeTheServiceOne(string? header, string ownerDefault, string expected)
+    {
+        _resolver.Resolve(header, ownerDefault).Value.ShouldBe(expected);
+    }
 }

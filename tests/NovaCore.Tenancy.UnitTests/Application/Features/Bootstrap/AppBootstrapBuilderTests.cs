@@ -93,4 +93,19 @@ public sealed class AppBootstrapBuilderTests
         before.ShouldBe("1.2.3");
         after.ShouldNotBe(before);
     }
+
+    [Fact]
+    public void FindDefaultLanguage_TakesTheHighestLevelThatSetsOne()
+    {
+        var layers = new[]
+        {
+            Layer(1, """{"language":{"defaultLanguage":"vi"}}"""),
+            Layer(1, "{}"),
+            Layer(1, """{"language":{"defaultLanguage":"en"}}"""),
+            Layer(1, "{}"),
+        };
+
+        AppBootstrapBuilder.FindDefaultLanguage(layers).ShouldBe("en");
+        AppBootstrapBuilder.FindDefaultLanguage([Layer(1)]).ShouldBeNull();
+    }
 }
