@@ -8,7 +8,8 @@ public sealed class AppClientConfig : IEntityTypeConfiguration<AppClient>
 
         builder.ConfigureClient<AppClient, AppClientResource>();
 
-        builder.HasOne<App>()
+        builder
+            .HasOne<App>()
             .WithMany()
             .HasForeignKey(x => x.AppId)
             .OnDelete(DeleteBehavior.Restrict);

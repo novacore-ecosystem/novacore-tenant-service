@@ -2,7 +2,6 @@ using NovaCore.Tenancy.Application.Abstractions.Caching;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Configurations;
 using NovaCore.Tenancy.Application.Features.Configurations.Common;
 using NovaCore.BuildingBlock.Contract.Tenants.Cache;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Configurations.Queries.GetTenantConfiguration;
 
@@ -17,7 +16,8 @@ public sealed class GetTenantConfigurationHandler(
         CancellationToken ct = default)
     {
         var serviceCode = ServiceCode.Create(request.ServiceCode);
-        var tenantCode = TenantCode.Create(await ResolveTenantCodeAsync(request, ct));
+        var tenantCode = TenantCode.Create(
+            await ResolveTenantCodeAsync(request, ct));
 
         var cached = await configurationCache.GetAsync(
             serviceCode.Value,
@@ -40,7 +40,7 @@ public sealed class GetTenantConfigurationHandler(
     }
 
     /// <summary>
-    /// Gets the tenant code of the request.
+    /// Gets the tenant code of the request
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>The tenant code</returns>

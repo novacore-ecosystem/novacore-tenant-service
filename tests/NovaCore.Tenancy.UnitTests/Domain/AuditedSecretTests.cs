@@ -12,20 +12,25 @@ public sealed class AuditedSecretTests
     [Fact]
     public void AuditedEntities_IgnoreEveryPropertyThatHoldsASecret()
     {
-        var exposed = typeof(NovaCore.Tenancy.Domain.Entities.Tenants.Tenant).Assembly
+        var exposed = typeof(NovaCore.Tenancy.Domain.Tenants.Tenant).Assembly
             .GetTypes()
             .Where(type => typeof(IAuditable).IsAssignableFrom(type))
             .SelectMany(type => type.GetProperties())
             .Where(HoldsSecret)
-            .Where(property => !property.IsDefined(typeof(AuditIgnoreAttribute), inherit: true))
+            .Where(property => !property.IsDefined(
+                typeof(AuditIgnoreAttribute),
+                inherit: true))
             .Select(property => $"{property.DeclaringType!.Name}.{property.Name}");
 
         Assert.Empty(exposed);
     }
 
     private static bool HoldsSecret(System.Reflection.PropertyInfo property) =>
-        SecretName.IsMatch(property.Name) && !property.PropertyType.IsValueType && !IsNavigation(property.PropertyType);
+        SecretName.IsMatch(property.Name) && !property.PropertyType.IsValueType && !IsNavigation(
+            property.PropertyType);
 
     private static bool IsNavigation(Type type) =>
-        type.IsGenericType && type.GetGenericArguments().All(argument => argument.Assembly == typeof(NovaCore.Tenancy.Domain.Entities.Tenants.Tenant).Assembly);
+        type.IsGenericType && type
+            .GetGenericArguments()
+            .All(argument => argument.Assembly == typeof(NovaCore.Tenancy.Domain.Tenants.Tenant).Assembly);
 }

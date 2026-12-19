@@ -1,15 +1,12 @@
-using Microsoft.Extensions.Logging;
-
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
 using NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators;
 
 /// <summary>
-/// Seeds accounts that administer this service.
+/// Seeds accounts that administer this service
 /// </summary>
 public sealed class OperatorSeeder(
     TenancyDbContext dbContext,

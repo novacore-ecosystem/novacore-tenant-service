@@ -8,25 +8,30 @@ public sealed class TenantAppConfig : IEntityTypeConfiguration<TenantApp>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Status)
+        builder
+            .Property(x => x.Status)
             .IsRequired();
 
         builder.ConfigureBootstrapOwner<TenantApp, TenantAppResource>();
 
-        builder.HasOne<Tenant>()
+        builder
+            .HasOne<Tenant>()
             .WithMany()
             .HasForeignKey(x => x.TenantId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne<App>()
+        builder
+            .HasOne<App>()
             .WithMany()
             .HasForeignKey(x => x.AppId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.TenantId, x.AppId })
+        builder
+            .HasIndex(x => new { x.TenantId, x.AppId })
             .IsUnique();
         builder.HasIndex(x => x.AppId);
 

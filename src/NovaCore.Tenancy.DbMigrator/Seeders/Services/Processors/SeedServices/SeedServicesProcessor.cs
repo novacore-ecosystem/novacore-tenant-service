@@ -1,16 +1,20 @@
 using Microsoft.EntityFrameworkCore;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
-using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
-using NovaCore.Tenancy.Domain.Entities.Services;
-using NovaCore.Tenancy.Domain.ValueObjects;
-using NovaCore.Tenancy.Persistence.Engine;
+using NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices.Models;
+using NovaCore.Tenancy.Domain.Services;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Apps.ValueObjects;
+using NovaCore.Tenancy.Domain.Clients.ValueObjects;
+using NovaCore.Tenancy.Domain.Services.ValueObjects;
+using NovaCore.Tenancy.Domain.TenantSettings.ValueObjects;
+using NovaCore.Tenancy.Domain.Tenants.ValueObjects;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
 
 /// <summary>
-/// Registers configured services and their default connections.
+/// Registers configured services and their default connections
 /// </summary>
 /// <remarks>
 /// Only adds what is missing, so values changed later are kept.
@@ -23,7 +27,10 @@ public sealed class SeedServicesProcessor(
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {
-        var files = SeedFiles.Resolve(Path.Combine(SeedFiles.DirectoryOf(typeof(SeedServicesProcessor)), "Seeds"));
+        var files = SeedFiles.Resolve(
+            Path.Combine(
+                SeedFiles.DirectoryOf(typeof(SeedServicesProcessor)),
+                "Seeds"));
         foreach (var file in files)
         {
             var seeds = await SeedFiles.ReadAsync<List<ServiceSeed>>(file, ct);
@@ -38,7 +45,7 @@ public sealed class SeedServicesProcessor(
     }
 
     /// <summary>
-    /// Gets the service of a seed, registering it when new.
+    /// Gets the service of a seed, registering it when new
     /// </summary>
     /// <param name="seed">Service seed</param>
     /// <returns>The service</returns>
@@ -59,7 +66,7 @@ public sealed class SeedServicesProcessor(
     }
 
     /// <summary>
-    /// Encrypts and adds templates the service does not have.
+    /// Encrypts and adds templates the service does not have
     /// </summary>
     /// <param name="service">Service entity</param>
     /// <param name="seed">Service seed</param>
@@ -75,7 +82,8 @@ public sealed class SeedServicesProcessor(
             service.SetConnectionTemplate(
                 name,
                 connection.Provider,
-                EncryptedValue.Create(secretProtector.Protect(connection.Template)));
+                EncryptedValue.Create(
+                    secretProtector.Protect(connection.Template)));
         }
     }
 }

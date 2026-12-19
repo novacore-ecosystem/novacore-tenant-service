@@ -1,10 +1,11 @@
-using NovaCore.BuildingBlock.Persistence;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.Tenancy.Persistence.Contexts.Tenants.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Tenants.Write;
 
-public sealed class TenantWriteService(ITenantRepository repository) : ITenantWriteService, IPersistenceService
+public sealed class TenantWriteService(
+    ITenantRepository repository) : ITenantWriteService, IPersistenceService
 {
     public Task AddAsync(
         Tenant tenant,
@@ -24,6 +25,29 @@ public sealed class TenantWriteService(ITenantRepository repository) : ITenantWr
                 faviconUrl),
             ct);
 
+    public Task<Tenant> SetStatusAsync(
+        Guid id,
+        TenantStatus status,
+        CancellationToken ct = default)
+        => ChangeAsync(
+            id,
+            tenant =>
+            {
+                switch (status)
+                {
+                    case TenantStatus.Active:
+                        tenant.Activate();
+                        break;
+                    case TenantStatus.Suspended:
+                        tenant.Suspend();
+                        break;
+                    default:
+                        tenant.Disable();
+                        break;
+                }
+            },
+            ct);
+
     public Task<Tenant> IncrementVersionAsync(
         Guid id,
         CancellationToken ct = default)
@@ -33,7 +57,7 @@ public sealed class TenantWriteService(ITenantRepository repository) : ITenantWr
             ct);
 
     /// <summary>
-    /// Loads a tenant and applies a change to it.
+    /// Loads a tenant and applies a change to it
     /// </summary>
     /// <param name="id">Tenant id</param>
     /// <param name="change">Domain change</param>

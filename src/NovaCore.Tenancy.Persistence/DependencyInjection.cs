@@ -3,11 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 using NovaCore.BuildingBlock.Application.Extensions;
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.BuildingBlock.Persistence.Audit;
 using NovaCore.BuildingBlock.Persistence.Ef.PostgreSql;
-using NovaCore.BuildingBlock.Persistence.Repository;
-using NovaCore.Tenancy.Persistence.Engine;
 using NovaCore.Tenancy.Persistence.Engine.UnitOfWork;
 
 using Npgsql;
@@ -19,7 +16,7 @@ namespace NovaCore.Tenancy.Persistence;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers database access.
+    /// Registers database access
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -39,15 +36,16 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Traces database calls.
+    /// Traces database calls
     /// </summary>
     /// <param name="builder">Tracer builder</param>
     /// <returns>The same builder</returns>
-    public static TracerProviderBuilder AddPersistenceTracing(this TracerProviderBuilder builder)
+    public static TracerProviderBuilder AddPersistenceTracing(
+        this TracerProviderBuilder builder)
         => builder.AddNpgsql();
 
     /// <summary>
-    /// Registers the context of this service.
+    /// Registers the context of this service
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -64,57 +62,73 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers repositories.
+    /// Registers repositories
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddRepositories(this IServiceCollection services)
-        => services.AddScopedByInterface(typeof(IRepository<>), typeof(TenancyDbContext));
+    private static IServiceCollection AddRepositories(
+        this IServiceCollection services)
+        => services.AddScopedByInterface(
+            typeof(IRepository<>),
+            typeof(TenancyDbContext));
 
     /// <summary>
-    /// Registers read and write services.
+    /// Registers read and write services
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddPersistenceServices(this IServiceCollection services)
-        => services.AddScopedByInterface(typeof(IPersistenceService), typeof(TenancyDbContext));
+    private static IServiceCollection AddPersistenceServices(
+        this IServiceCollection services)
+        => services.AddScopedByInterface(
+            typeof(IPersistenceService),
+            typeof(TenancyDbContext));
 
     /// <summary>
-    /// Registers the unit of work.
+    /// Registers the unit of work
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddUnitOfWork(this IServiceCollection services)
+    private static IServiceCollection AddUnitOfWork(
+        this IServiceCollection services)
         => services.AddScoped<IUnitOfWork, TenancyUnitOfWork>();
 
     /// <summary>
-    /// Declares how audit entries group their entities.
+    /// Declares how audit entries group their entities
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddAuditHierarchy(this IServiceCollection services)
+    private static IServiceCollection AddAuditHierarchy(
+        this IServiceCollection services)
     {
         services.ConfigureAuditHierarchy(builder =>
         {
             builder.Entity<Tenant>().IsRoot(x => x.Id);
             builder.Entity<App>().IsRoot(x => x.Id);
-            builder.Entity<AppTranslation>()
+            builder
+                .Entity<AppTranslation>()
                 .BelongsTo<App>(x => x.Id);
-            builder.Entity<AppResource>()
+            builder
+                .Entity<AppResource>()
                 .BelongsTo<App>(x => x.OwnerId);
-            builder.Entity<AppClient>()
+            builder
+                .Entity<AppClient>()
                 .BelongsTo<App>(x => x.AppId);
-            builder.Entity<AppClientResource>()
+            builder
+                .Entity<AppClientResource>()
                 .BelongsTo<AppClient>(x => x.OwnerId);
             builder.Entity<TenantApp>().IsRoot(x => x.Id);
-            builder.Entity<TenantAppResource>()
+            builder
+                .Entity<TenantAppResource>()
                 .BelongsTo<TenantApp>(x => x.OwnerId);
-            builder.Entity<TenantAppClient>()
+            builder
+                .Entity<TenantAppClient>()
                 .BelongsTo<TenantApp>(x => x.TenantAppId);
-            builder.Entity<TenantAppClientResource>()
+            builder
+                .Entity<TenantAppClientResource>()
                 .BelongsTo<TenantAppClient>(x => x.OwnerId);
             builder.Entity<ServiceDefinition>().IsRoot(x => x.Id);
-            builder.Entity<ServiceConnectionTemplate>()
+            builder
+                .Entity<ServiceConnectionTemplate>()
                 .BelongsTo<ServiceDefinition>(x => x.ServiceId);
             builder.Entity<TenantConnection>().IsRoot(x => x.Id);
             builder.Entity<TenantSetting>().IsRoot(x => x.Id);

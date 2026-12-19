@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Logging;
-
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
@@ -8,7 +6,7 @@ using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissi
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Permissions;
 
 /// <summary>
-/// Publishes the permissions of this service to the service that owns the catalog.
+/// Publishes the permissions of this service to the service that owns the catalog
 /// </summary>
 public sealed class PermissionSeeder(
     IEventOutbox outbox,
@@ -21,7 +19,9 @@ public sealed class PermissionSeeder(
         CancellationToken ct)
     {
         await RunProcessorAsync(
-            new PublishPermissionCatalogProcessor(outbox, loggerFactory.CreateLogger<PublishPermissionCatalogProcessor>()),
+            new PublishPermissionCatalogProcessor(
+                outbox,
+                loggerFactory.CreateLogger<PublishPermissionCatalogProcessor>()),
             ct);
     }
 }

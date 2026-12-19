@@ -1,12 +1,16 @@
-using NovaCore.Tenancy.Domain.Entities.TenantApps;
-using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Domain.TenantApps;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 
 public interface ITenantAppClientWriteService
 {
     /// <summary>
-    /// Stages a new client.
+    /// Stages a new client
     /// </summary>
     /// <param name="client">Client entity</param>
     Task AddAsync(
@@ -14,7 +18,7 @@ public interface ITenantAppClientWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages the revocation of a client.
+    /// Stages the revocation of a client
     /// </summary>
     /// <param name="id">Client id</param>
     /// <param name="reason">Why it is revoked</param>

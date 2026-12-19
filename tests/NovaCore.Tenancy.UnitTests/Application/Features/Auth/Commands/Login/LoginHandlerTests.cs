@@ -18,6 +18,8 @@ public sealed class LoginHandlerTests
             Substitute.For<IAccessTokenIssuer>());
 
         await Should.ThrowAsync<UnauthorizedException>(
-            () => handler.Handle(new LoginCommand("nobody", "secret"), CancellationToken.None));
+            () => handler.Handle(
+                new LoginCommand("nobody", "secret"),
+                CancellationToken.None));
     }
 }

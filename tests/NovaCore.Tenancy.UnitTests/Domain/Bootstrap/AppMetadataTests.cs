@@ -1,0 +1,58 @@
+using NovaCore.BuildingBlock.Domain.Metadata;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
+
+namespace NovaCore.Tenancy.UnitTests.Domain.Bootstrap;
+
+public sealed class AppMetadataTests
+{
+    [Fact]
+    public void RoundTrip_KeepsNestedRules()
+    {
+        var metadata = new AppMetadata
+        {
+            Registration = new RegistrationSettings
+            {
+                RequireApproval = true,
+                Fields = new RegistrationFields
+                {
+                    Phone = new FieldRule
+                    {
+                        Required = true,
+                        Timing = FieldTiming.AtRegistration,
+                    },
+                },
+            },
+        };
+
+        var restored = MetadataBase.FromJson<AppMetadata>(metadata.ToJson());
+
+        restored.Registration!.RequireApproval.ShouldBe(true);
+        restored.Registration.Fields!.Phone!.Timing.ShouldBe(
+            FieldTiming.AtRegistration);
+    }
+
+    [Fact]
+    public void UnsetKeys_AreAbsentFromJson()
+    {
+        var metadata = new AppMetadata
+        {
+            Registration = new RegistrationSettings
+            {
+                RequireApproval = true,
+            },
+        };
+
+        var json = metadata.ToJson();
+
+        json.ShouldContain("registration");
+        json.ShouldNotContain("Fields");
+    }
+
+    [Fact]
+    public void UnknownKeys_SurviveRoundTrip()
+    {
+        var restored = MetadataBase.FromJson<AppMetadata>("{\"legacy\":{\"a\":1}}");
+
+        restored.ToJson().ShouldContain("legacy");
+    }
+}

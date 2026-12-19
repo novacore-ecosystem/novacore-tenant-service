@@ -1,11 +1,11 @@
-using NovaCore.BuildingBlock.Persistence;
+using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantApps.Read;
 
-public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAppReadService, IPersistenceService
+public sealed class TenantAppReadService(
+    TenancyDbContext dbContext) : ITenantAppReadService, IPersistenceService
 {
     public async Task<TenantAppListItemDto[]> ListAsync(
         Guid tenantId,
@@ -40,7 +40,9 @@ public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAp
             .FirstOrDefaultAsync(x => x.Id == id, ct);
         if (tenantApp is null) return null;
 
-        var app = await dbContext.Apps.AsNoTracking().FirstAsync(x => x.Id == tenantApp.AppId, ct);
+        var app = await dbContext.Apps
+            .AsNoTracking()
+            .FirstAsync(x => x.Id == tenantApp.AppId, ct);
 
         return new TenantAppDetailDto(
             tenantApp.Id,
@@ -54,9 +56,52 @@ public sealed class TenantAppReadService(TenancyDbContext dbContext) : ITenantAp
             [.. tenantApp.Resources.Select(x => x.LanguageCode?.Value)]);
     }
 
+    public async Task<string?> GetDefaultLanguageAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        var tenantApp = await dbContext.TenantApps
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (tenantApp is null) return null;
+
+        var own = tenantApp.Metadata.Language?.DefaultLanguage;
+        if (own is not null) return own;
+
+        var app = await dbContext.Apps
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == tenantApp.AppId, ct);
+
+        return app?.Metadata.Language?.DefaultLanguage;
+    }
+
+    public async Task<ResourceDto> GetResourceAsync(
+        Guid id,
+        LanguageCode language,
+        CancellationToken ct = default)
+    {
+        var resources = await dbContext.TenantAppResources
+            .AsNoTracking()
+            .Where(x => x.OwnerId == id
+                && (x.LanguageCode == null || x.LanguageCode == language))
+            .ToListAsync(ct);
+
+        var shared = resources.FirstOrDefault(x => x.LanguageCode is null);
+        var specific = resources.FirstOrDefault(x => x.LanguageCode is not null);
+
+        return new ResourceDto(
+            language.Value,
+            specific?.ConfigurationJson ?? "{}",
+            specific?.DictionaryJson ?? "{}",
+            shared?.ConfigurationJson ?? "{}",
+            shared?.DictionaryJson ?? "{}");
+    }
+
     public Task<bool> IsGrantedAsync(
         Guid tenantId,
         Guid appId,
         CancellationToken ct = default)
-        => dbContext.TenantApps.AnyAsync(x => x.TenantId == tenantId && x.AppId == appId, ct);
+        => dbContext.TenantApps.AnyAsync(
+            x => x.TenantId == tenantId && x.AppId == appId,
+            ct);
 }

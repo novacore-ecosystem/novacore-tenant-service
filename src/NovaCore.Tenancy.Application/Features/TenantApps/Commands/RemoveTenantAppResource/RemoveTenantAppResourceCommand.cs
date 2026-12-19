@@ -6,5 +6,7 @@ public sealed record RemoveTenantAppResourceCommand(
     Guid Id,
     string? Language) : ICommand, IAffectsClientSettings
 {
-    public ClientSettingsScope Scope => new(ClientSettingsScopeKind.TenantApp, Id);
+    public ClientSettingsScope Scope => new(
+        ClientSettingsScopeKind.TenantApp,
+        Id);
 }

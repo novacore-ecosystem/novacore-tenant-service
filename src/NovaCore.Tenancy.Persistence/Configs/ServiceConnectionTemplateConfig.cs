@@ -8,26 +8,31 @@ public sealed class ServiceConnectionTemplateConfig : IEntityTypeConfiguration<S
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasConversion(
                 x => x.Value,
                 x => ConnectionName.Create(x))
             .HasMaxLength(ConnectionName.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Provider)
+        builder
+            .Property(x => x.Provider)
             .IsRequired();
 
-        builder.Property(x => x.Template)
+        builder
+            .Property(x => x.Template)
             .HasConversion(
                 x => x.Value,
                 x => EncryptedValue.Create(x))
             .IsRequired();
 
-        builder.HasIndex(x => new { x.ServiceId, x.Name })
+        builder
+            .HasIndex(x => new { x.ServiceId, x.Name })
             .IsUnique();
 
         builder.ConfigureCommonFields();

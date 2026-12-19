@@ -15,15 +15,17 @@ public sealed class SetAppResourceHandler(
             ? null
             : LanguageCode.Create(request.Language);
 
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await appWriteService.SetResourceAsync(
-                request.Id,
-                language,
-                request.ConfigurationJson,
-                request.DictionaryJson,
-                ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await appWriteService.SetResourceAsync(
+                    request.Id,
+                    language,
+                    request.ConfigurationJson,
+                    request.DictionaryJson,
+                    ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
     }
 }

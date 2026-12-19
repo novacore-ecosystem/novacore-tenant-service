@@ -1,9 +1,14 @@
 global using FluentValidation;
-
-global using NovaCore.BuildingBlock.Application.Abstractions.Common;
 global using NovaCore.BuildingBlock.Application.Abstractions.CQRS;
-global using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
+global using NovaCore.BuildingBlock.Application.Abstractions.Common;
 global using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 global using NovaCore.BuildingBlock.Application.Abstractions.Services;
 global using NovaCore.BuildingBlock.Application.Exceptions;
 global using NovaCore.BuildingBlock.Contract.Accounts.Events;
+global using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
+global using NovaCore.Tenancy.Domain.Common;
+global using NovaCore.Tenancy.Domain.Apps.ValueObjects;
+global using NovaCore.Tenancy.Domain.Clients.ValueObjects;
+global using NovaCore.Tenancy.Domain.Services.ValueObjects;
+global using NovaCore.Tenancy.Domain.TenantSettings.ValueObjects;
+global using NovaCore.Tenancy.Domain.Tenants.ValueObjects;

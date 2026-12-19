@@ -8,7 +8,7 @@ using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 namespace NovaCore.Tenancy.Infrastructure.Caching;
 
 /// <summary>
-/// Shared cache of configuration documents; this service is its only writer.
+/// Shared cache of configuration documents; this service is its only writer
 /// </summary>
 /// <remarks>
 /// A version marker rejects documents written by a read that raced with a change.
@@ -32,7 +32,9 @@ public sealed class TenantConfigurationCache(
             ct);
         if (document is null) return null;
 
-        var version = await cacheService.GetAsync<int?>(CacheKey.Build(TenantCacheKeys.Version, tenantCode), ct);
+        var version = await cacheService.GetAsync<int?>(
+            CacheKey.Build(TenantCacheKeys.Version, tenantCode),
+            ct);
 
         return document.Version < version ? null : document;
     }
@@ -60,6 +62,8 @@ public sealed class TenantConfigurationCache(
             version,
             _ttl,
             ct);
-        await cacheService.RemoveByPatternAsync(CacheKey.Build(TenantCacheKeys.ConfigurationPattern, tenantCode), ct);
+        await cacheService.RemoveByPatternAsync(
+            CacheKey.Build(TenantCacheKeys.ConfigurationPattern, tenantCode),
+            ct);
     }
 }

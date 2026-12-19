@@ -1,12 +1,15 @@
-using NovaCore.Tenancy.Domain.Enums;
-using NovaCore.Tenancy.Domain.ValueObjects;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
 
 public interface ITenantConnectionWriteService
 {
     /// <summary>
-    /// Stages a new or changed connection.
+    /// Stages a new or changed connection
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <param name="serviceId">Service id</param>

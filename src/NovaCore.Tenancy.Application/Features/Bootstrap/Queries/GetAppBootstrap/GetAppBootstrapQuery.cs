@@ -4,7 +4,7 @@ namespace NovaCore.Tenancy.Application.Features.Bootstrap.Queries.GetAppBootstra
 
 public sealed record GetAppBootstrapQuery(
     string ClientKey,
-    string? Language,
+    string? AcceptLanguage,
     string? KnownVersion) : IQuery<AppBootstrapResult>;
 
 public sealed record AppBootstrapResult(

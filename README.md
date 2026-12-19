@@ -98,7 +98,7 @@ tests/
    | `Seeders__services__processors__seedServices__Items` | Services and default connections to register |
    | `Seeders__operators__processors__seedRootOperator__Username` (and `Email`, `Password`) | First operator, seeded by the migrator |
 
-For personal local values, put them in `appsettings.secret.json` (or `appsettings.<Environment>.secret.json`) next to a project's `appsettings.json`. It is git-ignored and overrides the shared files; environment variables and Vault still override it. The migrator copies it to `bin/`, so rebuild clean after deleting it.
+For personal local values, put them in `appsettings.secret.json` (or `appsettings.<Environment>.secret.json`) next to a project's `appsettings.json`. It is git-ignored and overrides the shared files and environment variables; only Vault overrides it. The migrator copies it to `bin/`, so rebuild clean after deleting it.
 
 4. Create the first EF Core migration, then run the migrator and the API. Seeding is off unless enabled (`Seeders__operators__Enabled`, `Seeders__services__Enabled` and each processor's `Enabled`):
 
@@ -126,3 +126,6 @@ Kubernetes manifests and the release steps are in [deploy/k8s](deploy/k8s/README
 ## Seed data
 
 Data that is not a setting (ids, e-mails, passwords, catalogs) lives next to the processor that reads it: `Seeders/<Group>/Processors/<Processor>/Seeds/{key}.seed.json`. The tracked file keeps the shape with every value empty. Put the real values in `{key}.secret.seed.json` in the same `Seeds` folder (git-ignored, never published); when it exists it replaces the plain file. A processor with many entries may keep several small files. Enabled seeders fail with a message when their values are empty. Each processor is a small program: the processor class at the folder root, `Seeds/` for the json files, `Models/` for the types they are read into.
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.

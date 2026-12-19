@@ -8,5 +8,7 @@ public sealed record SetTenantAppResourceCommand(
     string? ConfigurationJson,
     string? DictionaryJson) : ICommand, IAffectsClientSettings
 {
-    public ClientSettingsScope Scope => new(ClientSettingsScopeKind.TenantApp, Id);
+    public ClientSettingsScope Scope => new(
+        ClientSettingsScopeKind.TenantApp,
+        Id);
 }

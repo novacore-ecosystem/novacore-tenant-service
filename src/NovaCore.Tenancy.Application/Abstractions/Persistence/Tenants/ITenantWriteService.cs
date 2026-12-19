@@ -1,11 +1,12 @@
-using NovaCore.Tenancy.Domain.Entities.Tenants;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Tenants;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 
 public interface ITenantWriteService
 {
     /// <summary>
-    /// Stages a new tenant.
+    /// Stages a new tenant
     /// </summary>
     /// <param name="tenant">Tenant entity</param>
     Task AddAsync(
@@ -13,7 +14,7 @@ public interface ITenantWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages a profile change.
+    /// Stages a profile change
     /// </summary>
     /// <param name="id">Tenant id</param>
     /// <param name="name">Display name</param>
@@ -28,7 +29,18 @@ public interface ITenantWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stages a configuration version bump.
+    /// Stages a status change
+    /// </summary>
+    /// <param name="id">Tenant id</param>
+    /// <param name="status">New status</param>
+    /// <returns>The changed tenant</returns>
+    Task<Tenant> SetStatusAsync(
+        Guid id,
+        TenantStatus status,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a configuration version bump
     /// </summary>
     /// <param name="id">Tenant id</param>
     /// <returns>The changed tenant</returns>

@@ -1,7 +1,6 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.Tenancy.Application.Features.Tenants.Common;
-using NovaCore.Tenancy.Domain.Entities.Tenants;
-using NovaCore.Tenancy.Domain.ValueObjects;
+using NovaCore.Tenancy.Domain.Tenants;
 
 namespace NovaCore.Tenancy.Application.Features.Tenants.Commands.CreateTenant;
 
@@ -15,7 +14,8 @@ public sealed class CreateTenantHandler(
         CancellationToken ct = default)
     {
         var code = TenantCode.Create(request.Code);
-        if (await tenantReadService.IsCodeTakenAsync(code, ct))
+        var isCodeTaken = await tenantReadService.IsCodeTakenAsync(code, ct);
+        if (isCodeTaken)
             throw new ConflictException($"Tenant code '{code.Value}' already exists.");
 
         var tenant = Tenant.Create(

@@ -1,18 +1,15 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Domain.ValueObjects;
-using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
-using NovaCore.Tenancy.Domain.Entities.Operators;
-using NovaCore.Tenancy.Persistence.Engine;
+using NovaCore.Tenancy.Domain.Operators;
 using NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator.Models;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator;
 
 /// <summary>
-/// Creates the first operator; an existing one is left untouched.
+/// Creates the first operator; an existing one is left untouched
 /// </summary>
 public sealed class SeedRootOperatorProcessor(
     TenancyDbContext dbContext,
@@ -39,7 +36,11 @@ public sealed class SeedRootOperatorProcessor(
             return;
         }
 
-        var id = Guid.TryParse(seed.Id, out var fixedId) && fixedId != Guid.Empty ? fixedId : Guid.CreateVersion7();
+        var id = Guid.TryParse(
+            seed.Id,
+            out var fixedId) && fixedId != Guid.Empty
+            ? fixedId
+            : Guid.CreateVersion7();
         dbContext.Operators.Add(Operator.Create(
             id,
             username,
@@ -49,9 +50,13 @@ public sealed class SeedRootOperatorProcessor(
         await dbContext.SaveChangesAsync(ct);
     }
 
-    private static async Task<RootOperatorSeed> ReadSeedAsync(CancellationToken ct)
+    private static async Task<RootOperatorSeed> ReadSeedAsync(
+        CancellationToken ct)
     {
-        var files = SeedFiles.Resolve(Path.Combine(SeedFiles.DirectoryOf(typeof(SeedRootOperatorProcessor)), "Seeds"));
+        var files = SeedFiles.Resolve(
+            Path.Combine(
+                SeedFiles.DirectoryOf(typeof(SeedRootOperatorProcessor)),
+                "Seeds"));
         var file = files.FirstOrDefault(x => x.Key == _seedKey)
             ?? throw new InvalidOperationException($"Seed file {_seedKey}{SeedFiles.Suffix} is missing next to the processor.");
 

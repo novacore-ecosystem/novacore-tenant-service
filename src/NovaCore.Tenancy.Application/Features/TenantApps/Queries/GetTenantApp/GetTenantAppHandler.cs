@@ -1,10 +1,11 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
-using NovaCore.Tenancy.Domain.Entities.TenantApps;
+using NovaCore.Tenancy.Domain.TenantApps;
 
 namespace NovaCore.Tenancy.Application.Features.TenantApps.Queries.GetTenantApp;
 
-public sealed class GetTenantAppHandler(ITenantAppReadService tenantAppReadService)
+public sealed class GetTenantAppHandler(
+    ITenantAppReadService tenantAppReadService)
     : IQueryHandler<GetTenantAppQuery, TenantAppDetailDto>
 {
     public async Task<TenantAppDetailDto> Handle(

@@ -1,12 +1,12 @@
-using NovaCore.BuildingBlock.Domain.ValueObjects;
-using NovaCore.BuildingBlock.Persistence;
+using System.Text.Json.Nodes;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 using NovaCore.Tenancy.Persistence.Contexts.Apps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Apps.Write;
 
-public sealed class AppWriteService(IAppRepository repository) : IAppWriteService, IPersistenceService
+public sealed class AppWriteService(
+    IAppRepository repository) : IAppWriteService, IPersistenceService
 {
     public async Task AddAsync(
         App app,
@@ -35,19 +35,6 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
             ct);
     }
 
-    public async Task SetSettingsAsync(
-        Guid id,
-        RegistrationSettings? registration,
-        BrandingSettings? branding,
-        CancellationToken ct = default)
-    {
-        await repository.UpdateAsync(
-            id,
-            query => query.Include(x => x.Resources),
-            app => app.SetMetadata(app.Metadata.With(registration, branding)),
-            ct);
-    }
-
     public async Task SetResourceAsync(
         Guid id,
         LanguageCode? language,
@@ -62,6 +49,69 @@ public sealed class AppWriteService(IAppRepository repository) : IAppWriteServic
                 language,
                 configurationJson,
                 dictionaryJson),
+            ct);
+    }
+
+    public async Task PatchRegistrationAsync(
+        Guid id,
+        RegistrationSettings patch,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.PatchRegistration(patch),
+            ct);
+    }
+
+    public async Task ResetRegistrationAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.ResetRegistration(),
+            ct);
+    }
+
+    public async Task PatchLanguageAsync(
+        Guid id,
+        LanguageSettings patch,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.PatchLanguage(patch),
+            ct);
+    }
+
+    public async Task ResetLanguageAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.ResetLanguage(),
+            ct);
+    }
+
+    public async Task MergeResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        JsonObject? configuration,
+        JsonObject? dictionary,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.MergeResource(
+                language,
+                configuration,
+                dictionary),
             ct);
     }
 

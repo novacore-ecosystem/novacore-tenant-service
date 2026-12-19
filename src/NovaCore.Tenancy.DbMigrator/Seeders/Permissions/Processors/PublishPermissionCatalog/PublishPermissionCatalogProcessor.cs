@@ -1,8 +1,5 @@
-using Microsoft.Extensions.Logging;
-
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
-using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.Application.Common.Permissions;
 using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
@@ -10,7 +7,7 @@ using NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissi
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog;
 
 /// <summary>
-/// Folds the permission history of this service and publishes the result as a catalog change.
+/// Folds the permission history of this service and publishes the result as a catalog change
 /// </summary>
 /// <remarks>
 /// Every present permission is sent each run; the receiver only adds what it lacks.
@@ -25,7 +22,8 @@ public sealed class PublishPermissionCatalogProcessor(
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {
-        var files = PermissionHistoryLoader.Load(PermissionHistoryLoader.SeedsFolder);
+        var files = PermissionHistoryLoader.Load(
+            PermissionHistoryLoader.SeedsFolder);
         var catalog = PermissionCatalogFolder.Fold(files);
         PermissionCatalogVerifier.Verify(catalog, GetDeclaredKeys());
 
@@ -57,7 +55,7 @@ public sealed class PublishPermissionCatalogProcessor(
     }
 
     /// <summary>
-    /// Lists the permission keys declared in code.
+    /// Lists the permission keys declared in code
     /// </summary>
     /// <returns>A collection of keys</returns>
     private static IEnumerable<string> GetDeclaredKeys()

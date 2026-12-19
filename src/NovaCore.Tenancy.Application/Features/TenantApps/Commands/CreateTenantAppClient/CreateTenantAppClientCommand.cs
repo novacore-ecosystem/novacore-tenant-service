@@ -8,5 +8,7 @@ public sealed record CreateTenantAppClientCommand(
     string Name,
     DateTime? ExpiresAt) : ICommand<TenantAppClientCreatedDto>, IAffectsClientSettings
 {
-    public ClientSettingsScope Scope => new(ClientSettingsScopeKind.TenantApp, TenantAppId);
+    public ClientSettingsScope Scope => new(
+        ClientSettingsScopeKind.TenantApp,
+        TenantAppId);
 }

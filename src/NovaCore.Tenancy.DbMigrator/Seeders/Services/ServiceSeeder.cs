@@ -2,12 +2,11 @@ using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Migration.Execution;
 using NovaCore.BuildingBlock.Migration.Seeders;
 using NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Services;
 
 /// <summary>
-/// Seeds the catalog of back-end services.
+/// Seeds the catalog of back-end services
 /// </summary>
 public sealed class ServiceSeeder(
     TenancyDbContext dbContext,
@@ -20,6 +19,8 @@ public sealed class ServiceSeeder(
         CancellationToken ct)
     {
         // Register services and their default connections
-        await RunProcessorAsync(new SeedServicesProcessor(dbContext, secretProtector), ct);
+        await RunProcessorAsync(
+            new SeedServicesProcessor(dbContext, secretProtector),
+            ct);
     }
 }

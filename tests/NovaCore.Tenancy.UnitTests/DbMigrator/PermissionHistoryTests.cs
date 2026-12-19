@@ -7,7 +7,10 @@ namespace NovaCore.Tenancy.UnitTests.DbMigrator;
 
 public sealed class PermissionHistoryTests
 {
-    private static PermissionEntry Entry(string key) => new(key, "g", ["Role"]);
+    private static PermissionEntry Entry(string key) => new(
+        key,
+        "g",
+        ["Role"]);
 
     private static PermissionHistoryFile File(
         string name,
@@ -17,7 +20,10 @@ public sealed class PermissionHistoryTests
         var entries = added
             .Select(Entry);
 
-        return new PermissionHistoryFile(name, [.. entries], removed);
+        return new PermissionHistoryFile(
+            name,
+            [.. entries],
+            removed);
     }
 
     [Fact]
@@ -37,21 +43,30 @@ public sealed class PermissionHistoryTests
     [Fact]
     public void Verify_NotDeclaredInCode_Throws()
     {
-        var catalog = PermissionCatalogFolder.Fold([File("20261212000000_a.json", ["a", "gone"], [])]);
+        var catalog = PermissionCatalogFolder.Fold([File(
+            "20261212000000_a.json",
+            ["a", "gone"],
+            [])]);
 
-        Should.Throw<InvalidOperationException>(() => PermissionCatalogVerifier.Verify(catalog, ["a"]));
+        Should.Throw<InvalidOperationException>(() => PermissionCatalogVerifier.Verify(
+            catalog,
+            ["a"]));
     }
 
     [Fact]
     public void ShippedHistory_MatchesDeclaredPermissions()
     {
         var folder = PermissionHistoryLoader.SeedsFolder;
-        var catalog = PermissionCatalogFolder.Fold(PermissionHistoryLoader.Load(folder));
-        var declared = typeof(TenancyPermissions).GetNestedTypes()
+        var catalog = PermissionCatalogFolder.Fold(
+            PermissionHistoryLoader.Load(folder));
+        var declared = typeof(TenancyPermissions)
+            .GetNestedTypes()
             .SelectMany(x => x.GetFields())
             .Where(x => x.IsLiteral)
             .Select(x => (string)x.GetRawConstantValue()!);
 
-        Should.NotThrow(() => PermissionCatalogVerifier.Verify(catalog, declared));
+        Should.NotThrow(() => PermissionCatalogVerifier.Verify(
+            catalog,
+            declared));
     }
 }

@@ -5,7 +5,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Caching;
 public interface ITenantConfigurationCache
 {
     /// <summary>
-    /// Reads a cached document that is still current.
+    /// Reads a cached document that is still current
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="tenantCode">Tenant code</param>
@@ -16,7 +16,7 @@ public interface ITenantConfigurationCache
         CancellationToken ct = default);
 
     /// <summary>
-    /// Caches a document.
+    /// Caches a document
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="document">Configuration document</param>
@@ -26,7 +26,7 @@ public interface ITenantConfigurationCache
         CancellationToken ct = default);
 
     /// <summary>
-    /// Drops documents older than a version.
+    /// Drops documents older than a version
     /// </summary>
     /// <param name="tenantCode">Tenant code</param>
     /// <param name="version">Current version</param>

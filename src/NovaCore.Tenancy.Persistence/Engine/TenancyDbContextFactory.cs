@@ -3,12 +3,12 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace NovaCore.Tenancy.Persistence.Engine;
 
 /// <summary>
-/// Builds the context for EF design-time tools.
+/// Builds the context for EF design-time tools
 /// </summary>
 public sealed class TenancyDbContextFactory : IDesignTimeDbContextFactory<TenancyDbContext>
 {
     /// <summary>
-    /// Creates a context without the application host.
+    /// Creates a context without the application host
     /// </summary>
     /// <param name="args">Tool arguments</param>
     /// <returns>The context</returns>

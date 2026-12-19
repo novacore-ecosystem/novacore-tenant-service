@@ -3,7 +3,6 @@ using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Tenancy.Application.Features.Tenants.Common;
-using NovaCore.Tenancy.Domain.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Tenants.Commands.SetTenantConnection;
 
@@ -19,15 +18,20 @@ public sealed class SetTenantConnectionHandler(
         CancellationToken ct = default)
     {
         var serviceCode = ServiceCode.Create(request.ServiceCode);
-        var serviceId = await serviceReadService.FindActiveIdAsync(serviceCode, ct)
+        var serviceId = await serviceReadService.FindActiveIdAsync(
+            serviceCode,
+            ct)
             ?? throw new NotFoundException("Service", serviceCode.Value);
 
-        var value = EncryptedValue.Create(secretProtector.Protect(request.ConnectionString));
+        var value = EncryptedValue.Create(
+            secretProtector.Protect(request.ConnectionString));
 
         await changePublisher.CommitAsync(
             async () =>
             {
-                var tenant = await tenantWriteService.IncrementVersionAsync(request.TenantId, ct);
+                var tenant = await tenantWriteService.IncrementVersionAsync(
+                    request.TenantId,
+                    ct);
                 await connectionWriteService.SetAsync(
                     tenant.Id,
                     serviceId,

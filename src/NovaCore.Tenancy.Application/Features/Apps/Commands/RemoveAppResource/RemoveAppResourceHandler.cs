@@ -15,13 +15,15 @@ public sealed class RemoveAppResourceHandler(
             ? null
             : LanguageCode.Create(request.Language);
 
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await appWriteService.RemoveResourceAsync(
-                request.Id,
-                language,
-                ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await appWriteService.RemoveResourceAsync(
+                    request.Id,
+                    language,
+                    ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
     }
 }

@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.ValueObjects;
-
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.Queries.GetAppBootstrap;
 
 public sealed class GetAppBootstrapValidator : AbstractValidator<GetAppBootstrapQuery>
@@ -10,7 +8,7 @@ public sealed class GetAppBootstrapValidator : AbstractValidator<GetAppBootstrap
             .NotEmpty()
             .Length(ClientPublicKey.Length);
 
-        RuleFor(x => x.Language)
-            .MaximumLength(10);
+        RuleFor(x => x.AcceptLanguage)
+            .MaximumLength(200);
     }
 }

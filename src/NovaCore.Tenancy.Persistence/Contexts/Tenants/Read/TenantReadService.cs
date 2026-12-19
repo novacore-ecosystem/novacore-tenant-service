@@ -1,30 +1,35 @@
 using NovaCore.BuildingBlock.Application.Abstractions.Common;
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
-using NovaCore.Tenancy.Persistence.Engine;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Tenants.Read;
 
-public sealed class TenantReadService(TenancyDbContext dbContext) : ITenantReadService, IPersistenceService
+public sealed class TenantReadService(
+    TenancyDbContext dbContext) : ITenantReadService, IPersistenceService
 {
-    public Task<TenantDetailDto?> GetDetailAsync(
+    public async Task<TenantDetailDto?> GetDetailAsync(
         Guid id,
         CancellationToken ct = default)
-        => dbContext.Tenants
+    {
+        var tenant = await dbContext.Tenants
             .AsNoTracking()
-            .Where(x => x.Id == id)
-            .Select(x => new TenantDetailDto(
-                x.Id,
-                x.Code.Value,
-                x.Name,
-                x.LogoUrl,
-                x.FaviconUrl,
-                x.Status,
-                x.Version,
-                x.CreatedAt,
-                x.UpdatedAt))
-            .FirstOrDefaultAsync(ct);
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        return tenant is null
+            ? null
+            : new TenantDetailDto(
+                tenant.Id,
+                tenant.Code.Value,
+                tenant.Name,
+                tenant.LogoUrl,
+                tenant.FaviconUrl,
+                tenant.Status,
+                tenant.Version,
+                tenant.CreatedAt,
+                tenant.UpdatedAt);
+    }
 
     public async Task<PaginatedResult<TenantListItemDto>> SearchAsync(
         string? search,
@@ -55,6 +60,77 @@ public sealed class TenantReadService(TenancyDbContext dbContext) : ITenantReadS
             totalCount);
     }
 
+    public async Task<TenantsOverviewDto> GetOverviewAsync(CancellationToken ct = default)
+    {
+        // Active links
+        var activeLinks = dbContext.TenantApps
+            .AsNoTracking()
+            .Where(x => x.Status == TenantAppStatus.Active);
+
+        var appCounts = await activeLinks
+            .GroupBy(x => x.TenantId)
+            .Select(g => new { TenantId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.TenantId, x => x.Count, ct);
+
+        // Tenants
+        var tenantRows = await dbContext.Tenants
+            .AsNoTracking()
+            .OrderBy(x => x.Name)
+            .Select(x => new
+            {
+                x.Id,
+                Code = x.Code.Value,
+                x.Name,
+                x.Status,
+            })
+            .ToListAsync(ct);
+
+        var tenants = tenantRows
+            .Select(x => new TenantAppCountDto(
+                x.Id,
+                x.Code,
+                x.Name,
+                x.Status,
+                appCounts.GetValueOrDefault(x.Id)))
+            .ToArray();
+
+        // Apps
+        var tenantIds = tenants.Select(x => x.TenantId).ToArray();
+        var tenantsPerApp = await activeLinks
+            .Where(x => tenantIds.Contains(x.TenantId))
+            .GroupBy(x => x.AppId)
+            .Select(g => new { AppId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.AppId, x => x.Count, ct);
+
+        var appRows = await dbContext.Apps
+            .AsNoTracking()
+            .OrderBy(x => x.Name)
+            .Select(x => new
+            {
+                x.Id,
+                Code = x.Code.Value,
+                x.Name,
+            })
+            .ToListAsync(ct);
+
+        var apps = appRows
+            .Select(x => new AppUsageDto(
+                x.Id,
+                x.Code,
+                x.Name,
+                tenantsPerApp.GetValueOrDefault(x.Id)))
+            .ToArray();
+
+        return new TenantsOverviewDto(
+            tenants.Length,
+            tenants.Count(x => x.Status == TenantStatus.Active),
+            tenants.Count(x => x.Status == TenantStatus.Suspended),
+            tenants.Count(x => x.Status == TenantStatus.Disabled),
+            tenants.Sum(x => x.ActiveApps),
+            tenants,
+            apps);
+    }
+
     public Task<bool> IsCodeTakenAsync(
         TenantCode code,
         CancellationToken ct = default)
@@ -63,7 +139,7 @@ public sealed class TenantReadService(TenancyDbContext dbContext) : ITenantReadS
             .AnyAsync(x => x.Code == code, ct);
 
     /// <summary>
-    /// Applies the search text.
+    /// Applies the search text
     /// </summary>
     /// <param name="query">Tenant query</param>
     /// <param name="search">Part of the name, or an exact code</param>

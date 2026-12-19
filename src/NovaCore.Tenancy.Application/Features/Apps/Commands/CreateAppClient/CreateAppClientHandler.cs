@@ -1,6 +1,6 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
-using NovaCore.Tenancy.Domain.Entities.Apps;
+using NovaCore.Tenancy.Domain.Apps;
 
 namespace NovaCore.Tenancy.Application.Features.Apps.Commands.CreateAppClient;
 
@@ -21,11 +21,13 @@ public sealed class CreateAppClientHandler(
             request.Name.Trim(),
             request.ExpiresAt);
 
-        await unitOfWork.ExecuteTransactionAsync(async () =>
-        {
-            await clientWriteService.AddAsync(client, ct);
-            await unitOfWork.SaveChangesAsync(ct);
-        }, ct: ct);
+        await unitOfWork.ExecuteTransactionAsync(
+            async () =>
+            {
+                await clientWriteService.AddAsync(client, ct);
+                await unitOfWork.SaveChangesAsync(ct);
+            },
+            ct: ct);
 
         return new AppClientCreatedDto(client.Id, client.PublicKey.Value);
     }

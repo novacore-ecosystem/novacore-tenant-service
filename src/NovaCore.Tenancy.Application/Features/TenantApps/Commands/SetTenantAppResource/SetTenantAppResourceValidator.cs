@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.ValueObjects;
+
 namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppResource;
 
 public sealed class SetTenantAppResourceValidator : AbstractValidator<SetTenantAppResourceCommand>
@@ -8,6 +10,6 @@ public sealed class SetTenantAppResourceValidator : AbstractValidator<SetTenantA
             .NotEmpty();
 
         RuleFor(x => x.Language)
-            .MaximumLength(10);
+            .Must(x => x is null || LanguageCode.IsValid(x));
     }
 }

@@ -1,5 +1,3 @@
-using NovaCore.Tenancy.Domain.ValueObjects;
-
 namespace NovaCore.Tenancy.Application.Features.Tenants.Commands.SetTenantConnection;
 
 public sealed class SetTenantConnectionValidator : AbstractValidator<SetTenantConnectionCommand>

@@ -1,7 +1,5 @@
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Configurations;
 using NovaCore.Tenancy.Application.Features.Configurations.DTOs;
-using NovaCore.Tenancy.Persistence.Engine;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Configurations.Read;
 
@@ -55,7 +53,7 @@ public sealed class TenantConfigurationReadService(TenancyDbContext dbContext)
     }
 
     /// <summary>
-    /// Loads connections and settings of tenants for an active service.
+    /// Loads connections and settings of tenants for an active service
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="tenants">A collection of tenants</param>

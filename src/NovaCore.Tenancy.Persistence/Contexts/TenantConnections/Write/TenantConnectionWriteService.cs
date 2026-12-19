@@ -1,11 +1,15 @@
-using NovaCore.BuildingBlock.Persistence;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
-using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
 using NovaCore.Tenancy.Persistence.Contexts.TenantConnections.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantConnections.Write;
 
-public sealed class TenantConnectionWriteService(ITenantConnectionRepository repository)
+public sealed class TenantConnectionWriteService(
+    ITenantConnectionRepository repository)
     : ITenantConnectionWriteService, IPersistenceService
 {
     public async Task SetAsync(

@@ -1,4 +1,4 @@
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 
@@ -7,5 +7,4 @@ public sealed record ClientSettingsDocument(
     Guid AppId,
     Guid ClientId,
     RegistrationSettings? Registration,
-    BrandingSettings? Branding,
     Guid? TenantId = null);

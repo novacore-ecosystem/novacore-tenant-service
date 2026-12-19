@@ -7,25 +7,28 @@ using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.BuildingBlock.SharedKernel.Constants;
 using NovaCore.Tenancy.Application.Abstractions.Security;
-using NovaCore.Tenancy.Domain.Entities.Operators;
+using NovaCore.Tenancy.Domain.Operators;
 
 namespace NovaCore.Tenancy.Infrastructure.Security.Jwt;
 
 /// <summary>
-/// Issues operator tokens that other services can validate with the shared settings.
+/// Issues operator tokens that other services can validate with the shared settings
 /// </summary>
 /// <remarks>
 /// Temporary: goes away once the auth service issues operator tokens.
 /// </remarks>
-public sealed class JwtAccessTokenIssuer(IOptions<JwtSettings> options) : IAccessTokenIssuer
+public sealed class JwtAccessTokenIssuer(
+    IOptions<JwtSettings> options) : IAccessTokenIssuer
 {
     private readonly JwtSettings _settings = options.Value;
 
     public AccessToken Issue(Operator account)
     {
-        var expiresAt = DateTime.UtcNow.AddMinutes(_settings.AccessTokenExpirationMinutes);
+        var expiresAt = DateTime.UtcNow.AddMinutes(
+            _settings.AccessTokenExpirationMinutes);
         var credentials = new SigningCredentials(
-            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.SecretKey)),
+            new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_settings.SecretKey)),
             SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
@@ -35,11 +38,13 @@ public sealed class JwtAccessTokenIssuer(IOptions<JwtSettings> options) : IAcces
             expires: expiresAt,
             signingCredentials: credentials);
 
-        return new AccessToken(new JwtSecurityTokenHandler().WriteToken(token), expiresAt);
+        return new AccessToken(
+            new JwtSecurityTokenHandler().WriteToken(token),
+            expiresAt);
     }
 
     /// <summary>
-    /// Describes the operator as claims.
+    /// Describes the operator as claims
     /// </summary>
     /// <param name="account">Operator</param>
     /// <returns>A collection of claims</returns>

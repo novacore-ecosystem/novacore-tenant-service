@@ -5,7 +5,7 @@ namespace NovaCore.Tenancy.Application.Abstractions.Caching;
 public interface IClientSettingsCache
 {
     /// <summary>
-    /// Caches the settings of a client.
+    /// Caches the settings of a client
     /// </summary>
     /// <param name="clientKey">Public key of the client</param>
     /// <param name="document">Settings document</param>
@@ -15,7 +15,7 @@ public interface IClientSettingsCache
         CancellationToken ct = default);
 
     /// <summary>
-    /// Drops the settings of a client.
+    /// Drops the settings of a client
     /// </summary>
     /// <param name="clientKey">Public key of the client</param>
     Task RemoveAsync(

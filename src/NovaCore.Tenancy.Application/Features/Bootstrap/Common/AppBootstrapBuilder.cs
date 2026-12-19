@@ -4,7 +4,7 @@ using NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 
 /// <summary>
-/// Merges the levels of an app into the document a front end reads.
+/// Merges the levels of an app into the document a front end reads
 /// </summary>
 /// <remarks>
 /// Levels come from the lowest to the highest and a higher level wins. Inside a level the content of the fallback language is applied first and the requested language over it.
@@ -12,7 +12,7 @@ namespace NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 public sealed class AppBootstrapBuilder
 {
     /// <summary>
-    /// Builds the document.
+    /// Builds the document
     /// </summary>
     /// <param name="layers">Levels from the lowest to the highest</param>
     /// <param name="languageCode">Requested language</param>
@@ -29,22 +29,46 @@ public sealed class AppBootstrapBuilder
         {
             JsonMerge.Apply(settings, JsonMerge.Parse(layer.MetadataJson));
 
-            foreach (var resource in Select(layer, languageCode))
+            var layerResources = Select(layer, languageCode);
+            foreach (var resource in layerResources)
             {
-                JsonMerge.Apply(configuration, JsonMerge.Parse(resource.ConfigurationJson));
-                JsonMerge.Apply(dictionary, JsonMerge.Parse(resource.DictionaryJson));
+                JsonMerge.Apply(
+                    configuration,
+                    JsonMerge.Parse(resource.ConfigurationJson));
+                JsonMerge.Apply(
+                    dictionary,
+                    JsonMerge.Parse(resource.DictionaryJson));
             }
         }
 
         return new AppBootstrapDto(
             BuildVersion(layers),
+            languageCode ?? string.Empty,
             settings,
             configuration,
             dictionary);
     }
 
     /// <summary>
-    /// Picks the fallback content, then the content of the language.
+    /// Finds the default language the levels agree on
+    /// </summary>
+    /// <param name="layers">Levels from the lowest to the highest</param>
+    /// <returns>The default language of the highest level that sets one, or null</returns>
+    public static string? FindDefaultLanguage(BootstrapLayerDto[] layers)
+    {
+        string? found = null;
+
+        foreach (var layer in layers)
+        {
+            var language = JsonMerge.Parse(layer.MetadataJson)["language"]?["defaultLanguage"]?.GetValue<string>();
+            if (language is not null) found = language;
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    /// Picks the fallback content, then the content of the language
     /// </summary>
     /// <param name="layer">Level</param>
     /// <param name="languageCode">Requested language</param>
@@ -66,7 +90,7 @@ public sealed class AppBootstrapBuilder
     }
 
     /// <summary>
-    /// Joins the revisions of the levels.
+    /// Joins the revisions of the levels
     /// </summary>
     /// <param name="layers">Levels</param>
     /// <returns>Text that changes when any level changes</returns>
