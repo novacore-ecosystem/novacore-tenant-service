@@ -36,6 +36,7 @@ public sealed class LanguageResolver
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Take(_maxTags)
             .Select(Parse)
+            .Where(x => x.Quality > 0)
             .OrderByDescending(x => x.Quality);
 
         foreach (var (tag, _) in tags)

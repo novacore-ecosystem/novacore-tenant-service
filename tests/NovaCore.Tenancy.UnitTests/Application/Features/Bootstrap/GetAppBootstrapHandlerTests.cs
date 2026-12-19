@@ -69,4 +69,22 @@ public sealed class GetAppBootstrapHandlerTests
 
         result.Bootstrap!.Version.ShouldBe("4-en");
     }
+
+    [Fact]
+    public async Task Handle_VersionDiffersPerLanguage_AndReportsTheLanguage()
+    {
+        _reads
+            .FindLayersAsync(
+                Arg.Any<ClientPublicKey>(),
+                Arg.Any<DateTime>(),
+                Arg.Any<CancellationToken>())
+            .Returns([new BootstrapLayerDto(4, "{}", [])]);
+
+        var vi = await _handler.Handle(new GetAppBootstrapQuery(_key, "vi", null));
+        var fallback = await _handler.Handle(new GetAppBootstrapQuery(_key, "fr", null));
+
+        vi.Bootstrap!.Language.ShouldBe("vi");
+        vi.Bootstrap.Version.ShouldBe("4-vi");
+        fallback.Bootstrap!.Language.ShouldBe("en");
+    }
 }
