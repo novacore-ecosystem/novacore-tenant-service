@@ -27,6 +27,12 @@ public interface ITenantReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Counts tenants and the apps they use
+    /// </summary>
+    /// <returns>The overview</returns>
+    Task<TenantsOverviewDto> GetOverviewAsync(CancellationToken ct = default);
+
+    /// <summary>
     /// Whether a code is taken, deleted tenants included
     /// </summary>
     /// <param name="code">Tenant code</param>
