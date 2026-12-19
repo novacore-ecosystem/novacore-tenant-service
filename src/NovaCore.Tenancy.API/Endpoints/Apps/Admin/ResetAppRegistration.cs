@@ -11,7 +11,7 @@ public sealed class ResetAppRegistrationEndpoint : ICarterModule
         "As a platform admin, I drop the registration rules so the level above decides again.",
         "",
         "## Notes",
-        "- Requires permission ``.",
+        "- Requires permission `app:manage`.",
         "- Route values: `id`.",
     ];
 

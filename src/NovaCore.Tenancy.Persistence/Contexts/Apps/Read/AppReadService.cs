@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
 
@@ -43,6 +44,23 @@ public sealed class AppReadService(
                 app.Revision,
                 app.Metadata.ToJson(),
                 [.. app.Resources.Select(x => x.LanguageCode?.Value)]);
+    }
+
+    public async Task<ResourceDto> GetResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        CancellationToken ct = default)
+    {
+        var resource = await dbContext.AppResources
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                x => x.OwnerId == id && x.LanguageCode == language,
+                ct);
+
+        return new ResourceDto(
+            language?.Value,
+            resource?.ConfigurationJson ?? "{}",
+            resource?.DictionaryJson ?? "{}");
     }
 
     public Task<bool> IsCodeTakenAsync(

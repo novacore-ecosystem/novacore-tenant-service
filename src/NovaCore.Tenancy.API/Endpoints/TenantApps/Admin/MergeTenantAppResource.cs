@@ -16,7 +16,7 @@ public sealed class MergeTenantAppResourceEndpoint : ICarterModule
         "As a tenant admin, I change some keys of the configuration or dictionary a front end reads.",
         "",
         "## Notes",
-        "- Requires permission ``.",
+        "- Requires permission `tenant:manage`.",
         "- Route values: `id`. `language` (max 10) selects the language; without it the content is the fallback.",
         "- Objects merge key by key, other values and arrays are replaced, and a null removes its key.",
         "- A part that is not sent stays as it is.",

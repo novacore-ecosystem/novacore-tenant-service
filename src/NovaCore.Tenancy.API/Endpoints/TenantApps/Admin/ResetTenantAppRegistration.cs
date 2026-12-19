@@ -11,7 +11,7 @@ public sealed class ResetTenantAppRegistrationEndpoint : ICarterModule
         "As a tenant admin, I drop the registration rules so the level above decides again.",
         "",
         "## Notes",
-        "- Requires permission ``.",
+        "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
     ];
 

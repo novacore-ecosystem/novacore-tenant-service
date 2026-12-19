@@ -12,7 +12,7 @@ public sealed class PatchAppRegistrationEndpoint : ICarterModule
         "As a platform admin, I change some registration rules without sending the whole group.",
         "",
         "## Notes",
-        "- Requires permission ``.",
+        "- Requires permission `app:manage`.",
         "- Route values: `id`.",
         "- A property that is not sent or is null keeps its current value, at any depth.",
         "- Use the reset endpoint to drop the group and inherit again.",
