@@ -19,7 +19,9 @@ public sealed class GetAppBootstrapHandler(
             timeProvider.GetUtcNow().UtcDateTime,
             ct)
             ?? throw new UnauthorizedException();
-        var language = languageResolver.Resolve(request.AcceptLanguage);
+        var language = languageResolver.Resolve(
+            request.AcceptLanguage,
+            AppBootstrapBuilder.FindDefaultLanguage(layers));
         var built = bootstrapBuilder.Build(layers, language.Value);
         var bootstrap = built with
         {

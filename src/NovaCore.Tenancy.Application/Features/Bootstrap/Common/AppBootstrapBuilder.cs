@@ -50,6 +50,24 @@ public sealed class AppBootstrapBuilder
     }
 
     /// <summary>
+    /// Finds the default language the levels agree on
+    /// </summary>
+    /// <param name="layers">Levels from the lowest to the highest</param>
+    /// <returns>The default language of the highest level that sets one, or null</returns>
+    public static string? FindDefaultLanguage(BootstrapLayerDto[] layers)
+    {
+        string? found = null;
+
+        foreach (var layer in layers)
+        {
+            var language = JsonMerge.Parse(layer.MetadataJson)["language"]?["defaultLanguage"]?.GetValue<string>();
+            if (language is not null) found = language;
+        }
+
+        return found;
+    }
+
+    /// <summary>
     /// Picks the fallback content, then the content of the language
     /// </summary>
     /// <param name="layer">Level</param>

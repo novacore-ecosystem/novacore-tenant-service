@@ -87,6 +87,19 @@ public abstract class BootstrapOwner<TResource> : AggregateRoot<Guid>, IAuditabl
         => SetMetadata(Metadata.Without(AppMetadata.RegistrationKey));
 
     /// <summary>
+    /// Changes the given language properties and keeps the others
+    /// </summary>
+    /// <param name="patch">Language settings holding only the properties to change</param>
+    public void PatchLanguage(LanguageSettings patch)
+        => SetMetadata(Metadata.WithLanguage(patch));
+
+    /// <summary>
+    /// Removes the language group so the level above decides again
+    /// </summary>
+    public void ResetLanguage()
+        => SetMetadata(Metadata.Without(AppMetadata.LanguageKey));
+
+    /// <summary>
     /// Merges partial content into a language; a null value in a patch removes its key
     /// </summary>
     /// <param name="languageCode">Language</param>

@@ -11,7 +11,8 @@ public sealed class GetTenantAppResourceHandler(
         GetTenantAppResourceQuery request,
         CancellationToken ct = default)
     {
-        var language = languageResolver.Resolve(request.AcceptLanguage);
+        var ownerDefault = await readService.GetDefaultLanguageAsync(request.Id, ct);
+        var language = languageResolver.Resolve(request.AcceptLanguage, ownerDefault);
 
         return await readService.GetResourceAsync(request.Id, language, ct);
     }

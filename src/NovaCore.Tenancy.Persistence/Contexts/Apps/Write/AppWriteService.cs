@@ -75,6 +75,29 @@ public sealed class AppWriteService(
             ct);
     }
 
+    public async Task PatchLanguageAsync(
+        Guid id,
+        LanguageSettings patch,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.PatchLanguage(patch),
+            ct);
+    }
+
+    public async Task ResetLanguageAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.ResetLanguage(),
+            ct);
+    }
+
     public async Task MergeResourceAsync(
         Guid id,
         LanguageCode? language,

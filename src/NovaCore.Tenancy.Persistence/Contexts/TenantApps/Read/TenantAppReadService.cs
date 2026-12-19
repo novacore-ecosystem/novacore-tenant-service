@@ -56,6 +56,25 @@ public sealed class TenantAppReadService(
             [.. tenantApp.Resources.Select(x => x.LanguageCode?.Value)]);
     }
 
+    public async Task<string?> GetDefaultLanguageAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        var tenantApp = await dbContext.TenantApps
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (tenantApp is null) return null;
+
+        var own = tenantApp.Metadata.Language?.DefaultLanguage;
+        if (own is not null) return own;
+
+        var app = await dbContext.Apps
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == tenantApp.AppId, ct);
+
+        return app?.Metadata.Language?.DefaultLanguage;
+    }
+
     public async Task<ResourceDto> GetResourceAsync(
         Guid id,
         LanguageCode language,

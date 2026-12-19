@@ -73,6 +73,29 @@ public sealed class TenantAppWriteService(
             ct);
     }
 
+    public async Task PatchLanguageAsync(
+        Guid id,
+        LanguageSettings patch,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.PatchLanguage(patch),
+            ct);
+    }
+
+    public async Task ResetLanguageAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.ResetLanguage(),
+            ct);
+    }
+
     public async Task MergeResourceAsync(
         Guid id,
         LanguageCode? language,

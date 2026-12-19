@@ -30,6 +30,15 @@ public interface ITenantAppReadService
     /// <param name="id">Tenant app id</param>
     /// <param name="language">Language to read</param>
     /// <returns>The content; empty objects when nothing is stored</returns>
+    /// <summary>
+    /// Reads the default language that applies to the owner
+    /// </summary>
+    /// <param name="id">Owner id</param>
+    /// <returns>The language set at the owner or above it, or null</returns>
+    Task<string?> GetDefaultLanguageAsync(
+        Guid id,
+        CancellationToken ct = default);
+
     Task<ResourceDto> GetResourceAsync(
         Guid id,
         LanguageCode language,

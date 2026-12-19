@@ -62,6 +62,24 @@ public interface IAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Stages a change of the given language properties
+    /// </summary>
+    /// <param name="id">App id</param>
+    /// <param name="patch">Language settings holding only the properties to change</param>
+    Task PatchLanguageAsync(
+        Guid id,
+        LanguageSettings patch,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages the removal of the language group
+    /// </summary>
+    /// <param name="id">App id</param>
+    Task ResetLanguageAsync(
+        Guid id,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Stages a merge of partial content into a language
     /// </summary>
     /// <param name="id">App id</param>

@@ -46,6 +46,17 @@ public sealed class AppReadService(
                 [.. app.Resources.Select(x => x.LanguageCode?.Value)]);
     }
 
+    public async Task<string?> GetDefaultLanguageAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        var app = await dbContext.Apps
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        return app?.Metadata.Language?.DefaultLanguage;
+    }
+
     public async Task<ResourceDto> GetResourceAsync(
         Guid id,
         LanguageCode language,

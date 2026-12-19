@@ -7,7 +7,7 @@ namespace NovaCore.Tenancy.Application.Features.Common;
 /// Chooses the language of a read request from the Accept-Language header
 /// </summary>
 /// <remarks>
-/// The first supported tag by quality wins, a regional tag falls back to its primary tag. A missing or unsupported header gives the default language.
+/// The first supported tag by quality wins, a regional tag falls back to its primary tag. A missing or unsupported header gives the default language of the owner, then the one of the service.
 /// </remarks>
 public sealed class LanguageResolver
 {
@@ -27,10 +27,17 @@ public sealed class LanguageResolver
     /// Picks a language
     /// </summary>
     /// <param name="acceptLanguage">Header value, or null</param>
+    /// <param name="ownerDefault">Default language set on the app or tenant app; ignored when unsupported</param>
     /// <returns>A supported language</returns>
-    public LanguageCode Resolve(string? acceptLanguage)
+    public LanguageCode Resolve(
+        string? acceptLanguage,
+        string? ownerDefault = null)
     {
-        if (string.IsNullOrWhiteSpace(acceptLanguage)) return _default;
+        var fallback = ownerDefault is not null && LanguageCode.IsValid(ownerDefault)
+            ? LanguageCode.Create(ownerDefault)
+            : _default;
+
+        if (string.IsNullOrWhiteSpace(acceptLanguage)) return fallback;
 
         var tags = acceptLanguage
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -45,7 +52,7 @@ public sealed class LanguageResolver
             if (match is not null) return LanguageCode.Create(match);
         }
 
-        return _default;
+        return fallback;
     }
 
     private static string? Match(string tag)
