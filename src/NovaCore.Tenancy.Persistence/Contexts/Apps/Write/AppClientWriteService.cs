@@ -1,5 +1,9 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
-using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
 using NovaCore.Tenancy.Persistence.Contexts.Apps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Apps.Write;

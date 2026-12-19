@@ -1,5 +1,5 @@
-using NovaCore.Tenancy.Domain.Entities.Bootstrap;
-using NovaCore.Tenancy.Domain.Entities.Clients;
+using NovaCore.Tenancy.Domain.Bootstrap;
+using NovaCore.Tenancy.Domain.Clients;
 
 namespace NovaCore.Tenancy.Persistence.Configs;
 

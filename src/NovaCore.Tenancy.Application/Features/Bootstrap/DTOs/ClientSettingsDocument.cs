@@ -1,4 +1,4 @@
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 

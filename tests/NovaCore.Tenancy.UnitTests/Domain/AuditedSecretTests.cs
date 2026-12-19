@@ -12,7 +12,7 @@ public sealed class AuditedSecretTests
     [Fact]
     public void AuditedEntities_IgnoreEveryPropertyThatHoldsASecret()
     {
-        var exposed = typeof(NovaCore.Tenancy.Domain.Entities.Tenants.Tenant).Assembly
+        var exposed = typeof(NovaCore.Tenancy.Domain.Tenants.Tenant).Assembly
             .GetTypes()
             .Where(type => typeof(IAuditable).IsAssignableFrom(type))
             .SelectMany(type => type.GetProperties())
@@ -32,5 +32,5 @@ public sealed class AuditedSecretTests
     private static bool IsNavigation(Type type) =>
         type.IsGenericType && type
             .GetGenericArguments()
-            .All(argument => argument.Assembly == typeof(NovaCore.Tenancy.Domain.Entities.Tenants.Tenant).Assembly);
+            .All(argument => argument.Assembly == typeof(NovaCore.Tenancy.Domain.Tenants.Tenant).Assembly);
 }

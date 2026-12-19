@@ -1,6 +1,6 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
-using NovaCore.Tenancy.Domain.Entities.TenantApps;
+using NovaCore.Tenancy.Domain.TenantApps;
 
 namespace NovaCore.Tenancy.Application.Features.TenantApps.Queries.GetTenantApp;
 

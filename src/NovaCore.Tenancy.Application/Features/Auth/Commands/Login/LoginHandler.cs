@@ -1,7 +1,7 @@
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Operators;
 using NovaCore.Tenancy.Application.Abstractions.Security;
-using NovaCore.Tenancy.Domain.Entities.Operators;
+using NovaCore.Tenancy.Domain.Operators;
 
 namespace NovaCore.Tenancy.Application.Features.Auth.Commands.Login;
 

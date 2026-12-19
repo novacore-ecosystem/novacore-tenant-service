@@ -2,9 +2,9 @@ using NovaCore.BuildingBlock.Contract.Tenants.Events;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
-using NovaCore.Tenancy.Domain.Entities.Apps;
-using NovaCore.Tenancy.Domain.Entities.TenantApps;
-using NovaCore.Tenancy.Domain.Entities.Tenants;
+using NovaCore.Tenancy.Domain.Apps;
+using NovaCore.Tenancy.Domain.TenantApps;
+using NovaCore.Tenancy.Domain.Tenants;
 
 namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.GrantTenantApp;
 

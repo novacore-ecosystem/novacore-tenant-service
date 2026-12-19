@@ -1,6 +1,10 @@
 using System.Text.Json.Serialization;
 
-using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices.Models;
 

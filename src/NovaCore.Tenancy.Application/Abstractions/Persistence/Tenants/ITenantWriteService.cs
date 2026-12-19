@@ -1,4 +1,4 @@
-using NovaCore.Tenancy.Domain.Entities.Tenants;
+using NovaCore.Tenancy.Domain.Tenants;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 

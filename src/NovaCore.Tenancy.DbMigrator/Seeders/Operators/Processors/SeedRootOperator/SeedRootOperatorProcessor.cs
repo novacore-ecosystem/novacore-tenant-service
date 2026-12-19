@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.BuildingBlock.Migration.Processors;
-using NovaCore.Tenancy.Domain.Entities.Operators;
+using NovaCore.Tenancy.Domain.Operators;
 using NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator.Models;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Operators.Processors.SeedRootOperator;

@@ -1,5 +1,5 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 using NovaCore.Tenancy.Persistence.Contexts.Apps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.Apps.Write;

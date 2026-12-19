@@ -1,5 +1,5 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
-using NovaCore.Tenancy.Domain.Entities.Apps;
+using NovaCore.Tenancy.Domain.Apps;
 
 namespace NovaCore.Tenancy.Application.Features.Apps.Commands.CreateApp;
 

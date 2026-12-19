@@ -1,5 +1,5 @@
 using NovaCore.Tenancy.Application.Abstractions.Caching;
-using NovaCore.Tenancy.Domain.Entities.Tenants;
+using NovaCore.Tenancy.Domain.Tenants;
 
 namespace NovaCore.Tenancy.Application.Features.Tenants.Common;
 

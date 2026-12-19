@@ -1,5 +1,5 @@
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.API.Endpoints.TenantApps.Admin;
 

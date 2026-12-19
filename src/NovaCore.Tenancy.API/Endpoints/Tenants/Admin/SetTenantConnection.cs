@@ -1,5 +1,9 @@
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.SetTenantConnection;
-using NovaCore.Tenancy.Domain.Enums;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
 
 namespace NovaCore.Tenancy.API.Endpoints.Tenants.Admin;
 

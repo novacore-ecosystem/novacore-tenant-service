@@ -11,8 +11,8 @@ using NovaCore.Tenancy.Application.Features.Tenants.DTOs;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.GrantTenantApp;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppSettings;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppStatus;
-using NovaCore.Tenancy.Domain.Entities.TenantApps;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.TenantApps;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Apps;
 

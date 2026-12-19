@@ -1,6 +1,6 @@
 using NovaCore.BuildingBlock.Domain.ValueObjects;
-using NovaCore.Tenancy.Domain.Entities.Apps;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Apps;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 

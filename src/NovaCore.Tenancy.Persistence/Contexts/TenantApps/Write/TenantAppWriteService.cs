@@ -1,6 +1,10 @@
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
-using NovaCore.Tenancy.Domain.Enums;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Clients.Enums;
+using NovaCore.Tenancy.Domain.TenantApps.Enums;
+using NovaCore.Tenancy.Domain.Tenants.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.Enums;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 using NovaCore.Tenancy.Persistence.Contexts.TenantApps.Repositories;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantApps.Write;

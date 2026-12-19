@@ -1,4 +1,4 @@
-using NovaCore.Tenancy.Domain.Entities.Operators;
+using NovaCore.Tenancy.Domain.Operators;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Security;
 

@@ -25,7 +25,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.App", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.App", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -89,7 +89,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("apps", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppClient", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppClient", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -167,7 +167,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("app_clients", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppClientResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppClientResource", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -222,7 +222,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("app_client_resources", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppResource", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -277,7 +277,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("app_resources", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppTranslation", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppTranslation", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -323,7 +323,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("app_translations", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Operators.Operator", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Operators.Operator", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -391,7 +391,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("operators", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Services.ServiceConnectionTemplate", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Services.ServiceConnectionTemplate", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -444,7 +444,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("service_connection_templates", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Services.ServiceDefinition", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Services.ServiceDefinition", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -499,7 +499,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("services", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantApp", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantApp", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -561,7 +561,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenant_apps", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppClient", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppClient", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -639,7 +639,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenant_app_clients", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppClientResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppClientResource", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -694,7 +694,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenant_app_client_resources", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppResource", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -749,7 +749,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenant_app_resources", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantConnections.TenantConnection", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantConnections.TenantConnection", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -809,7 +809,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenant_connections", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantSettings.TenantSetting", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantSettings.TenantSetting", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -871,7 +871,7 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenant_settings", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Tenants.Tenant", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Tenants.Tenant", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -949,9 +949,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.ToTable("tenants", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppClient", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppClient", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Apps.App", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Apps.App", null)
                         .WithMany()
                         .HasForeignKey("AppId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -959,9 +959,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_app_clients_apps_app_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppClientResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppClientResource", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Apps.AppClient", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Apps.AppClient", null)
                         .WithMany("Resources")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -969,9 +969,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_app_client_resources_app_clients_owner_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppResource", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Apps.App", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Apps.App", null)
                         .WithMany("Resources")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -979,9 +979,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_app_resources_apps_owner_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppTranslation", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppTranslation", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Apps.App", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Apps.App", null)
                         .WithMany("Translations")
                         .HasForeignKey("Id")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -989,9 +989,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_app_translations_apps_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Services.ServiceConnectionTemplate", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Services.ServiceConnectionTemplate", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Services.ServiceDefinition", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Services.ServiceDefinition", null)
                         .WithMany("ConnectionTemplates")
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -999,16 +999,16 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_service_connection_templates_services_service_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantApp", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantApp", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Apps.App", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Apps.App", null)
                         .WithMany()
                         .HasForeignKey("AppId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_tenant_apps_apps_app_id");
 
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Tenants.Tenant", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Tenants.Tenant", null)
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1016,9 +1016,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_tenant_apps_tenants_tenant_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppClient", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppClient", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantApp", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.TenantApps.TenantApp", null)
                         .WithMany()
                         .HasForeignKey("TenantAppId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1026,9 +1026,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_tenant_app_clients_tenant_apps_tenant_app_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppClientResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppClientResource", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppClient", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.TenantApps.TenantAppClient", null)
                         .WithMany("Resources")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1036,9 +1036,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_tenant_app_client_resources_tenant_app_clients_owner_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppResource", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppResource", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantApp", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.TenantApps.TenantApp", null)
                         .WithMany("Resources")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1046,16 +1046,16 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_tenant_app_resources_tenant_apps_owner_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantConnections.TenantConnection", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantConnections.TenantConnection", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Services.ServiceDefinition", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Services.ServiceDefinition", null)
                         .WithMany()
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_tenant_connections_services_service_id");
 
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Tenants.Tenant", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Tenants.Tenant", null)
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1063,15 +1063,15 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_tenant_connections_tenants_tenant_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantSettings.TenantSetting", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantSettings.TenantSetting", b =>
                 {
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Services.ServiceDefinition", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Services.ServiceDefinition", null)
                         .WithMany()
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_tenant_settings_services_service_id");
 
-                    b.HasOne("NovaCore.Tenancy.Domain.Entities.Tenants.Tenant", null)
+                    b.HasOne("NovaCore.Tenancy.Domain.Tenants.Tenant", null)
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1079,29 +1079,29 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasConstraintName("fk_tenant_settings_tenants_tenant_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.App", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.App", b =>
                 {
                     b.Navigation("Resources");
 
                     b.Navigation("Translations");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Apps.AppClient", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Apps.AppClient", b =>
                 {
                     b.Navigation("Resources");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.Services.ServiceDefinition", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.Services.ServiceDefinition", b =>
                 {
                     b.Navigation("ConnectionTemplates");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantApp", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantApp", b =>
                 {
                     b.Navigation("Resources");
                 });
 
-            modelBuilder.Entity("NovaCore.Tenancy.Domain.Entities.TenantApps.TenantAppClient", b =>
+            modelBuilder.Entity("NovaCore.Tenancy.Domain.TenantApps.TenantAppClient", b =>
                 {
                     b.Navigation("Resources");
                 });

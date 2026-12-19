@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using NovaCore.BuildingBlock.Domain.Metadata;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.Persistence.Configs;
 

@@ -7,8 +7,8 @@ using NovaCore.Tenancy.Application.Features.Apps.Commands.CreateAppClient;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppSettings;
 using NovaCore.Tenancy.Application.Features.Apps.DTOs;
-using NovaCore.Tenancy.Domain.Entities.Apps;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Apps;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Apps;
 

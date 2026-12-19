@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.BuildingBlock.SharedKernel.Constants;
 using NovaCore.Tenancy.Application.Abstractions.Security;
-using NovaCore.Tenancy.Domain.Entities.Operators;
+using NovaCore.Tenancy.Domain.Operators;
 
 namespace NovaCore.Tenancy.Infrastructure.Security.Jwt;
 

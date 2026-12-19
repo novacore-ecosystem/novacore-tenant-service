@@ -3,8 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices.Models;
-using NovaCore.Tenancy.Domain.Entities.Services;
-using NovaCore.Tenancy.Domain.ValueObjects;
+using NovaCore.Tenancy.Domain.Services;
+using NovaCore.Tenancy.Domain.Common;
+using NovaCore.Tenancy.Domain.Apps.ValueObjects;
+using NovaCore.Tenancy.Domain.Clients.ValueObjects;
+using NovaCore.Tenancy.Domain.Services.ValueObjects;
+using NovaCore.Tenancy.Domain.TenantSettings.ValueObjects;
+using NovaCore.Tenancy.Domain.Tenants.ValueObjects;
 
 namespace NovaCore.Tenancy.DbMigrator.Seeders.Services.Processors.SeedServices;
 

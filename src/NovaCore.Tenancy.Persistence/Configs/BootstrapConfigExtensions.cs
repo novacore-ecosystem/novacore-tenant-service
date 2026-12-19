@@ -1,4 +1,4 @@
-using NovaCore.Tenancy.Domain.Entities.Bootstrap;
+using NovaCore.Tenancy.Domain.Bootstrap;
 
 namespace NovaCore.Tenancy.Persistence.Configs;
 

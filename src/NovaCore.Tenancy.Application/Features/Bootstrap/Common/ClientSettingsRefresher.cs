@@ -1,7 +1,7 @@
 using NovaCore.Tenancy.Application.Abstractions.Caching;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Bootstrap;
 using NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
-using NovaCore.Tenancy.Domain.Settings;
+using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 
