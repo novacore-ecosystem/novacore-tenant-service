@@ -34,10 +34,6 @@ public sealed class TenantConfig : IEntityTypeConfiguration<Tenant>
             .HasMaxLength(500);
 
         builder
-            .Property(x => x.Metadata)
-            .HasMetadataConversion();
-
-        builder
             .Property(x => x.Status)
             .IsRequired();
 

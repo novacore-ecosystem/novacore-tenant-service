@@ -25,7 +25,6 @@ public sealed class TenantReadService(
                 tenant.FaviconUrl,
                 tenant.Status,
                 tenant.Version,
-                tenant.Metadata.ToJson(),
                 tenant.CreatedAt,
                 tenant.UpdatedAt);
     }

@@ -69,7 +69,6 @@ public sealed class TenantAppHandlersTests
             null,
             TenantStatus.Active,
             1,
-            "{}",
             DateTime.UtcNow,
             DateTime.UtcNow);
 
