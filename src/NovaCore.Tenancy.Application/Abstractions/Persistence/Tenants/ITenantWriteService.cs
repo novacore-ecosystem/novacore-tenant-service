@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Domain.Tenants.Enums;
 using NovaCore.Tenancy.Domain.Tenants;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
@@ -25,6 +26,17 @@ public interface ITenantWriteService
         string name,
         string? logoUrl,
         string? faviconUrl,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a status change
+    /// </summary>
+    /// <param name="id">Tenant id</param>
+    /// <param name="status">New status</param>
+    /// <returns>The changed tenant</returns>
+    Task<Tenant> SetStatusAsync(
+        Guid id,
+        TenantStatus status,
         CancellationToken ct = default);
 
     /// <summary>

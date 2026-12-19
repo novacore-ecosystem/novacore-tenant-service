@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Domain.Tenants.Enums;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 using NovaCore.Tenancy.Persistence.Contexts.Tenants.Repositories;
 
@@ -22,6 +23,29 @@ public sealed class TenantWriteService(
                 name,
                 logoUrl,
                 faviconUrl),
+            ct);
+
+    public Task<Tenant> SetStatusAsync(
+        Guid id,
+        TenantStatus status,
+        CancellationToken ct = default)
+        => ChangeAsync(
+            id,
+            tenant =>
+            {
+                switch (status)
+                {
+                    case TenantStatus.Active:
+                        tenant.Activate();
+                        break;
+                    case TenantStatus.Suspended:
+                        tenant.Suspend();
+                        break;
+                    default:
+                        tenant.Disable();
+                        break;
+                }
+            },
             ct);
 
     public Task<Tenant> IncrementVersionAsync(
