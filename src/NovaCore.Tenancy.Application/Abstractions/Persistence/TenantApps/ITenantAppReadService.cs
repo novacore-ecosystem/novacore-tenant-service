@@ -28,11 +28,11 @@ public interface ITenantAppReadService
     /// Reads the content stored at this level for a language
     /// </summary>
     /// <param name="id">Tenant app id</param>
-    /// <param name="language">Language, or null for the fallback</param>
+    /// <param name="language">Language to read</param>
     /// <returns>The content; empty objects when nothing is stored</returns>
     Task<ResourceDto> GetResourceAsync(
         Guid id,
-        LanguageCode? language,
+        LanguageCode language,
         CancellationToken ct = default);
 
     /// <summary>

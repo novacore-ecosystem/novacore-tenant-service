@@ -3,6 +3,7 @@ using NovaCore.Tenancy.Application.Abstractions.Persistence.Bootstrap;
 using NovaCore.Tenancy.Application.Features.Bootstrap.Common;
 using NovaCore.Tenancy.Application.Features.Bootstrap.DTOs;
 using NovaCore.Tenancy.Application.Features.Bootstrap.Queries.GetAppBootstrap;
+using NovaCore.Tenancy.Application.Features.Common;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Bootstrap;
 
@@ -18,6 +19,7 @@ public sealed class GetAppBootstrapHandlerTests
         _handler = new GetAppBootstrapHandler(
             _reads,
             new AppBootstrapBuilder(),
+            new LanguageResolver("en"),
             TimeProvider.System);
     }
 
@@ -46,7 +48,7 @@ public sealed class GetAppBootstrapHandlerTests
             .Returns([new BootstrapLayerDto(3, "{}", [])]);
 
         var result = await _handler.Handle(
-            new GetAppBootstrapQuery(_key, null, "3"));
+            new GetAppBootstrapQuery(_key, null, "3-en"));
 
         result.NotModified.ShouldBeTrue();
         result.Bootstrap.ShouldBeNull();
@@ -65,6 +67,6 @@ public sealed class GetAppBootstrapHandlerTests
         var result = await _handler.Handle(
             new GetAppBootstrapQuery(_key, null, "3"));
 
-        result.Bootstrap!.Version.ShouldBe("4");
+        result.Bootstrap!.Version.ShouldBe("4-en");
     }
 }

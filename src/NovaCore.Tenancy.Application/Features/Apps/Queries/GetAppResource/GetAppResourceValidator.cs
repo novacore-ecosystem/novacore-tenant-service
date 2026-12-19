@@ -7,7 +7,7 @@ public sealed class GetAppResourceValidator : AbstractValidator<GetAppResourceQu
         RuleFor(x => x.Id)
             .NotEmpty();
 
-        RuleFor(x => x.Language)
-            .MaximumLength(10);
+        RuleFor(x => x.AcceptLanguage)
+            .MaximumLength(200);
     }
 }

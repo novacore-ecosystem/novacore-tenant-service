@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.SetAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
@@ -22,16 +23,16 @@ public sealed class SetAppResourceEndpoint : ICarterModule
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/apps/{id:guid}/resources", async (
+        app.MapPut("/admin/apps/{id:guid}/resources/{language}", async (
             [FromRoute] Guid id,
-            [FromQuery] string? language,
+            [FromRoute] string language,
             [FromBody] SetAppResourceRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var command = new SetAppResourceCommand(
                 id,
-                language,
+                ResourceLanguage.FromRoute(language),
                 request.ConfigurationJson,
                 request.DictionaryJson);
             await sender.Send(command, ct);
@@ -42,7 +43,7 @@ public sealed class SetAppResourceEndpoint : ICarterModule
         .WithSummary("Tenancy_SetAppResource")
         .WithDisplayName("Set App Resource API")
         .WithDescription(API_DESC.JoinToString("\n"))
-        .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
+        .WithDescription("A part that is not sent keeps its current value.")
         .Produces<ApiResponse<Guid>>();
     }
 }

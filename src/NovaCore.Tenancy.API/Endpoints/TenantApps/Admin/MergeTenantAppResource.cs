@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Common;
 using System.Text.Json.Nodes;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.MergeTenantAppResource;
 
@@ -17,23 +18,23 @@ public sealed class MergeTenantAppResourceEndpoint : ICarterModule
         "",
         "## Notes",
         "- Requires permission `tenant:manage`.",
-        "- Route values: `id`. `language` (max 10) selects the language; without it the content is the fallback.",
+        "- Route values: `id`. `language` is a supported language code, or `base` for the content shared by every language. Any other value is rejected.",
         "- Objects merge key by key, other values and arrays are replaced, and a null removes its key.",
         "- A part that is not sent stays as it is.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPatch("/admin/tenant-apps/{id:guid}/resources", async (
+        app.MapPatch("/admin/tenant-apps/{id:guid}/resources/{language}", async (
             [FromRoute] Guid id,
-            [FromQuery] string? language,
+            [FromRoute] string language,
             [FromBody] MergeTenantAppResourceRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var command = new MergeTenantAppResourceCommand(
                 id,
-                language,
+                ResourceLanguage.FromRoute(language),
                 request.Configuration,
                 request.Dictionary);
             await sender.Send(command, ct);

@@ -14,7 +14,7 @@ public sealed class GetAppBootstrapEndpoint : ICarterModule
         "",
         "## Notes",
         "- Public endpoint.",
-        "- Send the client key in the tenant client key header and an optional `language` (max 10).",
+        "- Send the client key in the tenant client key header and an optional `Accept-Language` header. A missing or unsupported language gives the default language; the response carries the language used and the version includes it.",
         "- Send the last `version` in `If-None-Match`; when it is unchanged the response says so and carries no body.",
         "- An unknown, revoked or expired client key returns 401.",
     ];
@@ -24,14 +24,14 @@ public sealed class GetAppBootstrapEndpoint : ICarterModule
         app.MapGet("/bootstrap", async (
             [FromHeader(Name = HeaderKeyConstant.TenantClientKey)] string clientKey,
             [FromHeader(Name = "If-None-Match")] string? knownVersion,
-            [FromQuery] string? language,
+            [FromHeader(Name = "Accept-Language")] string? acceptLanguage,
             HttpContext httpContext,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var query = new GetAppBootstrapQuery(
                 clientKey,
-                language,
+                acceptLanguage,
                 knownVersion?.Trim('"'));
             var result = await sender.Send(query, ct);
             if (result.NotModified)

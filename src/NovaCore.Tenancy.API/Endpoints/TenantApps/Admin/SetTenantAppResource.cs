@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.SetTenantAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.TenantApps.Admin;
@@ -17,21 +18,21 @@ public sealed class SetTenantAppResourceEndpoint : ICarterModule
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
-        "- Both values are JSON text and are layered over the app defaults. `language` max 10.",
+        "- Both values are JSON text and are layered over the app defaults. Route values: `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/tenant-apps/{id:guid}/resources", async (
+        app.MapPut("/admin/tenant-apps/{id:guid}/resources/{language}", async (
             [FromRoute] Guid id,
-            [FromQuery] string? language,
+            [FromRoute] string language,
             [FromBody] SetTenantAppResourceRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var command = new SetTenantAppResourceCommand(
                 id,
-                language,
+                ResourceLanguage.FromRoute(language),
                 request.ConfigurationJson,
                 request.DictionaryJson);
             await sender.Send(command, ct);
@@ -42,7 +43,7 @@ public sealed class SetTenantAppResourceEndpoint : ICarterModule
         .WithSummary("Tenancy_SetTenantAppResource")
         .WithDisplayName("Set Tenant App Resource API")
         .WithDescription(API_DESC.JoinToString("\n"))
-        .WithDescription("Without a language the content is the fallback. A part that is not sent keeps its current value.")
+        .WithDescription("A part that is not sent keeps its current value.")
         .Produces<ApiResponse<Guid>>();
     }
 }

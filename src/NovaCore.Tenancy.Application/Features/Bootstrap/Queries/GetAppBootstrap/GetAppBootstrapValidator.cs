@@ -8,7 +8,7 @@ public sealed class GetAppBootstrapValidator : AbstractValidator<GetAppBootstrap
             .NotEmpty()
             .Length(ClientPublicKey.Length);
 
-        RuleFor(x => x.Language)
-            .MaximumLength(10);
+        RuleFor(x => x.AcceptLanguage)
+            .MaximumLength(200);
     }
 }

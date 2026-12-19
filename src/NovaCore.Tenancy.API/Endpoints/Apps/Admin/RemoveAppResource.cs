@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Features.Apps.Commands.RemoveAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.Apps.Admin;
@@ -13,14 +14,14 @@ public sealed class RemoveAppResourceEndpoint : ICarterModule
         "## Notes",
         "- Requires permission `app:manage`.",
         "- Route values: `id`.",
-        "- Use the `language` query value to remove one dictionary language.",
+        "- `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapDelete("/admin/apps/{id:guid}/resources", async (
+        app.MapDelete("/admin/apps/{id:guid}/resources/{language}", async (
             [FromRoute] Guid id,
-            [FromQuery] string? language,
+            [FromRoute] string language,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {

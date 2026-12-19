@@ -4,4 +4,4 @@ namespace NovaCore.Tenancy.Application.Features.TenantApps.Queries.GetTenantAppR
 
 public sealed record GetTenantAppResourceQuery(
     Guid Id,
-    string? Language) : IQuery<ResourceDto>;
+    string? AcceptLanguage) : IQuery<ResourceDto>;

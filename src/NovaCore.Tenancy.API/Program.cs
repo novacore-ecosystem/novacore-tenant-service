@@ -68,7 +68,7 @@ builder.WebHost.ConfigureKestrel(options =>
 
 builder.Services
     .AddPersistence(builder.Configuration)
-    .AddApplication()
+    .AddApplication(builder.Configuration["Language:DefaultLanguage"] ?? "en")
     .AddInfrastructure(builder.Configuration)
     .AddPresentation(builder.Configuration)
     .AddOtlpTracing(

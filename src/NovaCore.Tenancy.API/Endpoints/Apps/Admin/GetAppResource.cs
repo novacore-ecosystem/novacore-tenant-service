@@ -13,7 +13,7 @@ public sealed class GetAppResourceEndpoint : ICarterModule
         "",
         "## Notes",
         "- Requires permission `app:view`.",
-        "- Route values: `id`. `language` (max 10) selects the language; without it the fallback is read.",
+        "- Route values: `id`. The language comes from the `Accept-Language` header; a missing or unsupported value gives the default language. `language` in the response is the one used. `base*` fields hold the content shared by every language.",
         "- Returns only what is stored at this level, not the merged result.",
     ];
 
@@ -21,11 +21,11 @@ public sealed class GetAppResourceEndpoint : ICarterModule
     {
         app.MapGet("/admin/apps/{id:guid}/resources", async (
             [FromRoute] Guid id,
-            [FromQuery] string? language,
+            [FromHeader(Name = "Accept-Language")] string? acceptLanguage,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var query = new GetAppResourceQuery(id, language);
+            var query = new GetAppResourceQuery(id, acceptLanguage);
             var response = await sender.Send(query, ct);
             return ApiResponse<ResourceDto>.Ok(response);
         })

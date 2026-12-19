@@ -43,6 +43,7 @@ public sealed class AppBootstrapBuilder
 
         return new AppBootstrapDto(
             BuildVersion(layers),
+            languageCode ?? string.Empty,
             settings,
             configuration,
             dictionary);

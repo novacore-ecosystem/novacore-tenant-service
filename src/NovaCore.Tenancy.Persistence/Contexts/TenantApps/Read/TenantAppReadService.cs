@@ -58,19 +58,24 @@ public sealed class TenantAppReadService(
 
     public async Task<ResourceDto> GetResourceAsync(
         Guid id,
-        LanguageCode? language,
+        LanguageCode language,
         CancellationToken ct = default)
     {
-        var resource = await dbContext.TenantAppResources
+        var resources = await dbContext.TenantAppResources
             .AsNoTracking()
-            .FirstOrDefaultAsync(
-                x => x.OwnerId == id && x.LanguageCode == language,
-                ct);
+            .Where(x => x.OwnerId == id
+                && (x.LanguageCode == null || x.LanguageCode == language))
+            .ToListAsync(ct);
+
+        var shared = resources.FirstOrDefault(x => x.LanguageCode is null);
+        var specific = resources.FirstOrDefault(x => x.LanguageCode is not null);
 
         return new ResourceDto(
-            language?.Value,
-            resource?.ConfigurationJson ?? "{}",
-            resource?.DictionaryJson ?? "{}");
+            language.Value,
+            specific?.ConfigurationJson ?? "{}",
+            specific?.DictionaryJson ?? "{}",
+            shared?.ConfigurationJson ?? "{}",
+            shared?.DictionaryJson ?? "{}");
     }
 
     public Task<bool> IsGrantedAsync(

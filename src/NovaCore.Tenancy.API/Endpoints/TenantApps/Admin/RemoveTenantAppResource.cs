@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Features.TenantApps.Commands.RemoveTenantAppResource;
 
 namespace NovaCore.Tenancy.API.Endpoints.TenantApps.Admin;
@@ -13,20 +14,20 @@ public sealed class RemoveTenantAppResourceEndpoint : ICarterModule
         "## Notes",
         "- Requires permission `tenant:manage`.",
         "- Route values: `id`.",
-        "- Use the `language` query value to remove one dictionary language.",
+        "- `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapDelete("/admin/tenant-apps/{id:guid}/resources", async (
+        app.MapDelete("/admin/tenant-apps/{id:guid}/resources/{language}", async (
             [FromRoute] Guid id,
-            [FromQuery] string? language,
+            [FromRoute] string language,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var command = new RemoveTenantAppResourceCommand(
                 id,
-                language);
+                ResourceLanguage.FromRoute(language));
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })

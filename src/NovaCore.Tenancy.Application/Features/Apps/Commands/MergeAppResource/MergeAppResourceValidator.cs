@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.ValueObjects;
+
 namespace NovaCore.Tenancy.Application.Features.Apps.Commands.MergeAppResource;
 
 public sealed class MergeAppResourceValidator : AbstractValidator<MergeAppResourceCommand>
@@ -10,7 +12,7 @@ public sealed class MergeAppResourceValidator : AbstractValidator<MergeAppResour
             .NotEmpty();
 
         RuleFor(x => x.Language)
-            .MaximumLength(10);
+            .Must(x => x is null || LanguageCode.IsValid(x));
 
         RuleFor(x => x.Configuration)
             .Must(x => x is null || x.ToJsonString().Length <= _maxLength);
