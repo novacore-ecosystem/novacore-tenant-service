@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Domain.Common;
 using NovaCore.Tenancy.Domain.Clients.Enums;
@@ -60,6 +61,46 @@ public sealed class TenantAppWriteService(
                 language,
                 configurationJson,
                 dictionaryJson),
+            ct);
+    }
+
+    public async Task PatchRegistrationAsync(
+        Guid id,
+        RegistrationSettings patch,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.PatchRegistration(patch),
+            ct);
+    }
+
+    public async Task ResetRegistrationAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.ResetRegistration(),
+            ct);
+    }
+
+    public async Task MergeResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        JsonObject? configuration,
+        JsonObject? dictionary,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            tenantApp => tenantApp.MergeResource(
+                language,
+                configuration,
+                dictionary),
             ct);
     }
 

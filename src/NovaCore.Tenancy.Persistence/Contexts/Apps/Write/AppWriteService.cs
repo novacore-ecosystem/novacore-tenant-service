@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.Apps;
 using NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 using NovaCore.Tenancy.Persistence.Contexts.Apps.Repositories;
@@ -61,6 +62,46 @@ public sealed class AppWriteService(
                 language,
                 configurationJson,
                 dictionaryJson),
+            ct);
+    }
+
+    public async Task PatchRegistrationAsync(
+        Guid id,
+        RegistrationSettings patch,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.PatchRegistration(patch),
+            ct);
+    }
+
+    public async Task ResetRegistrationAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.ResetRegistration(),
+            ct);
+    }
+
+    public async Task MergeResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        JsonObject? configuration,
+        JsonObject? dictionary,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query.Include(x => x.Resources),
+            app => app.MergeResource(
+                language,
+                configuration,
+                dictionary),
             ct);
     }
 

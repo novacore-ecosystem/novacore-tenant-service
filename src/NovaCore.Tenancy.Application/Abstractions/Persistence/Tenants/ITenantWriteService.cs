@@ -1,4 +1,5 @@
 using NovaCore.Tenancy.Domain.Tenants;
+using NovaCore.Tenancy.Domain.Tenants.ValueObjects;
 
 namespace NovaCore.Tenancy.Application.Abstractions.Persistence.Tenants;
 
@@ -25,6 +26,26 @@ public interface ITenantWriteService
         string name,
         string? logoUrl,
         string? faviconUrl,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a change of the given storage properties
+    /// </summary>
+    /// <param name="id">Tenant id</param>
+    /// <param name="patch">Storage settings holding only the properties to change</param>
+    /// <returns>The changed tenant</returns>
+    Task<Tenant> PatchStorageAsync(
+        Guid id,
+        StorageSettings patch,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages the removal of the storage group
+    /// </summary>
+    /// <param name="id">Tenant id</param>
+    /// <returns>The changed tenant</returns>
+    Task<Tenant> ResetStorageAsync(
+        Guid id,
         CancellationToken ct = default);
 
     /// <summary>

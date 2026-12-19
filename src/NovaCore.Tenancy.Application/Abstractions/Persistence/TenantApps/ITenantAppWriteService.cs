@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using NovaCore.BuildingBlock.Domain.ValueObjects;
 using NovaCore.Tenancy.Domain.TenantApps;
 using NovaCore.Tenancy.Domain.Common;
@@ -55,6 +56,38 @@ public interface ITenantAppWriteService
         LanguageCode? language,
         string? configurationJson,
         string? dictionaryJson,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a change of the given registration properties
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="patch">Registration settings holding only the properties to change</param>
+    Task PatchRegistrationAsync(
+        Guid id,
+        RegistrationSettings patch,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages the removal of the registration group
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    Task ResetRegistrationAsync(
+        Guid id,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a merge of partial content into a language
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="language">Language; null is the fallback</param>
+    /// <param name="configuration">Partial configuration; null leaves it as it is</param>
+    /// <param name="dictionary">Partial dictionary; null leaves it as it is</param>
+    Task MergeResourceAsync(
+        Guid id,
+        LanguageCode? language,
+        JsonObject? configuration,
+        JsonObject? dictionary,
         CancellationToken ct = default);
 
     /// <summary>
