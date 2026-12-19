@@ -14,5 +14,6 @@ public sealed record TenantDetailDto(
     string? FaviconUrl,
     TenantStatus Status,
     int Version,
+    string SettingsJson,
     DateTime CreatedAt,
     DateTime UpdatedAt);

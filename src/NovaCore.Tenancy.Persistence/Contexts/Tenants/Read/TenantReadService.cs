@@ -7,23 +7,28 @@ namespace NovaCore.Tenancy.Persistence.Contexts.Tenants.Read;
 public sealed class TenantReadService(
     TenancyDbContext dbContext) : ITenantReadService, IPersistenceService
 {
-    public Task<TenantDetailDto?> GetDetailAsync(
+    public async Task<TenantDetailDto?> GetDetailAsync(
         Guid id,
         CancellationToken ct = default)
-        => dbContext.Tenants
+    {
+        var tenant = await dbContext.Tenants
             .AsNoTracking()
-            .Where(x => x.Id == id)
-            .Select(x => new TenantDetailDto(
-                x.Id,
-                x.Code.Value,
-                x.Name,
-                x.LogoUrl,
-                x.FaviconUrl,
-                x.Status,
-                x.Version,
-                x.CreatedAt,
-                x.UpdatedAt))
-            .FirstOrDefaultAsync(ct);
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        return tenant is null
+            ? null
+            : new TenantDetailDto(
+                tenant.Id,
+                tenant.Code.Value,
+                tenant.Name,
+                tenant.LogoUrl,
+                tenant.FaviconUrl,
+                tenant.Status,
+                tenant.Version,
+                tenant.Metadata.ToJson(),
+                tenant.CreatedAt,
+                tenant.UpdatedAt);
+    }
 
     public async Task<PaginatedResult<TenantListItemDto>> SearchAsync(
         string? search,
