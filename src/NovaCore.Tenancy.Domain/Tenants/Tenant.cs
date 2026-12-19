@@ -13,6 +13,8 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
     public string? LogoUrl { get; private set; }
     /// <summary>Favicon address</summary>
     public string? FaviconUrl { get; private set; }
+    /// <summary>Operational settings read by backend services</summary>
+    public TenantMetadata Metadata { get; private set; } = new();
     /// <summary>Lifecycle state</summary>
     public TenantStatus Status { get; private set; }
     /// <summary>Configuration version, raised on every change consumers must see</summary>
@@ -76,6 +78,33 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
         Name = name;
         LogoUrl = logoUrl;
         FaviconUrl = faviconUrl;
+        IncrementVersion();
+    }
+
+    #endregion
+
+    // ============================================================================
+    // Settings
+    // Operational groups, each changed on its own. Every change raises the version.
+    // ============================================================================
+    #region Settings
+
+    /// <summary>
+    /// Changes the given storage properties and keeps the others
+    /// </summary>
+    /// <param name="patch">Storage settings holding only the properties to change</param>
+    public void PatchStorage(StorageSettings patch)
+    {
+        Metadata = Metadata.WithStorage(patch);
+        IncrementVersion();
+    }
+
+    /// <summary>
+    /// Removes the storage group so the platform defaults apply
+    /// </summary>
+    public void ResetStorage()
+    {
+        Metadata = Metadata.Without(TenantMetadata.StorageKey);
         IncrementVersion();
     }
 
