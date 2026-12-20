@@ -2,6 +2,11 @@
 
 Central control plane for multi-tenancy in the NovaCore ecosystem. It defines **who the tenants are**, **which apps they own** and **how every service reaches their data**.
 
+## Place in NovaCore
+**Serves:** `nova-console` (tenants, apps, grants, client keys, subscriptions) and every other service, which asks it how to reach a tenant's data and what the tenant may do.
+**Does not own:** users and their daily roles (account service); it sets the ceiling, the account service delegates under it.
+**Used by:** `nova-console`, all backend services through gRPC and the shared cache.
+
 > Status: initial skeleton. The structure and one sample flow per kind of operation are in place.
 
 ## What it owns
