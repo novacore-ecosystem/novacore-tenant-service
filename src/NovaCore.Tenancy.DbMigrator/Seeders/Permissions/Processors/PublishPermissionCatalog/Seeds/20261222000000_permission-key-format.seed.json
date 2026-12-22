@@ -1,0 +1,14 @@
+{
+  "added": [
+    { "key": "tenant-service:tenants:view", "group": "tenant", "providers": ["Role","User"] },
+    { "key": "tenant-service:tenants:manage", "group": "tenant", "providers": ["Role","User"] },
+    { "key": "tenant-service:apps:view", "group": "app", "providers": ["Role","User"] },
+    { "key": "tenant-service:apps:manage", "group": "app", "providers": ["Role","User"] }
+  ],
+  "removed": [
+    "tenant:view",
+    "tenant:manage",
+    "app:view",
+    "app:manage"
+  ]
+}

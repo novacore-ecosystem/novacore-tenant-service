@@ -12,7 +12,7 @@ public sealed class ListAppsEndpoint : ICarterModule
         "As a platform admin, I list the registered applications.",
         "",
         "## Notes",
-        "- Requires permission `app:view`.",
+        "- Requires permission `tenant-service:apps:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

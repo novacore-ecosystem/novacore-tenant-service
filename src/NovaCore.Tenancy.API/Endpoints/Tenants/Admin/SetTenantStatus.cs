@@ -14,7 +14,7 @@ public sealed class SetTenantStatusEndpoint : ICarterModule
         "As a platform admin, I activate, suspend or disable a tenant.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- Raises the tenant version, so cached configuration is refreshed.",
         "",

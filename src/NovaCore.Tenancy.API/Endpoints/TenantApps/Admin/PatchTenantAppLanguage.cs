@@ -12,7 +12,7 @@ public sealed class PatchTenantAppLanguageEndpoint : ICarterModule
         "As a tenant admin, I change the default language without sending the whole group.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- A property that is not sent or is null keeps its current value, at any depth.",
         "- Use the reset endpoint to drop the group and inherit again.",

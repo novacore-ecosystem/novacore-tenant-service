@@ -12,7 +12,7 @@ public sealed class ListTenantAppsEndpoint : ICarterModule
         "As a tenant admin, I list the apps a tenant holds.",
         "",
         "## Notes",
-        "- Requires permission `tenant:view`.",
+        "- Requires permission `tenant-service:tenants:view`.",
         "- Route values: `tenantId`.",
     ];
 

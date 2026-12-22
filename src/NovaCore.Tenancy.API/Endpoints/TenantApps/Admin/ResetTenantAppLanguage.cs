@@ -11,7 +11,7 @@ public sealed class ResetTenantAppLanguageEndpoint : ICarterModule
         "As a tenant admin, I drop the language rules so the level above decides again.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
     ];
 

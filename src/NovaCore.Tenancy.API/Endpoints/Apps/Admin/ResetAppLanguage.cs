@@ -11,7 +11,7 @@ public sealed class ResetAppLanguageEndpoint : ICarterModule
         "As a platform admin, I drop the language rules so the level above decides again.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- Route values: `id`.",
     ];
 

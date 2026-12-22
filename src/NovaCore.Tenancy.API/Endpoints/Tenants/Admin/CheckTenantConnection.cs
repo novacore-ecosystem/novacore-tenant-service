@@ -15,7 +15,7 @@ public sealed class CheckTenantConnectionEndpoint : ICarterModule
         "As a platform admin, I test that a tenant's database connection works before I initialize it.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- Opens a real connection (5 seconds limit). Only `PostgreSql` can be tested today; other providers answer `Failed`.",
         "- The result is stored on the connection (`Succeeded` or `Failed`, time, short reason) and cleared when the connection string changes.",

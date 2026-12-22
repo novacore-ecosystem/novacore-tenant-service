@@ -12,7 +12,7 @@ public sealed class GetAppEndpoint : ICarterModule
         "As a platform admin, I read an application with its settings, resources and clients.",
         "",
         "## Notes",
-        "- Requires permission `app:view`.",
+        "- Requires permission `tenant-service:apps:view`.",
         "- Route values: `id`.",
     ];
 

@@ -16,7 +16,7 @@ public sealed class UpdateAppEndpoint : ICarterModule
         "As a platform admin, I rename an application, change its description or switch it on or off.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- Route values: `id`.",
         "- `isActive` false blocks new grants to tenants (grant returns 409).",
     ];

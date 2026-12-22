@@ -16,7 +16,7 @@ public sealed class UpdateTenantEndpoint : ICarterModule
         "As a platform admin, I change a tenant's name, logo or favicon.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- `name` max 200, `logoUrl` and `faviconUrl` max 500.",
     ];

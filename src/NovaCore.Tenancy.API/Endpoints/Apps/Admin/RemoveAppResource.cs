@@ -12,7 +12,7 @@ public sealed class RemoveAppResourceEndpoint : ICarterModule
         "As a platform admin, I remove the configuration or dictionary an application serves to its clients.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- Route values: `id`.",
         "- `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];

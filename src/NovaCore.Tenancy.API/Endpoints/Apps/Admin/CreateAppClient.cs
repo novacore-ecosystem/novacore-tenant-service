@@ -16,7 +16,7 @@ public sealed class CreateAppClientEndpoint : ICarterModule
         "As a platform admin, I issue a public client key for an application so its frontend can bootstrap.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- Route values: `id`.",
         "- The response contains the new client id and its public key. `expiresAt` is optional (UTC).",
     ];

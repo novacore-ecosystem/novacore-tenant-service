@@ -20,7 +20,7 @@ public sealed class SetTenantAppStatusEndpoint : ICarterModule
         "As a platform admin, I change the status or expiry of a tenant app grant.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- `expiresAt` is optional (UTC).",
         "",

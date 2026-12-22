@@ -15,7 +15,7 @@ public sealed class GrantTenantAppEndpoint : ICarterModule
         "As a platform admin, I give a tenant access to an application.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `tenantId`.",
         "- Returns 409 when the app is inactive or the tenant already holds it. `expiresAt` is optional (UTC).",
     ];

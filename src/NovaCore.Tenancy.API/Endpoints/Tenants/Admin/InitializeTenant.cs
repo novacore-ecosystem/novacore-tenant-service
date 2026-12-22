@@ -11,7 +11,7 @@ public sealed class InitializeTenantEndpoint : ICarterModule
         "As a platform admin, I ask the services to prepare a tenant's databases after its connections work.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- Accepted only when the tenant has connections and every one passed its last check; otherwise 409.",
         "- Publishes one event on the shared tenant-initialize topic. Services apply it in the background and may be asked again: seeding is an upsert.",

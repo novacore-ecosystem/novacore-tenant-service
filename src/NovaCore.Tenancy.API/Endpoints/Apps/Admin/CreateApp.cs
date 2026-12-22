@@ -16,7 +16,7 @@ public sealed class CreateAppEndpoint : ICarterModule
         "As a platform admin, I register a new application that tenants can be granted.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- `code` is unique; creating a duplicate returns 409. `name` max 200, `description` max 1000.",
     ];
 

@@ -12,7 +12,7 @@ public sealed class GetTenantsOverviewEndpoint : ICarterModule
         "As a platform admin, I see tenant counts and how many apps each tenant uses.",
         "",
         "## Notes",
-        "- Requires permission `tenant:view`.",
+        "- Requires permission `tenant-service:tenants:view`.",
         "- Counts skip deleted tenants. Only active tenant-app links count as used apps.",
     ];
 

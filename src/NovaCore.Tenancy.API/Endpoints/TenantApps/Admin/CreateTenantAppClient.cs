@@ -16,7 +16,7 @@ public sealed class CreateTenantAppClientEndpoint : ICarterModule
         "As a tenant admin, I issue a public client key for an app my tenant holds.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- The response contains the new client id and its public key. `expiresAt` is optional (UTC).",
     ];

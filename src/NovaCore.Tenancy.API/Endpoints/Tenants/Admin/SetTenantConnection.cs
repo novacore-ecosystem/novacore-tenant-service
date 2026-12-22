@@ -22,7 +22,7 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
         "As a platform admin, I set the database connection a tenant uses for one service.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- `serviceCode` and the connection `name` must be valid codes, and the service must exist (404 otherwise).",
         "- `connectionString` is required (max 2000) and is stored encrypted.",
