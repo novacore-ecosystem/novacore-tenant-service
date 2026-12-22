@@ -6,5 +6,5 @@ public sealed class TenantCacheSettings
     public const string Section = "TenantCache";
 
     /// <summary>How long a configuration document stays cached</summary>
-    public TimeSpan Ttl { get; set; } = TimeSpan.FromHours(12);
+    public TimeSpan Ttl { get; set; } = TimeSpan.FromHours(4);
 }
