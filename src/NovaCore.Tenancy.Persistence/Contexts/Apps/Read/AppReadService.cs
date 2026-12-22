@@ -21,6 +21,8 @@ public sealed class AppReadService(
                 x.Code.Value,
                 x.Name,
                 x.IsActive,
+                x.IsSystem,
+                x.CreatedAt,
                 x.Revision))];
     }
 
@@ -41,6 +43,8 @@ public sealed class AppReadService(
                 app.Name,
                 app.Description,
                 app.IsActive,
+                app.IsSystem,
+                app.CreatedAt,
                 app.Revision,
                 app.Metadata.ToJson(),
                 [.. app.Resources.Select(x => x.LanguageCode?.Value)]);

@@ -6,6 +6,8 @@ public sealed record AppDetailDto(
     string Name,
     string? Description,
     bool IsActive,
+    bool IsSystem,
+    DateTime CreatedAt,
     int Revision,
     string SettingsJson,
     string?[] Languages);

@@ -13,6 +13,8 @@ public sealed class App : BootstrapOwner<AppResource>
     public string? Description { get; private set; }
     /// <summary>Whether tenants can use the app</summary>
     public bool IsActive { get; private set; }
+    /// <summary>Whether the app belongs to the platform itself; only seeding sets it</summary>
+    public bool IsSystem { get; private set; }
     /// <summary>Localized names</summary>
     public ICollection<AppTranslation> Translations { get; private set; } = [];
 
@@ -26,11 +28,13 @@ public sealed class App : BootstrapOwner<AppResource>
     /// <param name="code">App code</param>
     /// <param name="name">Display name</param>
     /// <param name="description">Description</param>
+    /// <param name="isSystem">Whether the app belongs to the platform</param>
     /// <returns>The app</returns>
     public static App Create(
         AppCode code,
         string name,
-        string? description = null)
+        string? description = null,
+        bool isSystem = false)
     {
         Guard.NotEmpty(name, "App name");
 
@@ -41,6 +45,7 @@ public sealed class App : BootstrapOwner<AppResource>
             Name = name,
             Description = description,
             IsActive = true,
+            IsSystem = isSystem,
         };
     }
 
@@ -64,6 +69,11 @@ public sealed class App : BootstrapOwner<AppResource>
         Name = name;
         Description = description;
     }
+
+    /// <summary>
+    /// Flags the app as part of the platform
+    /// </summary>
+    public void MarkSystem() => IsSystem = true;
 
     /// <summary>
     /// Makes the app available
