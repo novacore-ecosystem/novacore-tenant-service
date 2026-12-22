@@ -56,6 +56,8 @@ public sealed class TenantAppHandlersTests
             "Console",
             null,
             isActive,
+            false,
+            DateTime.UtcNow,
             0,
             "{}",
             []);
