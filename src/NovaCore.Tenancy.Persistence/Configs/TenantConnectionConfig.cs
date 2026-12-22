@@ -32,6 +32,10 @@ public sealed class TenantConnectionConfig : IEntityTypeConfiguration<TenantConn
             .IsRequired();
 
         builder
+            .Property(x => x.LastCheckError)
+            .HasMaxLength(500);
+
+        builder
             .HasOne<Tenant>()
             .WithMany()
             .HasForeignKey(x => x.TenantId)

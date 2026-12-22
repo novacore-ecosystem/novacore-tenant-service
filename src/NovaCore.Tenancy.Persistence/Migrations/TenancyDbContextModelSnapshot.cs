@@ -758,6 +758,19 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
+                    b.Property<string>("LastCheckError")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("last_check_error");
+
+                    b.Property<byte?>("LastCheckStatus")
+                        .HasColumnType("smallint")
+                        .HasColumnName("last_check_status");
+
+                    b.Property<DateTime?>("LastCheckedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_checked_at");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)

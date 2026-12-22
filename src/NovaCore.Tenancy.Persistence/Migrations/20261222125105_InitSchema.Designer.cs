@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Tenancy.Persistence.Migrations
 {
     [DbContext(typeof(TenancyDbContext))]
-    [Migration("20261215152016_InitSchema")]
+    [Migration("20261222125105_InitSchema")]
     partial class InitSchema
     {
         /// <inheritdoc />
@@ -760,6 +760,19 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
+
+                    b.Property<string>("LastCheckError")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("last_check_error");
+
+                    b.Property<byte?>("LastCheckStatus")
+                        .HasColumnType("smallint")
+                        .HasColumnName("last_check_status");
+
+                    b.Property<DateTime?>("LastCheckedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_checked_at");
 
                     b.Property<string>("Name")
                         .IsRequired()
