@@ -24,4 +24,31 @@ public sealed class TenantConnectionReadService(
                     c.Provider,
                     c.Value.Value))
             .FirstOrDefaultAsync(ct);
+
+    public async Task<TenantConnectionRow[]> ListAsync(
+        Guid tenantId,
+        CancellationToken ct = default)
+    {
+        var rows = await dbContext.TenantConnections
+            .AsNoTracking()
+            .Where(x => x.TenantId == tenantId)
+            .Join(
+                dbContext.Services,
+                c => c.ServiceId,
+                s => s.Id,
+                (c, s) => new { s.Code, c })
+            .ToListAsync(ct);
+
+        return [.. rows
+            .OrderBy(x => x.Code.Value)
+            .ThenBy(x => x.c.Name.Value)
+            .Select(x => new TenantConnectionRow(
+                x.Code.Value,
+                x.c.Name.Value,
+                x.c.Provider,
+                x.c.Value.Value,
+                x.c.LastCheckStatus,
+                x.c.LastCheckedAt,
+                x.c.LastCheckError))];
+    }
 }

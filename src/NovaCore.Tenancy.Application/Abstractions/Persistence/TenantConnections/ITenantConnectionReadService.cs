@@ -16,7 +16,25 @@ public interface ITenantConnectionReadService
         ServiceCode serviceCode,
         ConnectionName name,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Lists the connections of a tenant
+    /// </summary>
+    /// <param name="tenantId">Tenant id</param>
+    /// <returns>The connections with their encrypted values</returns>
+    Task<TenantConnectionRow[]> ListAsync(
+        Guid tenantId,
+        CancellationToken ct = default);
 }
+
+public sealed record TenantConnectionRow(
+    string ServiceCode,
+    string Name,
+    DataProvider Provider,
+    string CipherValue,
+    ConnectionCheckStatus? LastCheckStatus,
+    DateTime? LastCheckedAt,
+    string? LastCheckError);
 
 public sealed record TenantConnectionTarget(
     Guid Id,
