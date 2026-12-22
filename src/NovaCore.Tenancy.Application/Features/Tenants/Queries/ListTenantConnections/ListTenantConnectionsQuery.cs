@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Tenants.Common;
 using NovaCore.Tenancy.Domain.Common;
 
 namespace NovaCore.Tenancy.Application.Features.Tenants.Queries.ListTenantConnections;
@@ -9,6 +10,7 @@ public sealed record TenantConnectionDto(
     string Name,
     DataProvider Provider,
     string MaskedValue,
+    ConnectionPartsDto? Parts,
     ConnectionCheckStatus? LastCheckStatus,
     DateTime? LastCheckedAt,
     string? LastCheckError);

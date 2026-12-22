@@ -19,7 +19,23 @@ public sealed class SetTenantConnectionValidator : AbstractValidator<SetTenantCo
             .IsInEnum();
 
         RuleFor(x => x.ConnectionString)
-            .NotEmpty()
             .MaximumLength(2000);
+
+        RuleFor(x => x)
+            .Must(x => !string.IsNullOrWhiteSpace(x.ConnectionString) || x.Parts is not null)
+            .WithMessage("Send a connection string or its parts.");
+
+        When(x => x.Parts is not null, () =>
+        {
+            RuleFor(x => x.Parts!.Host)
+                .NotEmpty();
+
+            RuleFor(x => x.Parts!.Database)
+                .NotEmpty();
+
+            RuleFor(x => x.Parts!.Port)
+                .InclusiveBetween(1, 65535)
+                .When(x => x.Parts!.Port is not null);
+        });
     }
 }

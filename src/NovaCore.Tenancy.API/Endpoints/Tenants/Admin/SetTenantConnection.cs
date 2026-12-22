@@ -1,4 +1,5 @@
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.SetTenantConnection;
+using NovaCore.Tenancy.Application.Features.Tenants.Common;
 using NovaCore.Tenancy.Domain.Common;
 using NovaCore.Tenancy.Domain.Clients.Enums;
 using NovaCore.Tenancy.Domain.TenantApps.Enums;
@@ -11,7 +12,8 @@ public record SetTenantConnectionRequest(
     string ServiceCode,
     string Name,
     DataProvider Provider,
-    string ConnectionString);
+    string? ConnectionString = null,
+    ConnectionPartsInput? Parts = null);
 
 public sealed class SetTenantConnectionEndpoint : ICarterModule
 {
@@ -25,7 +27,8 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
         "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- `serviceCode` and the connection `name` must be valid codes, and the service must exist (404 otherwise).",
-        "- `connectionString` is required (max 2000) and is stored encrypted.",
+        "- Send either `connectionString` (max 2000) or `parts` (`host`, `port`, `database`, `username`, `password`, `options`). Parts are joined on the server; a missing `password` keeps the stored one.",
+        "- The value is stored encrypted and listed back as masked parts.",
         "",
         "## Values",
         "- `provider`: `PostgreSql` | `MongoDb` | `Redis` | `SqlServer` | `Oracle` | `Other`",
@@ -44,7 +47,8 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
                 request.ServiceCode,
                 request.Name,
                 request.Provider,
-                request.ConnectionString);
+                request.ConnectionString,
+                request.Parts);
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
