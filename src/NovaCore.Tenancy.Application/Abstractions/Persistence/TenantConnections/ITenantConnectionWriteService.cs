@@ -23,4 +23,18 @@ public interface ITenantConnectionWriteService
         DataProvider provider,
         EncryptedValue value,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages the outcome of a connection test
+    /// </summary>
+    /// <param name="connectionId">Connection id</param>
+    /// <param name="status">Outcome</param>
+    /// <param name="checkedAt">When the test ran</param>
+    /// <param name="error">Short reason when it failed</param>
+    Task RecordCheckAsync(
+        Guid connectionId,
+        ConnectionCheckStatus status,
+        DateTime checkedAt,
+        string? error,
+        CancellationToken ct = default);
 }
