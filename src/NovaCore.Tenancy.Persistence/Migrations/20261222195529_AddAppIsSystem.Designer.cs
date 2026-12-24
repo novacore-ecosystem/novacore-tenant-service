@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Tenancy.Persistence.Migrations
 {
     [DbContext(typeof(TenancyDbContext))]
-    [Migration("20261215152016_InitSchema")]
-    partial class InitSchema
+    [Migration("20261222195529_AddAppIsSystem")]
+    partial class AddAppIsSystem
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -51,6 +51,12 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
+
+                    b.Property<bool>("IsSystem")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_system");
 
                     b.Property<string>("Metadata")
                         .IsRequired()
@@ -760,6 +766,19 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
+
+                    b.Property<string>("LastCheckError")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("last_check_error");
+
+                    b.Property<byte?>("LastCheckStatus")
+                        .HasColumnType("smallint")
+                        .HasColumnName("last_check_status");
+
+                    b.Property<DateTime?>("LastCheckedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_checked_at");
 
                     b.Property<string>("Name")
                         .IsRequired()

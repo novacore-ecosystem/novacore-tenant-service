@@ -11,9 +11,9 @@ public static class TenancyPermissions
     public static class Tenant
     {
         /// <summary>Read tenants</summary>
-        public const string View = "tenant:view";
+        public const string View = "tenant-service:tenants:view";
         /// <summary>Change tenants</summary>
-        public const string Manage = "tenant:manage";
+        public const string Manage = "tenant-service:tenants:manage";
     }
 
     /// <summary>
@@ -22,8 +22,8 @@ public static class TenancyPermissions
     public static class App
     {
         /// <summary>Read apps and their clients</summary>
-        public const string View = "app:view";
+        public const string View = "tenant-service:apps:view";
         /// <summary>Change apps, their settings, content and clients</summary>
-        public const string Manage = "app:manage";
+        public const string Manage = "tenant-service:apps:manage";
     }
 }

@@ -11,7 +11,7 @@ public sealed class RevokeAppClientEndpoint : ICarterModule
         "As a platform admin, I revoke a client key so it can no longer bootstrap.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- Route values: `id`.",
         "- A revoked key stays revoked; issue a new client for a replacement.",
     ];

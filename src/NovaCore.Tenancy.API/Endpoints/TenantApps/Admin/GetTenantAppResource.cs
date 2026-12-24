@@ -12,7 +12,7 @@ public sealed class GetTenantAppResourceEndpoint : ICarterModule
         "As an admin, I read the configuration and dictionary stored for one language.",
         "",
         "## Notes",
-        "- Requires permission `tenant:view`.",
+        "- Requires permission `tenant-service:tenants:view`.",
         "- Route values: `id`. The language comes from the `Accept-Language` header; a missing or unsupported value gives the default language. `language` in the response is the one used. `base*` fields hold the content shared by every language.",
         "- Returns only what is stored at this level, not the merged result.",
     ];

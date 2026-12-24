@@ -17,7 +17,7 @@ public sealed class CreateTenantEndpoint : ICarterModule
         "As a platform admin, I create a tenant.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- `code` must be a valid tenant code and unique (409 when taken). `name` max 200, `logoUrl` and `faviconUrl` max 500.",
     ];
 

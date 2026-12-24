@@ -16,7 +16,7 @@ public sealed class SetAppResourceEndpoint : ICarterModule
         "As a platform admin, I publish the configuration JSON and dictionary JSON an application serves to its clients.",
         "",
         "## Notes",
-        "- Requires permission `app:manage`.",
+        "- Requires permission `tenant-service:apps:manage`.",
         "- Route values: `id`.",
         "- Both values are JSON text. `language` (max 10) selects the dictionary language.",
     ];

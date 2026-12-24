@@ -1,3 +1,4 @@
+using NovaCore.Tenancy.Application.Features.Tenants.Common;
 using NovaCore.Tenancy.Domain.Common;
 using NovaCore.Tenancy.Domain.Clients.Enums;
 using NovaCore.Tenancy.Domain.TenantApps.Enums;
@@ -11,4 +12,5 @@ public sealed record SetTenantConnectionCommand(
     string ServiceCode,
     string Name,
     DataProvider Provider,
-    string ConnectionString) : ICommand;
+    string? ConnectionString,
+    ConnectionPartsInput? Parts = null) : ICommand;

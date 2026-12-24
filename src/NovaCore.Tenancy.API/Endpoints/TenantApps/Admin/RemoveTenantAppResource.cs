@@ -12,7 +12,7 @@ public sealed class RemoveTenantAppResourceEndpoint : ICarterModule
         "As a tenant admin, I remove the tenant specific configuration or dictionary of an app.",
         "",
         "## Notes",
-        "- Requires permission `tenant:manage`.",
+        "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id`.",
         "- `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];

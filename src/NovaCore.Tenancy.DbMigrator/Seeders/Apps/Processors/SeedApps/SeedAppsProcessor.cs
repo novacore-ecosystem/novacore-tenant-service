@@ -56,12 +56,21 @@ public sealed class SeedAppsProcessor(
         var existing = await dbContext.Apps.FirstOrDefaultAsync(
             x => x.Code == code,
             ct);
-        if (existing is not null) return existing;
+        if (existing is not null)
+        {
+            if (existing.IsSystem) return existing;
+
+            existing.MarkSystem();
+            await dbContext.SaveChangesAsync(ct);
+
+            return existing;
+        }
 
         var app = App.Create(
             code,
             seed.Name,
-            seed.Description);
+            seed.Description,
+            isSystem: true);
         dbContext.Apps.Add(app);
         await dbContext.SaveChangesAsync(ct);
         logger.LogInformation("Seeded app {Code}", code.Value);

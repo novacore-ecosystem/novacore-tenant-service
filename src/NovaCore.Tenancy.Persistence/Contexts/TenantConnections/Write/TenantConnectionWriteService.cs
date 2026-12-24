@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
 using NovaCore.Tenancy.Domain.Common;
 using NovaCore.Tenancy.Domain.Clients.Enums;
@@ -37,5 +38,20 @@ public sealed class TenantConnectionWriteService(
                 provider,
                 value),
             ct);
+    }
+
+    public async Task RecordCheckAsync(
+        Guid connectionId,
+        ConnectionCheckStatus status,
+        DateTime checkedAt,
+        string? error,
+        CancellationToken ct = default)
+    {
+        var connection = await repository.GetAsync(
+            x => x.Id == connectionId,
+            ct)
+            ?? throw new NotFoundException("Connection", connectionId);
+
+        connection.RecordCheck(status, checkedAt, error);
     }
 }

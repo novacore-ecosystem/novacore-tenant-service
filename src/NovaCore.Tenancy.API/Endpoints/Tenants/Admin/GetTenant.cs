@@ -12,7 +12,7 @@ public sealed class GetTenantEndpoint : ICarterModule
         "As a platform admin, I read one tenant.",
         "",
         "## Notes",
-        "- Requires permission `tenant:view`.",
+        "- Requires permission `tenant-service:tenants:view`.",
         "- Route values: `id`.",
     ];
 

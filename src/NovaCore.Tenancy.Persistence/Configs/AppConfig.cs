@@ -30,6 +30,10 @@ public sealed class AppConfig : IEntityTypeConfiguration<App>
             .HasMaxLength(1000);
 
         builder
+            .Property(x => x.IsSystem)
+            .HasDefaultValue(false);
+
+        builder
             .Property(x => x.IsActive)
             .IsRequired();
 

@@ -154,6 +154,8 @@ public sealed class AppHandlersTests
                     "Console",
                     null,
                     true,
+                    false,
+                    DateTime.UtcNow,
                     0,
                     "{}",
                     []));

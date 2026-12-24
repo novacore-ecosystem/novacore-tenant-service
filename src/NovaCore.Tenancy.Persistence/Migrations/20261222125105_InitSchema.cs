@@ -233,6 +233,9 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                     name = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
                     provider = table.Column<byte>(type: "smallint", nullable: false),
                     value = table.Column<string>(type: "text", nullable: false),
+                    last_check_status = table.Column<byte>(type: "smallint", nullable: true),
+                    last_checked_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    last_check_error = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
                     updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()")

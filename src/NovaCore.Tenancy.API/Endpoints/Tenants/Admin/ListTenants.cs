@@ -12,7 +12,7 @@ public sealed class ListTenantsEndpoint : ICarterModule
         "As a platform admin, I search and page through tenants.",
         "",
         "## Notes",
-        "- Requires permission `tenant:view`.",
+        "- Requires permission `tenant-service:tenants:view`.",
         "- `search` max 200. `pageNumber` starts at 1; `pageSize` is limited by the service.",
     ];
 

@@ -5,6 +5,8 @@ using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 using NovaCore.BuildingBlock.Application.Extensions;
 using NovaCore.BuildingBlock.Persistence.Audit;
 using NovaCore.BuildingBlock.Persistence.Ef.PostgreSql;
+using NovaCore.Tenancy.Application.Abstractions.Connectivity;
+using NovaCore.Tenancy.Persistence.Connectivity;
 using NovaCore.Tenancy.Persistence.Engine.UnitOfWork;
 
 using Npgsql;
@@ -79,9 +81,11 @@ public static class DependencyInjection
     /// <returns>The same collection</returns>
     private static IServiceCollection AddPersistenceServices(
         this IServiceCollection services)
-        => services.AddScopedByInterface(
-            typeof(IPersistenceService),
-            typeof(TenancyDbContext));
+        => services
+            .AddScopedByInterface(
+                typeof(IPersistenceService),
+                typeof(TenancyDbContext))
+            .AddScoped<IConnectionTester, ConnectionTester>();
 
     /// <summary>
     /// Registers the unit of work

@@ -19,6 +19,13 @@ public sealed class TenantConnection : AggregateRoot<Guid>, IAuditable
     [AuditIgnore]
     public EncryptedValue Value { get; private set; } = null!;
 
+    /// <summary>Outcome of the last connection test, null when never tested</summary>
+    public ConnectionCheckStatus? LastCheckStatus { get; private set; }
+    /// <summary>When the connection was last tested</summary>
+    public DateTime? LastCheckedAt { get; private set; }
+    /// <summary>Short reason of the last failed test</summary>
+    public string? LastCheckError { get; private set; }
+
     private TenantConnection()
     {
     }
@@ -70,6 +77,33 @@ public sealed class TenantConnection : AggregateRoot<Guid>, IAuditable
     {
         Provider = provider;
         Value = value;
+        LastCheckStatus = null;
+        LastCheckedAt = null;
+        LastCheckError = null;
+    }
+
+    #endregion
+
+    // ============================================================================
+    // Check
+    // Result of testing the target; a repoint clears it.
+    // ============================================================================
+    #region Check
+
+    /// <summary>
+    /// Records the outcome of a connection test
+    /// </summary>
+    /// <param name="status">Outcome</param>
+    /// <param name="checkedAt">When the test ran</param>
+    /// <param name="error">Short reason when it failed</param>
+    public void RecordCheck(
+        ConnectionCheckStatus status,
+        DateTime checkedAt,
+        string? error)
+    {
+        LastCheckStatus = status;
+        LastCheckedAt = checkedAt;
+        LastCheckError = status == ConnectionCheckStatus.Failed ? error : null;
     }
 
     #endregion

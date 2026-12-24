@@ -5,4 +5,6 @@ public sealed record AppListItemDto(
     string Code,
     string Name,
     bool IsActive,
+    bool IsSystem,
+    DateTime CreatedAt,
     int Revision);
