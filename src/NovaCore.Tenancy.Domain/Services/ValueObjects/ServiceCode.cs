@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace NovaCore.Tenancy.Domain.Services.ValueObjects;
 
 /// <summary>
-/// Stable snake_case identifier of a back-end service
+/// Stable lowercase identifier of a back-end service, e.g. chat-service
 /// </summary>
 public sealed partial class ServiceCode : StringValueObject
 {
@@ -58,11 +58,11 @@ public sealed partial class ServiceCode : StringValueObject
             return ExceptionFactory.ValueTooLarge($"Service code cannot exceed {MaxLength} characters.");
 
         if (!Format().IsMatch(normalized))
-            return ExceptionFactory.InvalidFormat("Service code must be lowercase snake_case, e.g. \"order\".");
+            return ExceptionFactory.InvalidFormat("Service code must be lowercase letters and digits separated by - or _, e.g. \"chat-service\".");
 
         return null;
     }
 
-    [GeneratedRegex("^[a-z][a-z0-9]*(_[a-z0-9]+)*$")]
+    [GeneratedRegex("^[a-z][a-z0-9]*([_-][a-z0-9]+)*$")]
     private static partial Regex Format();
 }

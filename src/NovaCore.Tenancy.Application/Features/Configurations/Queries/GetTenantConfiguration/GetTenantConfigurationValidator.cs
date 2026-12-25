@@ -6,7 +6,7 @@ public sealed class GetTenantConfigurationValidator : AbstractValidator<GetTenan
     {
         RuleFor(x => x.ServiceCode)
             .Must(ServiceCode.IsValid)
-            .WithMessage("Service code must be lowercase snake_case.");
+            .WithMessage("Service code must be lowercase letters and digits separated by - or _.");
 
         RuleFor(x => x.TenantCode)
             .Must(TenantCode.IsValid)

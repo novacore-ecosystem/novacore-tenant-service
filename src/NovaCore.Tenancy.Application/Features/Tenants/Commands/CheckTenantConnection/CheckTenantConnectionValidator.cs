@@ -9,7 +9,7 @@ public sealed class CheckTenantConnectionValidator : AbstractValidator<CheckTena
 
         RuleFor(x => x.ServiceCode)
             .Must(ServiceCode.IsValid)
-            .WithMessage("Service code must be lowercase snake_case.");
+            .WithMessage("Service code must be lowercase letters and digits separated by - or _.");
 
         RuleFor(x => x.Name)
             .Must(ConnectionName.IsValid)
