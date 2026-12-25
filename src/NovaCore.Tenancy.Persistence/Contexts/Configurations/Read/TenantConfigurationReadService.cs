@@ -75,7 +75,9 @@ public sealed class TenantConfigurationReadService(TenancyDbContext dbContext)
 
         var connections = (await dbContext.TenantConnections
                 .AsNoTracking()
-                .Where(x => tenantIds.Contains(x.TenantId) && x.ServiceId == service.Id)
+                .Where(x => tenantIds.Contains(x.TenantId)
+                    && x.ServiceId == service.Id
+                    && x.LastCheckStatus == ConnectionCheckStatus.Succeeded)
                 .ToListAsync(ct))
             .ToLookup(x => x.TenantId);
 

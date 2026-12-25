@@ -8,7 +8,7 @@ namespace NovaCore.Tenancy.Application.Features.Configurations.Common;
 /// Merges stored configuration of a tenant into the document a service reads
 /// </summary>
 /// <remarks>
-/// A tenant connection wins over the service template of the same name; a service setting wins over a global one.
+/// A checked tenant connection wins over the service template of its provider; a service setting wins over a global one.
 /// </remarks>
 public sealed class TenantConfigurationBuilder(
     ITenantSecretProtector secretProtector)
@@ -35,7 +35,7 @@ public sealed class TenantConfigurationBuilder(
             BuildSettings(source.Settings));
 
     /// <summary>
-    /// Resolves one connection per name
+    /// Resolves one connection per provider
     /// </summary>
     /// <param name="serviceCode">Service code</param>
     /// <param name="source">Stored configuration</param>
@@ -44,12 +44,23 @@ public sealed class TenantConfigurationBuilder(
         string serviceCode,
         TenantConfigurationSourceDto source)
     {
-        var overridden = source.Overrides
-            .Select(x => x.Name)
-            .ToHashSet(StringComparer.Ordinal);
+        // The name only labels a connection; a tenant connection replaces the template of its provider
+        var overrides = source.Overrides
+            .GroupBy(x => x.Provider)
+            .Select(group => group
+                .OrderBy(x => x.Name, StringComparer.Ordinal)
+                .First())
+            .ToArray();
+        var overridden = overrides
+            .Select(x => x.Provider)
+            .ToHashSet();
 
         var fromTemplates = source.Templates
-            .Where(x => !overridden.Contains(x.Name))
+            .Where(x => !overridden.Contains(x.Provider))
+            .GroupBy(x => x.Provider)
+            .Select(group => group
+                .OrderBy(x => x.Name, StringComparer.Ordinal)
+                .First())
             .Select(x => ToDocument(
                 x,
                 secretProtector
@@ -63,7 +74,7 @@ public sealed class TenantConfigurationBuilder(
                         serviceCode,
                         StringComparison.Ordinal)));
 
-        var fromOverrides = source.Overrides
+        var fromOverrides = overrides
             .Select(x => ToDocument(
                 x,
                 secretProtector.Unprotect(x.CipherText)));
