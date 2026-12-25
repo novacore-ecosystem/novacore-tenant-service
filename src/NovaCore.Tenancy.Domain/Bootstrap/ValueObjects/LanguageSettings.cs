@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 /// <summary>
@@ -6,5 +8,6 @@ namespace NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 public sealed class LanguageSettings
 {
     /// <summary>Language used when a read request names none that is supported</summary>
+    [JsonPropertyName("defaultLanguage")]
     public string? DefaultLanguage { get; set; }
 }

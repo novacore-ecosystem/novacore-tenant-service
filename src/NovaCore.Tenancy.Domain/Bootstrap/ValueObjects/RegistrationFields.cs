@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 
 /// <summary>
@@ -6,7 +8,9 @@ namespace NovaCore.Tenancy.Domain.Bootstrap.ValueObjects;
 public sealed class RegistrationFields
 {
     /// <summary>Name shown in the interface</summary>
+    [JsonPropertyName("displayName")]
     public FieldRule? DisplayName { get; set; }
     /// <summary>Phone number</summary>
+    [JsonPropertyName("phone")]
     public FieldRule? Phone { get; set; }
 }
