@@ -4,6 +4,7 @@ using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Tenancy.Application.Abstractions.Connectivity;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
 using NovaCore.Tenancy.Application.Features.Tenants.Commands.CheckTenantConnection;
+using NovaCore.Tenancy.Application.Features.Tenants.Common;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.Tenants;
 
@@ -81,5 +82,42 @@ public sealed class CheckTenantConnectionHandlerTests
 
         result.Status.ShouldBe(ConnectionCheckStatus.Failed);
         result.Error.ShouldBe("refused");
+    }
+
+    [Fact]
+    public async Task Handle_Draft_TestsTheFormWithoutSavingOrNotFound()
+    {
+        var draft = new ConnectionPartsInput("db", 5432, "app", "user", "secret", null);
+        _tester
+            .TestAsync(DataProvider.PostgreSql, Arg.Any<string>(), Arg.Any<CancellationToken>())
+            .Returns(new ConnectionTestResult(true, null));
+
+        var result = await _handler.Handle(_command with { Parts = draft });
+
+        result.Status.ShouldBe(ConnectionCheckStatus.Succeeded);
+        await _writeService.DidNotReceiveWithAnyArgs().RecordCheckAsync(
+            default,
+            default,
+            default,
+            default,
+            default);
+    }
+
+    [Fact]
+    public async Task Handle_DraftWithoutPassword_KeepsTheStoredPassword()
+    {
+        GivenConnection();
+        _protector.Unprotect("cipher").Returns("Host=db;Password=stored");
+        _tester
+            .TestAsync(DataProvider.PostgreSql, Arg.Any<string>(), Arg.Any<CancellationToken>())
+            .Returns(new ConnectionTestResult(true, null));
+        var draft = new ConnectionPartsInput("other", null, "app", "user", null, null);
+
+        await _handler.Handle(_command with { Parts = draft });
+
+        await _tester.Received(1).TestAsync(
+            DataProvider.PostgreSql,
+            Arg.Is<string>(x => x != null && x.Contains("Password=stored") && x.Contains("other")),
+            Arg.Any<CancellationToken>());
     }
 }
