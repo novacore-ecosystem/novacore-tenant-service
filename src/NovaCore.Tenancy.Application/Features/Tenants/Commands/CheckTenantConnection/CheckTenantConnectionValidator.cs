@@ -14,5 +14,18 @@ public sealed class CheckTenantConnectionValidator : AbstractValidator<CheckTena
         RuleFor(x => x.Name)
             .Must(ConnectionName.IsValid)
             .WithMessage("Connection name is not valid.");
+
+        When(x => x.Parts is not null, () =>
+        {
+            RuleFor(x => x.Parts!.Host)
+                .NotEmpty();
+
+            RuleFor(x => x.Parts!.Database)
+                .NotEmpty();
+
+            RuleFor(x => x.Parts!.Port)
+                .InclusiveBetween(1, 65535)
+                .When(x => x.Parts!.Port is not null);
+        });
     }
 }

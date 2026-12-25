@@ -1,6 +1,7 @@
 using NovaCore.BuildingBlock.Application.Abstractions.Security;
 using NovaCore.Tenancy.Application.Abstractions.Connectivity;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantConnections;
+using NovaCore.Tenancy.Application.Features.Tenants.Common;
 using NovaCore.Tenancy.Domain.Common;
 
 namespace NovaCore.Tenancy.Application.Features.Tenants.Commands.CheckTenantConnection;
@@ -22,8 +23,13 @@ public sealed class CheckTenantConnectionHandler(
             request.TenantId,
             serviceCode,
             ConnectionName.Create(request.Name),
-            ct)
-            ?? throw new NotFoundException("Connection", request.Name);
+            ct);
+
+        if (request.Parts is not null)
+            return await TestDraftAsync(request.Parts, target, ct);
+
+        if (target is null)
+            throw new NotFoundException("Connection", request.Name);
 
         // Test
         var plain = secretProtector.Unprotect(target.CipherValue);
@@ -48,5 +54,29 @@ public sealed class CheckTenantConnectionHandler(
             ct: ct);
 
         return new ConnectionCheckResultDto(status, checkedAt, outcome.Error);
+    }
+
+    private async Task<ConnectionCheckResultDto> TestDraftAsync(
+        ConnectionPartsInput parts,
+        TenantConnectionTarget? target,
+        CancellationToken ct)
+    {
+        // A missing password falls back to the stored one; nothing is saved
+        var stored = target is null
+            ? null
+            : secretProtector.Unprotect(target.CipherValue);
+        var plain = ConnectionParts.Build(parts, stored);
+        var outcome = await connectionTester.TestAsync(
+            DataProvider.PostgreSql,
+            plain,
+            ct);
+        var status = outcome.Succeeded
+            ? ConnectionCheckStatus.Succeeded
+            : ConnectionCheckStatus.Failed;
+
+        return new ConnectionCheckResultDto(
+            status,
+            timeProvider.GetUtcNow().UtcDateTime,
+            outcome.Error);
     }
 }
