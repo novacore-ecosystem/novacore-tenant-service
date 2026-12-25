@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.Web.DeadLetters;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.ExceptionHandling;
 using NovaCore.BuildingBlock.Web.Middleware;
@@ -36,6 +37,7 @@ public static class ApplicationPipeline
     private static void MapEndpoints(this WebApplication app)
     {
         app.MapCarter();
+        app.MapDeadLetterEndpoints();
         app.MapGrpcService<TenantCatalogGrpcService>();
         app.MapHealthChecks("/health");
     }

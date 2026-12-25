@@ -26,4 +26,15 @@ public static class TenancyPermissions
         /// <summary>Change apps, their settings, content and clients</summary>
         public const string Manage = "tenant-service:apps:manage";
     }
+
+    /// <summary>
+    /// Events that kept failing
+    /// </summary>
+    public static class DeadLetter
+    {
+        /// <summary>Read events that kept failing</summary>
+        public const string View = "tenant-service:dead-letters:view";
+        /// <summary>Run failed events again</summary>
+        public const string Manage = "tenant-service:dead-letters:manage";
+    }
 }

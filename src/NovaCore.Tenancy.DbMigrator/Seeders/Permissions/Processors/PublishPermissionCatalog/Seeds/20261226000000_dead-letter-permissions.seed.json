@@ -1,0 +1,7 @@
+{
+  "added": [
+    { "key": "tenant-service:dead-letters:view", "group": "tenant-dead-letter", "providers": ["Role","User"] },
+    { "key": "tenant-service:dead-letters:manage", "group": "tenant-dead-letter", "providers": ["Role","User"] }
+  ],
+  "removed": []
+}
