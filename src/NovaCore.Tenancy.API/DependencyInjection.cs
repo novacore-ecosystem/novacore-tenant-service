@@ -29,6 +29,9 @@ public static class DependencyInjection
     /// <summary>Rate limit policy of sign-in attempts</summary>
     internal const string LoginRateLimit = "login";
 
+    /// <summary>Rate limit policy of the public tenant lookup</summary>
+    internal const string PublicLookupRateLimit = "public-lookup";
+
     /// <summary>CORS policy of browser callers</summary>
     internal const string CorsPolicy = "browser";
 
@@ -177,6 +180,15 @@ public static class DependencyInjection
                     _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 10,
+                        Window = TimeSpan.FromMinutes(1),
+                    }));
+            options.AddPolicy(
+                PublicLookupRateLimit,
+                context => RateLimitPartition.GetFixedWindowLimiter(
+                    context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 30,
                         Window = TimeSpan.FromMinutes(1),
                     }));
         });
