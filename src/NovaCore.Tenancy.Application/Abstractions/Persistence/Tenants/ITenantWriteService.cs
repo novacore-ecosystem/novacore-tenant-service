@@ -40,6 +40,30 @@ public interface ITenantWriteService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Stages a permission scope change
+    /// </summary>
+    /// <param name="id">Tenant id</param>
+    /// <param name="grant">Keys to add</param>
+    /// <param name="revoke">Keys to remove</param>
+    /// <returns>The changed tenant</returns>
+    Task<Tenant> ChangePermissionScopeAsync(
+        Guid id,
+        IEnumerable<string> grant,
+        IEnumerable<string> revoke,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a switch of the permission boundary
+    /// </summary>
+    /// <param name="id">Tenant id</param>
+    /// <param name="enabled">Is enabled</param>
+    /// <returns>The changed tenant</returns>
+    Task<Tenant> SetPermissionBoundaryAsync(
+        Guid id,
+        bool enabled,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Stages a configuration version bump
     /// </summary>
     /// <param name="id">Tenant id</param>
