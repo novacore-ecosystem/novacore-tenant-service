@@ -929,6 +929,15 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("name");
 
+                    b.Property<bool>("PermissionBoundaryEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("permission_boundary_enabled");
+
+                    b.PrimitiveCollection<string[]>("PermissionKeys")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("permission_keys");
+
                     b.Property<byte>("Status")
                         .HasColumnType("smallint")
                         .HasColumnName("status");
