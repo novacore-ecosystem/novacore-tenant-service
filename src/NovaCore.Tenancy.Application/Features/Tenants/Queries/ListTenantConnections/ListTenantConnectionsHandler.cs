@@ -33,6 +33,7 @@ public sealed class ListTenantConnectionsHandler(
             x.Provider,
             SecretMask.Mask(plain),
             ConnectionParts.Read(plain),
+            x.Note,
             x.LastCheckStatus,
             x.LastCheckedAt,
             x.LastCheckError);

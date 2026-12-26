@@ -11,6 +11,7 @@ public sealed record TenantConnectionDto(
     DataProvider Provider,
     string MaskedValue,
     ConnectionPartsDto? Parts,
+    string? Note,
     ConnectionCheckStatus? LastCheckStatus,
     DateTime? LastCheckedAt,
     string? LastCheckError);

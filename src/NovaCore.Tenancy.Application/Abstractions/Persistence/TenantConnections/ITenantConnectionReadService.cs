@@ -32,6 +32,7 @@ public sealed record TenantConnectionRow(
     string Name,
     DataProvider Provider,
     string CipherValue,
+    string? Note,
     ConnectionCheckStatus? LastCheckStatus,
     DateTime? LastCheckedAt,
     string? LastCheckError);

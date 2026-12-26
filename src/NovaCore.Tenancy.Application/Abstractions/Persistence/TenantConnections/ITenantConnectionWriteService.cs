@@ -25,6 +25,20 @@ public interface ITenantConnectionWriteService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Stages a new note for a connection
+    /// </summary>
+    /// <param name="tenantId">Tenant id</param>
+    /// <param name="serviceId">Service id</param>
+    /// <param name="name">Connection name</param>
+    /// <param name="note">Note text, blank clears it</param>
+    Task SetNoteAsync(
+        Guid tenantId,
+        Guid serviceId,
+        ConnectionName name,
+        string? note,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Stages the outcome of a connection test
     /// </summary>
     /// <param name="connectionId">Connection id</param>

@@ -7,6 +7,9 @@ namespace NovaCore.Tenancy.Domain.TenantConnections;
 /// </summary>
 public sealed class TenantConnection : AggregateRoot<Guid>, IAuditable
 {
+    /// <summary>Longest note allowed</summary>
+    public const int MaxNoteLength = 500;
+
     /// <summary>Owning tenant</summary>
     public Guid TenantId { get; private set; }
     /// <summary>Consuming service</summary>
@@ -18,6 +21,9 @@ public sealed class TenantConnection : AggregateRoot<Guid>, IAuditable
     /// <summary>Encrypted connection string</summary>
     [AuditIgnore]
     public EncryptedValue Value { get; private set; } = null!;
+
+    /// <summary>Free text the operator keeps about the connection</summary>
+    public string? Note { get; private set; }
 
     /// <summary>Outcome of the last connection test, null when never tested</summary>
     public ConnectionCheckStatus? LastCheckStatus { get; private set; }
@@ -80,6 +86,17 @@ public sealed class TenantConnection : AggregateRoot<Guid>, IAuditable
         LastCheckStatus = null;
         LastCheckedAt = null;
         LastCheckError = null;
+    }
+
+    /// <summary>
+    /// Sets the note; blank text clears it
+    /// </summary>
+    /// <param name="note">Note text</param>
+    public void ChangeNote(string? note)
+    {
+        var trimmed = Guard.MaxLength(note?.Trim() ?? string.Empty, MaxNoteLength, "Note");
+
+        Note = trimmed.Length == 0 ? null : trimmed;
     }
 
     #endregion

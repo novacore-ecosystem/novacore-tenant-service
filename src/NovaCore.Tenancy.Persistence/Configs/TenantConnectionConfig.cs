@@ -32,6 +32,10 @@ public sealed class TenantConnectionConfig : IEntityTypeConfiguration<TenantConn
             .IsRequired();
 
         builder
+            .Property(x => x.Note)
+            .HasMaxLength(TenantConnection.MaxNoteLength);
+
+        builder
             .Property(x => x.LastCheckError)
             .HasMaxLength(500);
 

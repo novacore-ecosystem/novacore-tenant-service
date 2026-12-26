@@ -47,6 +47,7 @@ public sealed class TenantConnectionReadService(
                 x.c.Name.Value,
                 x.c.Provider,
                 x.c.Value.Value,
+                x.c.Note,
                 x.c.LastCheckStatus,
                 x.c.LastCheckedAt,
                 x.c.LastCheckError))];

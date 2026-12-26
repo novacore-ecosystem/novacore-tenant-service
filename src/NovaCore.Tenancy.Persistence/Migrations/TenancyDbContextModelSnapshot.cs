@@ -412,6 +412,11 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("name");
 
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("note");
+
                     b.Property<byte>("Provider")
                         .HasColumnType("smallint")
                         .HasColumnName("provider");

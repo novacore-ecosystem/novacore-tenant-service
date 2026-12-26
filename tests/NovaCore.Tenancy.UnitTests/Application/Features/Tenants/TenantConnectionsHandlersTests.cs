@@ -47,6 +47,7 @@ public sealed class TenantConnectionsHandlersTests
                 "default",
                 DataProvider.PostgreSql,
                 "cipher",
+                null,
                 status,
                 null,
                 null))

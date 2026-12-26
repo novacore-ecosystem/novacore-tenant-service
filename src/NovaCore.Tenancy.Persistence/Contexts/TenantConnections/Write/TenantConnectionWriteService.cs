@@ -40,6 +40,21 @@ public sealed class TenantConnectionWriteService(
             ct);
     }
 
+    public async Task SetNoteAsync(
+        Guid tenantId,
+        Guid serviceId,
+        ConnectionName name,
+        string? note,
+        CancellationToken ct = default)
+    {
+        var connection = await repository.GetAsync(
+            x => x.TenantId == tenantId && x.ServiceId == serviceId && x.Name == name,
+            ct)
+            ?? throw new NotFoundException("Connection", name.Value);
+
+        connection.ChangeNote(note);
+    }
+
     public async Task RecordCheckAsync(
         Guid connectionId,
         ConnectionCheckStatus status,
