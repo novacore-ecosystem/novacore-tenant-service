@@ -5,6 +5,9 @@ namespace NovaCore.Tenancy.Domain.TenantApps;
 /// </summary>
 public sealed class TenantApp : BootstrapOwner<TenantAppResource>
 {
+    /// <summary>Longest note allowed</summary>
+    public const int MaxNoteLength = 500;
+
     /// <summary>Owning tenant</summary>
     public Guid TenantId { get; private set; }
     /// <summary>Granted app</summary>
@@ -19,6 +22,8 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
     public string[] PermissionKeys { get; private set; } = [];
     /// <summary>Counter raised whenever the permission scope changes</summary>
     public int PermissionVersion { get; private set; }
+    /// <summary>Free text the operator keeps about the grant</summary>
+    public string? Note { get; private set; }
 
     private TenantApp()
     {
@@ -48,6 +53,25 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
             ExpiresAt = expiresAt,
         };
     }
+
+    // ============================================================================
+    // Note
+    // Operator text about the grant; not served configuration, so the revision stays.
+    // ============================================================================
+    #region Note
+
+    /// <summary>
+    /// Sets the note; blank text clears it
+    /// </summary>
+    /// <param name="note">Note text</param>
+    public void ChangeNote(string? note)
+    {
+        var trimmed = Guard.MaxLength(note?.Trim() ?? string.Empty, MaxNoteLength, "Note");
+
+        Note = trimmed.Length == 0 ? null : trimmed;
+    }
+
+    #endregion
 
     // ============================================================================
     // Access

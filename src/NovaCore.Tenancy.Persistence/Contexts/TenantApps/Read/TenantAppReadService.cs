@@ -28,7 +28,8 @@ public sealed class TenantAppReadService(
                 x.app.Name,
                 x.tenantApp.Status,
                 x.tenantApp.ExpiresAt,
-                x.tenantApp.Revision))];
+                x.tenantApp.Revision,
+                x.tenantApp.Note))];
     }
 
     public async Task<TenantAppClientListItemDto[]> ListClientsAsync(
@@ -73,7 +74,8 @@ public sealed class TenantAppReadService(
             tenantApp.ExpiresAt,
             tenantApp.Revision,
             tenantApp.Metadata.ToJson(),
-            [.. tenantApp.Resources.Select(x => x.LanguageCode?.Value)]);
+            [.. tenantApp.Resources.Select(x => x.LanguageCode?.Value)],
+            tenantApp.Note);
     }
 
     public async Task<string?> GetDefaultLanguageAsync(

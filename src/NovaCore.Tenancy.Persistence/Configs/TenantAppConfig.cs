@@ -24,6 +24,10 @@ public sealed class TenantAppConfig : IEntityTypeConfiguration<TenantApp>
             .Property(x => x.PermissionKeys)
             .IsRequired();
 
+        builder
+            .Property(x => x.Note)
+            .HasMaxLength(TenantApp.MaxNoteLength);
+
         builder.ConfigureBootstrapOwner<TenantApp, TenantAppResource>();
 
         builder

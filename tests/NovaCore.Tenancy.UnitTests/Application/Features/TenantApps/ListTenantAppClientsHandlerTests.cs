@@ -40,7 +40,8 @@ public sealed class ListTenantAppClientsHandlerTests
             null,
             1,
             "{}",
-            []);
+            [],
+            null);
         TenantAppClientListItemDto[] clients =
         [
             new(Guid.NewGuid(), "admin site", "key", ClientStatus.Active, null),

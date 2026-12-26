@@ -15,4 +15,5 @@ public sealed record TenantAppDetailDto(
     DateTime? ExpiresAt,
     int Revision,
     string SettingsJson,
-    string?[] Languages);
+    string?[] Languages,
+    string? Note);

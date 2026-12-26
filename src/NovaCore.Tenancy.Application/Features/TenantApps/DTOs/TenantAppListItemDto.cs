@@ -13,4 +13,5 @@ public sealed record TenantAppListItemDto(
     string AppName,
     TenantAppStatus Status,
     DateTime? ExpiresAt,
-    int Revision);
+    int Revision,
+    string? Note);

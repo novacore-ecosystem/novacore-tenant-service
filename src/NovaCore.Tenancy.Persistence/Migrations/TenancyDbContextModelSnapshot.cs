@@ -532,6 +532,11 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnType("jsonb")
                         .HasColumnName("metadata");
 
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("note");
+
                     b.Property<bool>("PermissionBoundaryEnabled")
                         .HasColumnType("boolean")
                         .HasColumnName("permission_boundary_enabled");

@@ -33,6 +33,16 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Stages a new note for a grant
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="note">Note text, blank clears it</param>
+    Task SetNoteAsync(
+        Guid id,
+        string? note,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Stages new content of a language; a part left null is kept
     /// </summary>
     /// <param name="id">Grant id</param>

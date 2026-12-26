@@ -33,6 +33,18 @@ public sealed class TenantAppWriteService(
             ct);
     }
 
+    public async Task SetNoteAsync(
+        Guid id,
+        string? note,
+        CancellationToken ct = default)
+    {
+        await repository.UpdateAsync(
+            id,
+            query => query,
+            tenantApp => tenantApp.ChangeNote(note),
+            ct);
+    }
+
     public async Task SetResourceAsync(
         Guid id,
         LanguageCode? language,
