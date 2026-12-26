@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NovaCore.Tenancy.Application.Abstractions.Security;
 using NovaCore.Tenancy.Application.Features.Configurations.DTOs;
 using NovaCore.BuildingBlock.Contract.Tenants.Cache;
@@ -15,6 +16,12 @@ public sealed class TenantConfigurationBuilder(
 {
     private const string _tenantPlaceholder = "{tenantKey}";
     private const string _servicePlaceholder = "{serviceKey}";
+    private static readonly HashSet<string> _reservedKeys = new(
+        [
+            TenantPermissionSettingKeys.BoundaryEnabled,
+            TenantPermissionSettingKeys.BoundaryKeys,
+        ],
+        StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Builds the document
@@ -32,7 +39,7 @@ public sealed class TenantConfigurationBuilder(
             (int)source.Status,
             source.Version,
             BuildConnections(serviceCode, source),
-            BuildSettings(source.Settings));
+            BuildSettings(source));
 
     /// <summary>
     /// Resolves one connection per provider
@@ -85,11 +92,12 @@ public sealed class TenantConfigurationBuilder(
     /// <summary>
     /// Resolves one value per setting key
     /// </summary>
-    /// <param name="settings">Stored settings</param>
+    /// <param name="source">Stored configuration</param>
     /// <returns>A collection of settings</returns>
-    private TenantSettingDocument[] BuildSettings(
-        IReadOnlyList<StoredSettingDto> settings)
-        => [.. settings
+    private TenantSettingDocument[] BuildSettings(TenantConfigurationSourceDto source)
+    {
+        var stored = source.Settings
+            .Where(x => !_reservedKeys.Contains(x.Key))
             .GroupBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
             .Select(group => group
                 .OrderByDescending(x => x.IsServiceSpecific)
@@ -100,7 +108,29 @@ public sealed class TenantConfigurationBuilder(
                     ? secretProtector.ProtectForDistribution(
                         secretProtector.Unprotect(x.Value))
                     : x.Value,
-                x.IsSecret))];
+                x.IsSecret))
+            .ToArray();
+
+        return [.. stored, .. BuildPermissionSettings(source)];
+    }
+
+    /// <summary>
+    /// Turns the permission scope of the tenant into reserved settings
+    /// </summary>
+    /// <param name="source">Stored configuration</param>
+    /// <returns>A collection of settings</returns>
+    private static TenantSettingDocument[] BuildPermissionSettings(TenantConfigurationSourceDto source)
+        =>
+        [
+            new(
+                TenantPermissionSettingKeys.BoundaryEnabled,
+                source.PermissionBoundaryEnabled ? "true" : "false",
+                false),
+            new(
+                TenantPermissionSettingKeys.BoundaryKeys,
+                JsonSerializer.Serialize(source.PermissionKeys),
+                false),
+        ];
 
     /// <summary>
     /// Encrypts a resolved connection for consumers

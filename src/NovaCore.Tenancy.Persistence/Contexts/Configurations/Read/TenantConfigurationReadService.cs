@@ -108,6 +108,8 @@ public sealed class TenantConfigurationReadService(TenancyDbContext dbContext)
                 x.Key.Value,
                 x.Value,
                 x.IsSecret,
-                x.ServiceId is not null))]))];
+                x.ServiceId is not null))],
+            tenant.PermissionBoundaryEnabled,
+            tenant.PermissionKeys))];
     }
 }

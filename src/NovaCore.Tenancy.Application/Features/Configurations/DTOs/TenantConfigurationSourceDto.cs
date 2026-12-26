@@ -14,4 +14,6 @@ public sealed record TenantConfigurationSourceDto(
     int Version,
     IReadOnlyList<StoredConnectionDto> Overrides,
     IReadOnlyList<StoredConnectionDto> Templates,
-    IReadOnlyList<StoredSettingDto> Settings);
+    IReadOnlyList<StoredSettingDto> Settings,
+    bool PermissionBoundaryEnabled,
+    string[] PermissionKeys);
