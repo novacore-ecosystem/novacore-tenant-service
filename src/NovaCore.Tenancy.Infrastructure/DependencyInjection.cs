@@ -6,7 +6,9 @@ using NovaCore.BuildingBlock.Caching.Redis.DependencyInjection;
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
 using NovaCore.BuildingBlock.Infrastructure.Security;
 using NovaCore.BuildingBlock.Infrastructure.Security.Encryption;
+using NovaCore.Tenancy.Application.Abstractions.Accounts;
 using NovaCore.Tenancy.Application.Abstractions.Caching;
+using NovaCore.Tenancy.Infrastructure.Accounts;
 using NovaCore.Tenancy.Infrastructure.Messaging;
 using NovaCore.Tenancy.Application.Abstractions.Security;
 using NovaCore.Tenancy.Infrastructure.Caching;
@@ -37,7 +39,26 @@ public static class DependencyInjection
             .AddSecurity(configuration)
             .AddTokenIssuing(configuration)
             .AddConfigurationCache(configuration)
+            .AddAccountProvisioning(configuration)
             .AddMessaging(configuration, _serviceName);
+
+        return services;
+    }
+
+    /// <summary>
+    /// Registers the call to the account service that prepares the accounts of a tenant app
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    private static IServiceCollection AddAccountProvisioning(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services
+            .AddOptions<AccountProvisioningOptions>()
+            .Bind(configuration.GetSection("AccountProvisioning"));
+        services.AddSingleton<IAccountProvisioning, AccountProvisioningClient>();
 
         return services;
     }

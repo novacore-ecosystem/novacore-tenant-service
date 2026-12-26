@@ -12,7 +12,14 @@
     <PackageReference Include="NovaCore.BuildingBlock.Persistence.Ef.AuditOutbox" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
     <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="All" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Accounts\Protos\account_provisioning.proto" GrpcServices="Client" />
   </ItemGroup>
 
 </Project>
