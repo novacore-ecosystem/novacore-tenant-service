@@ -3,6 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 using MongoDB.Driver;
 
+using NovaCore.BuildingBlock.Messaging.Inbox;
+using NovaCore.BuildingBlock.Messaging.Inbox.Configuration;
 using NovaCore.BuildingBlock.Messaging.Kafka;
 using NovaCore.BuildingBlock.Messaging.Kafka.Configuration;
 using NovaCore.BuildingBlock.Messaging.Mongo;
@@ -18,7 +20,7 @@ internal static class MessagingExtensions
     private const string _outboxSection = "Outbox";
 
     /// <summary>
-    /// Registers Kafka and the Mongo-backed outbox that feeds it
+    /// Registers Kafka, the outbox that feeds it and the inbox that keeps what failed to deliver
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -42,15 +44,40 @@ internal static class MessagingExtensions
             ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
 
         outbox.TopicPrefix = serviceName;
+        var database = new MongoClient(mongoConnectionString).GetDatabase(mongo.Database);
 
         services.AddKafkaMessaging(serviceName, kafka);
         services.AddMongoOutbox(new MongoOutboxOptions
         {
-            Database = new MongoClient(mongoConnectionString).GetDatabase(mongo.Database),
+            Database = database,
         });
         services.AddOutbox(outbox);
         services.AddAuditOutbox();
+        services.AddMongoInbox(new MongoInboxOptions
+        {
+            Database = database,
+        });
+        services.AddInbox(ToInboxOptions(configuration));
 
         return services;
+    }
+
+    /// <summary>
+    /// Builds inbox options whose retries double from one second up to two minutes
+    /// </summary>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>Options, overridden by the Inbox section</returns>
+    private static InboxOptions ToInboxOptions(IConfiguration configuration)
+    {
+        var options = new InboxOptions
+        {
+            PollingInterval = TimeSpan.FromSeconds(2),
+            MaxRetryCount = 7,
+            InitialRetryDelay = TimeSpan.FromSeconds(1),
+            MaximumRetryDelay = TimeSpan.FromMinutes(2),
+        };
+        configuration.GetSection("Inbox").Bind(options);
+
+        return options;
     }
 }
