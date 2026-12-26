@@ -16,6 +16,15 @@ public interface ITenantAppReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Lists the client keys of a grant
+    /// </summary>
+    /// <param name="id">Tenant app id</param>
+    /// <returns>A collection of clients ordered by name</returns>
+    Task<TenantAppClientListItemDto[]> ListClientsAsync(
+        Guid id,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Gets a grant with its settings and the languages it has content for
     /// </summary>
     /// <param name="id">Tenant app id</param>

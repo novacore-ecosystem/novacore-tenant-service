@@ -1,6 +1,7 @@
 using NovaCore.Tenancy.Application.Features.Common;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
 using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
+using NovaCore.Tenancy.Domain.TenantApps;
 
 namespace NovaCore.Tenancy.Persistence.Contexts.TenantApps.Read;
 
@@ -28,6 +29,25 @@ public sealed class TenantAppReadService(
                 x.tenantApp.Status,
                 x.tenantApp.ExpiresAt,
                 x.tenantApp.Revision))];
+    }
+
+    public async Task<TenantAppClientListItemDto[]> ListClientsAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        var rows = await dbContext.Set<TenantAppClient>()
+            .AsNoTracking()
+            .Where(x => x.TenantAppId == id)
+            .ToListAsync(ct);
+
+        return [.. rows
+            .OrderBy(x => x.Name, StringComparer.Ordinal)
+            .Select(x => new TenantAppClientListItemDto(
+                x.Id,
+                x.Name,
+                x.PublicKey.Value,
+                x.Status,
+                x.ExpiresAt))];
     }
 
     public async Task<TenantAppDetailDto?> GetDetailAsync(
