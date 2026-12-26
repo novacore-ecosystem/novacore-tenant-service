@@ -21,6 +21,10 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
     public bool IsDeleted { get; private set; }
     /// <summary>When the tenant was deleted</summary>
     public DateTime? DeletedAt { get; private set; }
+    /// <summary>Whether grants inside this tenant are limited to the permission scope</summary>
+    public bool PermissionBoundaryEnabled { get; private set; }
+    /// <summary>Permission keys the tenant may grant to its users</summary>
+    public string[] PermissionKeys { get; private set; } = [];
 
     private Tenant()
     {
@@ -76,6 +80,46 @@ public sealed class Tenant : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
         Name = name;
         LogoUrl = logoUrl;
         FaviconUrl = faviconUrl;
+        IncrementVersion();
+    }
+
+    #endregion
+
+    // ============================================================================
+    // Permission scope
+    // The ceiling of permissions the tenant may delegate, and whether it is enforced.
+    // ============================================================================
+    #region Permission scope
+
+    /// <summary>
+    /// Adds and removes permission keys in the scope
+    /// </summary>
+    /// <param name="grant">Keys to add</param>
+    /// <param name="revoke">Keys to remove</param>
+    public void ChangePermissionScope(
+        IEnumerable<string> grant,
+        IEnumerable<string> revoke)
+    {
+        var changed = PermissionKeys
+            .Except(revoke)
+            .Union(grant)
+            .Order()
+            .ToArray();
+        if (changed.SequenceEqual(PermissionKeys)) return;
+
+        PermissionKeys = changed;
+        IncrementVersion();
+    }
+
+    /// <summary>
+    /// Turns enforcement of the permission scope on or off
+    /// </summary>
+    /// <param name="enabled">Is enabled</param>
+    public void SetPermissionBoundary(bool enabled)
+    {
+        if (PermissionBoundaryEnabled == enabled) return;
+
+        PermissionBoundaryEnabled = enabled;
         IncrementVersion();
     }
 
