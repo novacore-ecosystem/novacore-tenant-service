@@ -34,7 +34,8 @@ public sealed class ClientSettingsRefresher(
     /// Writes or drops the entry of one client
     /// </summary>
     /// <param name="key">Public key of the client</param>
-    private async Task RefreshClientAsync(
+    /// <returns>The settings written, or null when the client is not usable</returns>
+    public async Task<ClientSettingsDocument?> RefreshClientAsync(
         string key,
         CancellationToken ct)
     {
@@ -46,7 +47,7 @@ public sealed class ClientSettingsRefresher(
         if (layers is null)
         {
             await cache.RemoveAsync(key, ct);
-            return;
+            return null;
         }
 
         var bootstrap = bootstrapBuilder.Build(layers, null);
@@ -66,5 +67,7 @@ public sealed class ClientSettingsRefresher(
             key,
             document,
             ct);
+
+        return document;
     }
 }

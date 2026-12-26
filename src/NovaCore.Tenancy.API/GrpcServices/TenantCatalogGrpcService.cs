@@ -1,9 +1,13 @@
+using System.Text.Json;
+
 using Grpc.Core;
 
+using NovaCore.Tenancy.Application.Features.Bootstrap.Queries.GetClientSettings;
 using NovaCore.Tenancy.Application.Features.Configurations.Queries.GetTenantConfiguration;
 using NovaCore.Tenancy.Application.Features.Configurations.Queries.ListTenantConfigurations;
 using NovaCore.BuildingBlock.Contract.Tenants.Cache;
 using NovaCore.BuildingBlock.Contract.Grpc.Tenants.V1;
+using NovaCore.BuildingBlock.SharedKernel.Serialization;
 
 namespace NovaCore.Tenancy.API.GrpcServices;
 
@@ -39,6 +43,21 @@ public sealed class TenantCatalogGrpcService(
         reply.Tenants.AddRange(tenants);
 
         return reply;
+    }
+
+    public override async Task<ClientSettingsReply> GetClientSettings(
+        GetClientSettingsRequest request,
+        ServerCallContext context)
+    {
+        var query = new GetClientSettingsQuery(request.ClientKey);
+        var document = await sender.Send(query, context.CancellationToken);
+
+        return new ClientSettingsReply
+        {
+            DocumentJson = JsonSerializer.Serialize(
+                document,
+                JsonSerializerConfiguration.Default),
+        };
     }
 
     /// <summary>
