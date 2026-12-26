@@ -1,5 +1,6 @@
 using System.Data.Common;
 
+using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.BuildingBlock.SharedKernel.Text;
 
 namespace NovaCore.Tenancy.Application.Features.Tenants.Common;
@@ -23,7 +24,7 @@ public sealed record ConnectionPartsInput(
     int? Port,
     string? Database,
     string? Username,
-    string? Password,
+    [Sensitive] string? Password,
     Dictionary<string, string>? Options);
 
 /// <summary>

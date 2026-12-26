@@ -1,10 +1,11 @@
+using NovaCore.BuildingBlock.SharedKernel.Security;
 using NovaCore.Tenancy.Application.Features.Auth.Commands.Login;
 
 namespace NovaCore.Tenancy.API.Endpoints.Authentication;
 
 public record LoginRequest(
     string Username,
-    string Password);
+    [Sensitive] string Password);
 
 public sealed class LoginEndpoint : ICarterModule
 {
