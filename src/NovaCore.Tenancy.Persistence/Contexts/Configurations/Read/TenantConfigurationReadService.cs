@@ -87,6 +87,12 @@ public sealed class TenantConfigurationReadService(TenancyDbContext dbContext)
                 .ToListAsync(ct))
             .ToLookup(x => x.TenantId);
 
+        var grants = (await dbContext.TenantApps
+                .AsNoTracking()
+                .Where(x => tenantIds.Contains(x.TenantId))
+                .ToListAsync(ct))
+            .ToLookup(x => x.TenantId);
+
         StoredConnectionDto[] templates = [.. service.ConnectionTemplates
             .Select(x => new StoredConnectionDto(
                 x.Name.Value,
@@ -109,7 +115,10 @@ public sealed class TenantConfigurationReadService(TenancyDbContext dbContext)
                 x.Value,
                 x.IsSecret,
                 x.ServiceId is not null))],
-            tenant.PermissionBoundaryEnabled,
-            tenant.PermissionKeys))];
+            [.. grants[tenant.Id].Select(x => new AppPermissionScopeDto(
+                x.AppId,
+                x.PermissionBoundaryEnabled,
+                x.PermissionKeys,
+                x.PermissionVersion))]))];
     }
 }

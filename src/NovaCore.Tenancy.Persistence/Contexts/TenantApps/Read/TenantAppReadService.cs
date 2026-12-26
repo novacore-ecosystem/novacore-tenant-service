@@ -97,6 +97,22 @@ public sealed class TenantAppReadService(
             shared?.DictionaryJson ?? "{}");
     }
 
+    public async Task<TenantAppPermissionScopeDto?> GetPermissionScopeAsync(
+        Guid id,
+        CancellationToken ct = default)
+    {
+        var tenantApp = await dbContext.TenantApps
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        return tenantApp is null
+            ? null
+            : new TenantAppPermissionScopeDto(
+                tenantApp.PermissionKeys,
+                tenantApp.PermissionBoundaryEnabled,
+                tenantApp.PermissionVersion);
+    }
+
     public Task<bool> IsGrantedAsync(
         Guid tenantId,
         Guid appId,

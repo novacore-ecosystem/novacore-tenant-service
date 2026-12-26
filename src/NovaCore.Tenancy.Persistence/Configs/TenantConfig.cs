@@ -42,14 +42,6 @@ public sealed class TenantConfig : IEntityTypeConfiguration<Tenant>
             .IsRequired();
 
         builder
-            .Property(x => x.PermissionBoundaryEnabled)
-            .IsRequired();
-
-        builder
-            .Property(x => x.PermissionKeys)
-            .IsRequired();
-
-        builder
             .HasIndex(x => x.Code)
             .IsUnique();
         builder.HasIndex(x => x.Status);

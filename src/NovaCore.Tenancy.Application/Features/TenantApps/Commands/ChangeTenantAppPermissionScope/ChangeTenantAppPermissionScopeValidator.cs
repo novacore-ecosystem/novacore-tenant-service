@@ -1,10 +1,10 @@
-namespace NovaCore.Tenancy.Application.Features.Tenants.Commands.ChangeTenantPermissionScope;
+namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.ChangeTenantAppPermissionScope;
 
-public sealed class ChangeTenantPermissionScopeValidator : AbstractValidator<ChangeTenantPermissionScopeCommand>
+public sealed class ChangeTenantAppPermissionScopeValidator : AbstractValidator<ChangeTenantAppPermissionScopeCommand>
 {
     private const string _keyFormat = "^[a-z][a-z0-9-]*(:[a-z][a-z0-9-]*){1,2}$";
 
-    public ChangeTenantPermissionScopeValidator()
+    public ChangeTenantAppPermissionScopeValidator()
     {
         RuleFor(x => x.Id)
             .NotEmpty();

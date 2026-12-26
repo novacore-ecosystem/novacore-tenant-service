@@ -14,15 +14,6 @@ public interface ITenantReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Gets the permission scope of a tenant
-    /// </summary>
-    /// <param name="id">Tenant id</param>
-    /// <returns>The scope, or null</returns>
-    Task<TenantPermissionScopeDto?> GetPermissionScopeAsync(
-        Guid id,
-        CancellationToken ct = default);
-
-    /// <summary>
     /// Pages through tenants
     /// </summary>
     /// <param name="search">Part of the name, or an exact code</param>

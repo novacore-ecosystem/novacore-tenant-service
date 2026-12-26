@@ -28,7 +28,6 @@ public sealed class TenantConfigurationBuilderTests
             overrides,
             templates,
             [],
-            false,
             []);
 
     [Fact]
@@ -74,20 +73,19 @@ public sealed class TenantConfigurationBuilderTests
     }
 
     [Fact]
-    public void Build_ExposesThePermissionScopeAsReservedSettings()
+    public void Build_ExposesThePermissionScopeOfEachAppAsReservedSettings()
     {
+        var appId = Guid.NewGuid();
         var source = Source([], []) with
         {
-            PermissionBoundaryEnabled = true,
-            PermissionKeys = ["a:b:view"],
-            Settings = [new StoredSettingDto("Permissions:Boundary:Enabled", "false", false, false)],
+            PermissionScopes = [new AppPermissionScopeDto(appId, true, ["a:b:view"], 3)],
+            Settings = [new StoredSettingDto($"Permissions:{appId:D}:Boundary:Enabled", "false", false, false)],
         };
 
         var document = _builder.Build("account-service", source);
 
-        var enabled = document.Settings.Single(x => x.Key == "Permissions:Boundary:Enabled");
-        var keys = document.Settings.Single(x => x.Key == "Permissions:Boundary:Keys");
-        enabled.Value.ShouldBe("true");
-        keys.Value.ShouldBe("[\"a:b:view\"]");
+        document.Settings.Single(x => x.Key == $"Permissions:{appId:D}:Boundary:Enabled").Value.ShouldBe("true");
+        document.Settings.Single(x => x.Key == $"Permissions:{appId:D}:Boundary:Keys").Value.ShouldBe("[\"a:b:view\"]");
+        document.Settings.Single(x => x.Key == $"Permissions:{appId:D}:Version").Value.ShouldBe("3");
     }
 }

@@ -16,6 +16,14 @@ public sealed class TenantAppConfig : IEntityTypeConfiguration<TenantApp>
             .Property(x => x.Status)
             .IsRequired();
 
+        builder
+            .Property(x => x.PermissionBoundaryEnabled)
+            .IsRequired();
+
+        builder
+            .Property(x => x.PermissionKeys)
+            .IsRequired();
+
         builder.ConfigureBootstrapOwner<TenantApp, TenantAppResource>();
 
         builder

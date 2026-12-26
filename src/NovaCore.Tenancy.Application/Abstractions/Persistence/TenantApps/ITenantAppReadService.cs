@@ -45,6 +45,15 @@ public interface ITenantAppReadService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Gets the permission scope of a grant
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <returns>The scope, or null</returns>
+    Task<TenantAppPermissionScopeDto?> GetPermissionScopeAsync(
+        Guid id,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Whether the tenant already holds the app
     /// </summary>
     /// <param name="tenantId">Tenant id</param>

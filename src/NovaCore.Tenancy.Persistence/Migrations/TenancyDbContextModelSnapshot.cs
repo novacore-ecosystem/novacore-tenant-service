@@ -527,6 +527,19 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasColumnType("jsonb")
                         .HasColumnName("metadata");
 
+                    b.Property<bool>("PermissionBoundaryEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("permission_boundary_enabled");
+
+                    b.PrimitiveCollection<string[]>("PermissionKeys")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("permission_keys");
+
+                    b.Property<int>("PermissionVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("permission_version");
+
                     b.Property<int>("Revision")
                         .HasColumnType("integer")
                         .HasColumnName("revision");
@@ -928,15 +941,6 @@ namespace NovaCore.Tenancy.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("name");
-
-                    b.Property<bool>("PermissionBoundaryEnabled")
-                        .HasColumnType("boolean")
-                        .HasColumnName("permission_boundary_enabled");
-
-                    b.PrimitiveCollection<string[]>("PermissionKeys")
-                        .IsRequired()
-                        .HasColumnType("text[]")
-                        .HasColumnName("permission_keys");
 
                     b.Property<byte>("Status")
                         .HasColumnType("smallint")

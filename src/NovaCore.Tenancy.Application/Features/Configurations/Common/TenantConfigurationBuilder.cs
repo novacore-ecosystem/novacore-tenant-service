@@ -16,12 +16,6 @@ public sealed class TenantConfigurationBuilder(
 {
     private const string _tenantPlaceholder = "{tenantKey}";
     private const string _servicePlaceholder = "{serviceKey}";
-    private static readonly HashSet<string> _reservedKeys = new(
-        [
-            TenantPermissionSettingKeys.BoundaryEnabled,
-            TenantPermissionSettingKeys.BoundaryKeys,
-        ],
-        StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Builds the document
@@ -97,7 +91,7 @@ public sealed class TenantConfigurationBuilder(
     private TenantSettingDocument[] BuildSettings(TenantConfigurationSourceDto source)
     {
         var stored = source.Settings
-            .Where(x => !_reservedKeys.Contains(x.Key))
+            .Where(x => !TenantPermissionSettingKeys.IsReserved(x.Key))
             .GroupBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
             .Select(group => group
                 .OrderByDescending(x => x.IsServiceSpecific)
@@ -115,22 +109,26 @@ public sealed class TenantConfigurationBuilder(
     }
 
     /// <summary>
-    /// Turns the permission scope of the tenant into reserved settings
+    /// Turns the permission scope of each app into reserved settings
     /// </summary>
     /// <param name="source">Stored configuration</param>
     /// <returns>A collection of settings</returns>
     private static TenantSettingDocument[] BuildPermissionSettings(TenantConfigurationSourceDto source)
-        =>
-        [
-            new(
-                TenantPermissionSettingKeys.BoundaryEnabled,
-                source.PermissionBoundaryEnabled ? "true" : "false",
+        => [.. source.PermissionScopes.SelectMany(scope => new TenantSettingDocument[]
+        {
+            new TenantSettingDocument(
+                TenantPermissionSettingKeys.BoundaryEnabled(scope.AppId),
+                scope.BoundaryEnabled ? "true" : "false",
                 false),
-            new(
-                TenantPermissionSettingKeys.BoundaryKeys,
-                JsonSerializer.Serialize(source.PermissionKeys),
+            new TenantSettingDocument(
+                TenantPermissionSettingKeys.BoundaryKeys(scope.AppId),
+                JsonSerializer.Serialize(scope.PermissionKeys),
                 false),
-        ];
+            new TenantSettingDocument(
+                TenantPermissionSettingKeys.Version(scope.AppId),
+                scope.Version.ToString(),
+                false),
+        })];
 
     /// <summary>
     /// Encrypts a resolved connection for consumers

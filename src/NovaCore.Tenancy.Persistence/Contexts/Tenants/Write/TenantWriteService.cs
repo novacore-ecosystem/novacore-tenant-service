@@ -48,25 +48,6 @@ public sealed class TenantWriteService(
             },
             ct);
 
-    public Task<Tenant> ChangePermissionScopeAsync(
-        Guid id,
-        IEnumerable<string> grant,
-        IEnumerable<string> revoke,
-        CancellationToken ct = default)
-        => ChangeAsync(
-            id,
-            tenant => tenant.ChangePermissionScope(grant, revoke),
-            ct);
-
-    public Task<Tenant> SetPermissionBoundaryAsync(
-        Guid id,
-        bool enabled,
-        CancellationToken ct = default)
-        => ChangeAsync(
-            id,
-            tenant => tenant.SetPermissionBoundary(enabled),
-            ct);
-
     public Task<Tenant> IncrementVersionAsync(
         Guid id,
         CancellationToken ct = default)

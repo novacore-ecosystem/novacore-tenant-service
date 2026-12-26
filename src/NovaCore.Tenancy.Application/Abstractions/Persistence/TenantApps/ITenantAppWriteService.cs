@@ -97,6 +97,30 @@ public interface ITenantAppWriteService
         CancellationToken ct = default);
 
     /// <summary>
+    /// Stages a permission scope change
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="grant">Keys to add</param>
+    /// <param name="revoke">Keys to remove</param>
+    /// <returns>The changed grant</returns>
+    Task<TenantApp> ChangePermissionScopeAsync(
+        Guid id,
+        IEnumerable<string> grant,
+        IEnumerable<string> revoke,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Stages a switch of the permission boundary
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="enabled">Is enabled</param>
+    /// <returns>The changed grant</returns>
+    Task<TenantApp> SetPermissionBoundaryAsync(
+        Guid id,
+        bool enabled,
+        CancellationToken ct = default);
+
+    /// <summary>
     /// Stages the removal of the content of a language
     /// </summary>
     /// <param name="id">Grant id</param>

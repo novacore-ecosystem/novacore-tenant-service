@@ -31,21 +31,6 @@ public sealed class TenantReadService(
                 tenant.UpdatedAt);
     }
 
-    public async Task<TenantPermissionScopeDto?> GetPermissionScopeAsync(
-        Guid id,
-        CancellationToken ct = default)
-    {
-        var tenant = await dbContext.Tenants
-            .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        return tenant is null
-            ? null
-            : new TenantPermissionScopeDto(
-                tenant.PermissionKeys,
-                tenant.PermissionBoundaryEnabled);
-    }
-
     public async Task<PaginatedResult<TenantListItemDto>> SearchAsync(
         string? search,
         int pageNumber,

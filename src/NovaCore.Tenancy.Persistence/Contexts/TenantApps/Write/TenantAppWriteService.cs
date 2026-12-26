@@ -124,4 +124,48 @@ public sealed class TenantAppWriteService(
             tenantApp => tenantApp.RemoveResource(language),
             ct);
     }
+
+    public Task<TenantApp> ChangePermissionScopeAsync(
+        Guid id,
+        IEnumerable<string> grant,
+        IEnumerable<string> revoke,
+        CancellationToken ct = default)
+        => ChangeAsync(
+            id,
+            tenantApp => tenantApp.ChangePermissionScope(grant, revoke),
+            ct);
+
+    public Task<TenantApp> SetPermissionBoundaryAsync(
+        Guid id,
+        bool enabled,
+        CancellationToken ct = default)
+        => ChangeAsync(
+            id,
+            tenantApp => tenantApp.SetPermissionBoundary(enabled),
+            ct);
+
+    /// <summary>
+    /// Loads a grant and applies a change to it
+    /// </summary>
+    /// <param name="id">Grant id</param>
+    /// <param name="change">Domain change</param>
+    /// <returns>The changed grant</returns>
+    private async Task<TenantApp> ChangeAsync(
+        Guid id,
+        Action<TenantApp> change,
+        CancellationToken ct = default)
+    {
+        TenantApp changed = null!;
+
+        await repository.UpdateAsync(
+            id,
+            tenantApp =>
+            {
+                change(tenantApp);
+                changed = tenantApp;
+            },
+            ct);
+
+        return changed;
+    }
 }

@@ -13,6 +13,12 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
     public TenantAppStatus Status { get; private set; }
     /// <summary>End of access; null means no end</summary>
     public DateTime? ExpiresAt { get; private set; }
+    /// <summary>Whether grants inside this tenant on this app are limited to the permission scope</summary>
+    public bool PermissionBoundaryEnabled { get; private set; }
+    /// <summary>Permission keys the tenant may grant to its users on this app</summary>
+    public string[] PermissionKeys { get; private set; } = [];
+    /// <summary>Counter raised whenever the permission scope changes</summary>
+    public int PermissionVersion { get; private set; }
 
     private TenantApp()
     {
@@ -107,6 +113,46 @@ public sealed class TenantApp : BootstrapOwner<TenantAppResource>
                 Revoke();
                 break;
         }
+    }
+
+    #endregion
+
+    // ============================================================================
+    // Permission scope
+    // The ceiling of permissions the tenant may delegate on this app, and whether it is enforced.
+    // ============================================================================
+    #region Permission scope
+
+    /// <summary>
+    /// Adds and removes permission keys in the scope
+    /// </summary>
+    /// <param name="grant">Keys to add</param>
+    /// <param name="revoke">Keys to remove</param>
+    public void ChangePermissionScope(
+        IEnumerable<string> grant,
+        IEnumerable<string> revoke)
+    {
+        var changed = PermissionKeys
+            .Except(revoke)
+            .Union(grant)
+            .Order()
+            .ToArray();
+        if (changed.SequenceEqual(PermissionKeys)) return;
+
+        PermissionKeys = changed;
+        PermissionVersion++;
+    }
+
+    /// <summary>
+    /// Turns enforcement of the permission scope on or off
+    /// </summary>
+    /// <param name="enabled">Is enabled</param>
+    public void SetPermissionBoundary(bool enabled)
+    {
+        if (PermissionBoundaryEnabled == enabled) return;
+
+        PermissionBoundaryEnabled = enabled;
+        PermissionVersion++;
     }
 
     #endregion
