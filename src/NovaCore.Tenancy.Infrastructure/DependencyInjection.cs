@@ -57,7 +57,13 @@ public static class DependencyInjection
     {
         services
             .AddOptions<AccountProvisioningOptions>()
-            .Bind(configuration.GetSection("AccountProvisioning"));
+            .Bind(configuration.GetSection("AccountProvisioning"))
+            .PostConfigure(options =>
+            {
+                // Services share one key unless this call has its own
+                if (string.IsNullOrWhiteSpace(options.ServiceKey))
+                    options.ServiceKey = configuration["ServiceAccess:ApiKey"] ?? string.Empty;
+            });
         services.AddSingleton<IAccountProvisioning, AccountProvisioningClient>();
 
         return services;
