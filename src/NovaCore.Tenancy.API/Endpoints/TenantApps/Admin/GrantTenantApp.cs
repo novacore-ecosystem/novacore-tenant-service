@@ -15,7 +15,7 @@ public sealed class GrantTenantAppEndpoint : ICarterModule
         "As a platform admin, I give a tenant access to an application.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:create`.",
         "- Route values: `tenantId`.",
         "- Returns 409 when the app is inactive or the tenant already holds it. `expiresAt` is optional (UTC).",
     ];
@@ -36,7 +36,7 @@ public sealed class GrantTenantAppEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Create)
         .WithSummary("Tenancy_GrantTenantApp")
         .WithDisplayName("Grant Tenant App API")
         .WithDescription(API_DESC.JoinToString("\n"))

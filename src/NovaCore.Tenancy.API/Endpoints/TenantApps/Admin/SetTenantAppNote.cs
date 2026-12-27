@@ -13,7 +13,7 @@ public sealed class SetTenantAppNoteEndpoint : ICarterModule
         "As a platform admin, I keep a note on an app a tenant holds.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id` is the tenant app id.",
         "- Changes only the note; the configuration revision stays and clients are not notified.",
         "- Up to 500 characters; blank text clears the note.",
@@ -34,7 +34,7 @@ public sealed class SetTenantAppNoteEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_SetTenantAppNote")
         .WithDisplayName("Set Tenant App Note API")
         .WithDescription(API_DESC.JoinToString("\n"))

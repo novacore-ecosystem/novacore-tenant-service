@@ -24,7 +24,7 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
         "As a platform admin, I set the database connection a tenant uses for one service.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update-connections`.",
         "- Route values: `id`.",
         "- `serviceCode` and the connection `name` must be valid codes, and the service must exist (404 otherwise).",
         "- Send either `connectionString` (max 2000) or `parts` (`host`, `port`, `database`, `username`, `password`, `options`). Parts are joined on the server; a missing `password` keeps the stored one.",
@@ -53,7 +53,7 @@ public sealed class SetTenantConnectionEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.UpdateConnections)
         .WithSummary("Tenancy_SetTenantConnection")
         .WithDisplayName("Set Tenant Connection API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -16,7 +16,7 @@ public sealed class CreateTenantAppClientEndpoint : ICarterModule
         "As a tenant admin, I issue a public client key for an app my tenant holds.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:create-client`.",
         "- Route values: `id`.",
         "- The response contains the new client id and its public key. `expiresAt` is optional (UTC).",
     ];
@@ -37,7 +37,7 @@ public sealed class CreateTenantAppClientEndpoint : ICarterModule
             return ApiResponse<TenantAppClientCreatedDto>.Ok(response);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.CreateClient)
         .WithSummary("Tenancy_CreateTenantAppClient")
         .WithDisplayName("Create Tenant App Client API")
         .WithDescription(API_DESC.JoinToString("\n"))

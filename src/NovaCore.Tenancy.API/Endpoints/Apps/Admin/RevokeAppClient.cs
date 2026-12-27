@@ -11,7 +11,7 @@ public sealed class RevokeAppClientEndpoint : ICarterModule
         "As a platform admin, I revoke a client key so it can no longer bootstrap.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:revoke-client`.",
         "- Route values: `id`.",
         "- A revoked key stays revoked; issue a new client for a replacement.",
     ];
@@ -28,7 +28,7 @@ public sealed class RevokeAppClientEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.RevokeClient)
         .WithSummary("Tenancy_RevokeAppClient")
         .WithDisplayName("Revoke App Client API")
         .WithDescription(API_DESC.JoinToString("\n"))

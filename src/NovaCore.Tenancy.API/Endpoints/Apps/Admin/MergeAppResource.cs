@@ -17,7 +17,7 @@ public sealed class MergeAppResourceEndpoint : ICarterModule
         "As a platform admin, I change some keys of the configuration or dictionary a front end reads.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:update`.",
         "- Route values: `id`. `language` is a supported language code, or `base` for the content shared by every language. Any other value is rejected.",
         "- Objects merge key by key, other values and arrays are replaced, and a null removes its key.",
         "- A part that is not sent stays as it is.",
@@ -41,7 +41,7 @@ public sealed class MergeAppResourceEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.Update)
         .WithSummary("Tenancy_MergeAppResource")
         .WithDisplayName("Merge App Resource API")
         .WithDescription(API_DESC.JoinToString("\n"))

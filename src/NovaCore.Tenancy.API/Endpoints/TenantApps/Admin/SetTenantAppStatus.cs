@@ -20,7 +20,7 @@ public sealed class SetTenantAppStatusEndpoint : ICarterModule
         "As a platform admin, I change the status or expiry of a tenant app grant.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id`.",
         "- `expiresAt` is optional (UTC).",
         "",
@@ -44,7 +44,7 @@ public sealed class SetTenantAppStatusEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_SetTenantAppStatus")
         .WithDisplayName("Set Tenant App Status API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -11,7 +11,7 @@ public sealed class ResetAppRegistrationEndpoint : ICarterModule
         "As a platform admin, I drop the registration rules so the level above decides again.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class ResetAppRegistrationEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.Update)
         .WithSummary("Tenancy_ResetAppRegistration")
         .WithDisplayName("Reset App Registration API")
         .WithDescription(API_DESC.JoinToString("\n"))

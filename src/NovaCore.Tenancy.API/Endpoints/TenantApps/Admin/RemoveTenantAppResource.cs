@@ -12,7 +12,7 @@ public sealed class RemoveTenantAppResourceEndpoint : ICarterModule
         "As a tenant admin, I remove the tenant specific configuration or dictionary of an app.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id`.",
         "- `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];
@@ -32,7 +32,7 @@ public sealed class RemoveTenantAppResourceEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_RemoveTenantAppResource")
         .WithDisplayName("Remove Tenant App Resource API")
         .WithDescription(API_DESC.JoinToString("\n"))

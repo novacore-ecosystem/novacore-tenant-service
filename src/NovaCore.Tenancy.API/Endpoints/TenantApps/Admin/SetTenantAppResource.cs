@@ -16,7 +16,7 @@ public sealed class SetTenantAppResourceEndpoint : ICarterModule
         "As a tenant admin, I publish tenant specific configuration and dictionary JSON for an app.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id`.",
         "- Both values are JSON text and are layered over the app defaults. Route values: `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];
@@ -39,7 +39,7 @@ public sealed class SetTenantAppResourceEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_SetTenantAppResource")
         .WithDisplayName("Set Tenant App Resource API")
         .WithDescription(API_DESC.JoinToString("\n"))

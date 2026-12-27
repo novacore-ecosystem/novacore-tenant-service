@@ -16,7 +16,7 @@ public sealed class UpdateAppEndpoint : ICarterModule
         "As a platform admin, I rename an application, change its description or switch it on or off.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:update`.",
         "- Route values: `id`.",
         "- `isActive` false blocks new grants to tenants (grant returns 409).",
     ];
@@ -38,7 +38,7 @@ public sealed class UpdateAppEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.Update)
         .WithSummary("Tenancy_UpdateApp")
         .WithDisplayName("Update App API")
         .WithDescription(API_DESC.JoinToString("\n"))

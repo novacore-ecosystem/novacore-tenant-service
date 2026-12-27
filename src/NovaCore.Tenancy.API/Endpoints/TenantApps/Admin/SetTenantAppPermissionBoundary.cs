@@ -13,7 +13,7 @@ public sealed class SetTenantAppPermissionBoundaryEndpoint : ICarterModule
         "As a platform admin, I turn enforcement of a tenant permission scope on one app on or off.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:assign-permission`.",
         "- Route values: `id` is the tenant app id.",
         "- While off, the scope is stored but the tenant may delegate any permission on this app.",
         "- Raises the tenant version and drops the cached configuration.",
@@ -32,7 +32,7 @@ public sealed class SetTenantAppPermissionBoundaryEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.AssignPermission)
         .WithSummary("Tenancy_SetTenantAppPermissionBoundary")
         .WithDisplayName("Set Tenant App Permission Boundary API")
         .WithDescription(API_DESC.JoinToString("\n"))

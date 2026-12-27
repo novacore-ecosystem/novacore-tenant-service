@@ -12,7 +12,7 @@ public sealed class ListTenantAppAdminsEndpoint : ICarterModule
         "As a platform admin, I see who administers an app of a tenant.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:view`.",
         "- Route values: `id` is the tenant app id.",
         "- `status` is the account status; `Invited` means the invitation is not accepted yet.",
     ];
@@ -29,7 +29,7 @@ public sealed class ListTenantAppAdminsEndpoint : ICarterModule
             return ApiResponse<TenantAppAdminDto[]>.Ok(admins);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.View)
         .WithSummary("Tenancy_ListTenantAppAdmins")
         .WithDisplayName("List Tenant App Admins API")
         .WithDescription(API_DESC.JoinToString("\n"))

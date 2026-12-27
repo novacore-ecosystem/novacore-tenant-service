@@ -16,7 +16,7 @@ public sealed class UpdateTenantEndpoint : ICarterModule
         "As a platform admin, I change a tenant's name, logo or favicon.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id`.",
         "- `name` max 200, `logoUrl` and `faviconUrl` max 500.",
     ];
@@ -38,7 +38,7 @@ public sealed class UpdateTenantEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_UpdateTenant")
         .WithDisplayName("Update Tenant API")
         .WithDescription(API_DESC.JoinToString("\n"))

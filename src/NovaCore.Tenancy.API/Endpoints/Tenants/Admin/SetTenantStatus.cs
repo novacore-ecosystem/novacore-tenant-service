@@ -14,7 +14,7 @@ public sealed class SetTenantStatusEndpoint : ICarterModule
         "As a platform admin, I activate, suspend or disable a tenant.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id`.",
         "- Raises the tenant version, so cached configuration is refreshed.",
         "",
@@ -35,7 +35,7 @@ public sealed class SetTenantStatusEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_SetTenantStatus")
         .WithDisplayName("Set Tenant Status API")
         .WithDescription(API_DESC.JoinToString("\n"))

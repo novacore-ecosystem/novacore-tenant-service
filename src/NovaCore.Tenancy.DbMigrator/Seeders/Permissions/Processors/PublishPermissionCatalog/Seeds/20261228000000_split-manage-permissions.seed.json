@@ -1,0 +1,23 @@
+{
+  "added": [
+    { "key": "tenant-service:apps:create", "group": "app", "providers": ["Role", "User"] },
+    { "key": "tenant-service:apps:update", "group": "app", "providers": ["Role", "User"] },
+    { "key": "tenant-service:apps:create-client", "group": "app", "providers": ["Role", "User"] },
+    { "key": "tenant-service:apps:revoke-client", "group": "app", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:create", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:update", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:assign-permission", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:invite-admin", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:create-client", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:revoke-client", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:initialize", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:view-connections", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:tenants:update-connections", "group": "tenant", "providers": ["Role", "User"] },
+    { "key": "tenant-service:dead-letters:retry", "group": "tenant-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "tenant-service:apps:manage",
+    "tenant-service:tenants:manage",
+    "tenant-service:dead-letters:manage"
+  ]
+}

@@ -17,7 +17,7 @@ public sealed class CheckTenantConnectionEndpoint : ICarterModule
         "As a platform admin, I test that a tenant's database connection works before I initialize it.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update-connections`.",
         "- Route values: `id`.",
         "- Send `parts` to test the values of a form without saving anything; a missing password falls back to the stored one. Without `parts` the saved connection is tested and the result is recorded on it.",
         "- Opens a real connection (5 seconds limit). Only `PostgreSql` can be tested today; other providers answer `Failed`.",
@@ -45,7 +45,7 @@ public sealed class CheckTenantConnectionEndpoint : ICarterModule
             return ApiResponse<ConnectionCheckResultDto>.Ok(result);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.UpdateConnections)
         .WithSummary("Tenancy_CheckTenantConnection")
         .WithDisplayName("Check Tenant Connection API")
         .WithDescription(API_DESC.JoinToString("\n"))

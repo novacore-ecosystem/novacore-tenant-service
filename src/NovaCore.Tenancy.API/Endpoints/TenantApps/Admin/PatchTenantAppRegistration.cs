@@ -12,7 +12,7 @@ public sealed class PatchTenantAppRegistrationEndpoint : ICarterModule
         "As a tenant admin, I change some registration rules without sending the whole group.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update`.",
         "- Route values: `id`.",
         "- A property that is not sent or is null keeps its current value, at any depth.",
         "- Use the reset endpoint to drop the group and inherit again.",
@@ -31,7 +31,7 @@ public sealed class PatchTenantAppRegistrationEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Update)
         .WithSummary("Tenancy_PatchTenantAppRegistration")
         .WithDisplayName("Patch Tenant App Registration API")
         .WithDescription(API_DESC.JoinToString("\n"))

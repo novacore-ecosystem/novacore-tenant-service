@@ -11,7 +11,7 @@ public sealed class RevokeTenantAppClientEndpoint : ICarterModule
         "As a tenant admin, I revoke a client key of a tenant app.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:revoke-client`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class RevokeTenantAppClientEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.RevokeClient)
         .WithSummary("Tenancy_RevokeTenantAppClient")
         .WithDisplayName("Revoke Tenant App Client API")
         .WithDescription(API_DESC.JoinToString("\n"))

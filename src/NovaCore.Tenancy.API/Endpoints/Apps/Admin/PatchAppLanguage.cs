@@ -12,7 +12,7 @@ public sealed class PatchAppLanguageEndpoint : ICarterModule
         "As a platform admin, I change the default language without sending the whole group.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:update`.",
         "- Route values: `id`.",
         "- A property that is not sent or is null keeps its current value, at any depth.",
         "- Use the reset endpoint to drop the group and inherit again.",
@@ -31,7 +31,7 @@ public sealed class PatchAppLanguageEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.Update)
         .WithSummary("Tenancy_PatchAppLanguage")
         .WithDisplayName("Patch App Language API")
         .WithDescription(API_DESC.JoinToString("\n"))

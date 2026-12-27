@@ -15,7 +15,7 @@ public sealed class ChangeTenantAppPermissionScopeEndpoint : ICarterModule
         "As a platform admin, I add and remove the permissions a tenant may delegate on one app.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:assign-permission`.",
         "- Route values: `id` is the tenant app id.",
         "- Applies a delta: keys in `grant` are added, keys in `revoke` are removed; the rest stay.",
         "- A key in both lists is rejected. Keys look like `service:resource:action`.",
@@ -38,7 +38,7 @@ public sealed class ChangeTenantAppPermissionScopeEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.AssignPermission)
         .WithSummary("Tenancy_ChangeTenantAppPermissionScope")
         .WithDisplayName("Change Tenant App Permission Scope API")
         .WithDescription(API_DESC.JoinToString("\n"))

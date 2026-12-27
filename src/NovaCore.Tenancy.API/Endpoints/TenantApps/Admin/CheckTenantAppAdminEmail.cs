@@ -11,7 +11,7 @@ public sealed class CheckTenantAppAdminEmailEndpoint : ICarterModule
         "As a platform admin, I check an email before I invite it as an admin.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:invite-admin`.",
         "- Route values: `id` is the tenant app id.",
         "",
         "## Values",
@@ -33,7 +33,7 @@ public sealed class CheckTenantAppAdminEmailEndpoint : ICarterModule
             return ApiResponse<string>.Ok(state);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.InviteAdmin)
         .WithSummary("Tenancy_CheckTenantAppAdminEmail")
         .WithDisplayName("Check Tenant App Admin Email API")
         .WithDescription(API_DESC.JoinToString("\n"))

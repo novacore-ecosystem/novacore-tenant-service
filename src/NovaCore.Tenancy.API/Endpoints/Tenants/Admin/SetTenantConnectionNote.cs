@@ -16,7 +16,7 @@ public sealed class SetTenantConnectionNoteEndpoint : ICarterModule
         "As a platform admin, I keep a note on a tenant's database connection.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:update-connections`.",
         "- Route values: `id`.",
         "- Changes only the note: the connection string and its check result stay, and services are not notified.",
         "- Up to 500 characters; blank text clears the note.",
@@ -40,7 +40,7 @@ public sealed class SetTenantConnectionNoteEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.UpdateConnections)
         .WithSummary("Tenancy_SetTenantConnectionNote")
         .WithDisplayName("Set Tenant Connection Note API")
         .WithDescription(API_DESC.JoinToString("\n"))

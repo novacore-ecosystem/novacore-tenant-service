@@ -15,7 +15,7 @@ public sealed class CreateTenantAppAdminEndpoint : ICarterModule
         "As a platform admin, I give a new tenant an account that can sign in to manage its own accounts.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:invite-admin`.",
         "- Route values: `id` is the tenant app id. The app must be active.",
         "- The static roles of the app are seeded first and the call waits for the account service; the account is created only when the `system_admin` role exists.",
         "- Calling again for an admin who has not accepted yet sends a new invitation code.",
@@ -40,7 +40,7 @@ public sealed class CreateTenantAppAdminEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(accountId);
         })
         .WithTags("TenantApps (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.InviteAdmin)
         .WithSummary("Tenancy_CreateTenantAppAdmin")
         .WithDisplayName("Create Tenant App Admin API")
         .WithDescription(API_DESC.JoinToString("\n"))

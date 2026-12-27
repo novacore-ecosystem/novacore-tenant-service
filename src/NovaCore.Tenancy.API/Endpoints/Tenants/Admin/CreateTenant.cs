@@ -17,7 +17,7 @@ public sealed class CreateTenantEndpoint : ICarterModule
         "As a platform admin, I create a tenant.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:create`.",
         "- `code` must be a valid tenant code and unique (409 when taken). `name` max 200, `logoUrl` and `faviconUrl` max 500.",
     ];
 
@@ -37,7 +37,7 @@ public sealed class CreateTenantEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.Create)
         .WithSummary("Tenancy_CreateTenant")
         .WithDisplayName("Create Tenant API")
         .WithDescription(API_DESC.JoinToString("\n"))

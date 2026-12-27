@@ -16,7 +16,7 @@ public sealed class CreateAppEndpoint : ICarterModule
         "As a platform admin, I register a new application that tenants can be granted.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:create`.",
         "- `code` is unique; creating a duplicate returns 409. `name` max 200, `description` max 1000.",
     ];
 
@@ -35,7 +35,7 @@ public sealed class CreateAppEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.Create)
         .WithSummary("Tenancy_CreateApp")
         .WithDisplayName("Create App API")
         .WithDescription(API_DESC.JoinToString("\n"))

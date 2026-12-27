@@ -12,7 +12,7 @@ public sealed class RemoveAppResourceEndpoint : ICarterModule
         "As a platform admin, I remove the configuration or dictionary an application serves to its clients.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:apps:manage`.",
+        "- Requires permission `tenant-service:apps:update`.",
         "- Route values: `id`.",
         "- `language` is a supported language code, or `base` for the shared content; any other value is rejected.",
     ];
@@ -30,7 +30,7 @@ public sealed class RemoveAppResourceEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Apps (Admin)")
-        .RequirePermissions(TenancyPermissions.App.Manage)
+        .RequirePermissions(TenancyPermissions.App.Update)
         .WithSummary("Tenancy_RemoveAppResource")
         .WithDisplayName("Remove App Resource API")
         .WithDescription(API_DESC.JoinToString("\n"))

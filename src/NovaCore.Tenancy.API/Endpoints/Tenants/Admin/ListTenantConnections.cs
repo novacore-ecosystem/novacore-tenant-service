@@ -11,7 +11,7 @@ public sealed class ListTenantConnectionsEndpoint : ICarterModule
         "As a platform admin, I see which database connections a tenant has and whether they were checked.",
         "",
         "## Notes",
-        "- Requires permission `tenant-service:tenants:manage`.",
+        "- Requires permission `tenant-service:tenants:view-connections`.",
         "- Route values: `id`. 404 when the tenant does not exist.",
         "- The connection string is never returned in full: only a masked form (`***` plus the last 3 characters).",
         "- `lastCheckStatus` is null until the connection is checked, and is cleared when the connection string changes.",
@@ -33,7 +33,7 @@ public sealed class ListTenantConnectionsEndpoint : ICarterModule
             return ApiResponse<TenantConnectionDto[]>.Ok(items);
         })
         .WithTags("Tenants (Admin)")
-        .RequirePermissions(TenancyPermissions.Tenant.Manage)
+        .RequirePermissions(TenancyPermissions.Tenant.ViewConnections)
         .WithSummary("Tenancy_ListTenantConnections")
         .WithDisplayName("List Tenant Connections API")
         .WithDescription(API_DESC.JoinToString("\n"))
