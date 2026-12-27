@@ -18,6 +18,7 @@ public sealed class CreateTenantAppFirstAdminEndpoint : ICarterModule
         "- Requires permission `tenant-service:tenants:manage`.",
         "- Route values: `id` is the tenant app id. The app must be active.",
         "- The static roles of the app are seeded first and the call waits for the account service; the account is created only when the `system_admin` role exists.",
+        "- Calling again for an admin who has not accepted yet sends a new invitation code.",
         "- The new account is invited: a code is emailed so the admin sets the password. The email must not have an account yet.",
         "- Returns the id of the new account.",
     ];
