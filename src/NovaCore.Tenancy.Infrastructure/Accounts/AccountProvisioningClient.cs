@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.BuildingBlock.SharedKernel.Constants;
 using NovaCore.Tenancy.Application.Abstractions.Accounts;
+using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
 using NovaCore.Tenancy.Infrastructure.Accounts.Provisioning;
 
 namespace NovaCore.Tenancy.Infrastructure.Accounts;
@@ -46,14 +47,14 @@ internal sealed class AccountProvisioningClient : IAccountProvisioning, IDisposa
             cancellationToken: ct).ResponseAsync);
     }
 
-    public async Task<Guid> CreateFirstAdminAsync(
+    public async Task<Guid> CreateAdminAsync(
         Guid tenantId,
         Guid appId,
         string email,
         string name,
         CancellationToken ct = default)
     {
-        var request = new CreateFirstAdminRequest
+        var request = new CreateAdminRequest
         {
             TenantId = tenantId.ToString(),
             AppId = appId.ToString(),
@@ -61,12 +62,56 @@ internal sealed class AccountProvisioningClient : IAccountProvisioning, IDisposa
             Name = name,
         };
 
-        var response = await CallAsync(() => Client().CreateFirstAdminAsync(
+        var response = await CallAsync(() => Client().CreateAdminAsync(
             request,
             _headers,
             cancellationToken: ct).ResponseAsync);
 
         return Guid.Parse(response.AccountId);
+    }
+
+    public async Task<TenantAppAdminDto[]> ListAdminsAsync(
+        Guid tenantId,
+        Guid appId,
+        CancellationToken ct = default)
+    {
+        var request = new ListAdminsRequest
+        {
+            TenantId = tenantId.ToString(),
+            AppId = appId.ToString(),
+        };
+
+        var response = await CallAsync(() => Client().ListAdminsAsync(
+            request,
+            _headers,
+            cancellationToken: ct).ResponseAsync);
+
+        return [.. response.Admins.Select(x => new TenantAppAdminDto(
+            Guid.Parse(x.AccountId),
+            x.Email,
+            x.Name,
+            x.Status))];
+    }
+
+    public async Task<string> CheckAdminEmailAsync(
+        Guid tenantId,
+        Guid appId,
+        string email,
+        CancellationToken ct = default)
+    {
+        var request = new CheckAdminEmailRequest
+        {
+            TenantId = tenantId.ToString(),
+            AppId = appId.ToString(),
+            Email = email,
+        };
+
+        var response = await CallAsync(() => Client().CheckAdminEmailAsync(
+            request,
+            _headers,
+            cancellationToken: ct).ResponseAsync);
+
+        return response.State;
     }
 
     public void Dispose() => _channel?.Dispose();

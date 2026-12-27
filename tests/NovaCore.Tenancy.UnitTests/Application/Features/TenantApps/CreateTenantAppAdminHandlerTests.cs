@@ -1,13 +1,13 @@
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Tenancy.Application.Abstractions.Accounts;
 using NovaCore.Tenancy.Application.Abstractions.Persistence.TenantApps;
-using NovaCore.Tenancy.Application.Features.TenantApps.Commands.CreateTenantAppFirstAdmin;
+using NovaCore.Tenancy.Application.Features.TenantApps.Commands.CreateTenantAppAdmin;
 using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
 using NovaCore.Tenancy.Domain.TenantApps.Enums;
 
 namespace NovaCore.Tenancy.UnitTests.Application.Features.TenantApps;
 
-public sealed class CreateTenantAppFirstAdminHandlerTests
+public sealed class CreateTenantAppAdminHandlerTests
 {
     private readonly ITenantAppReadService _reads = Substitute.For<ITenantAppReadService>();
     private readonly IAccountProvisioning _accounts = Substitute.For<IAccountProvisioning>();
@@ -15,7 +15,7 @@ public sealed class CreateTenantAppFirstAdminHandlerTests
     private readonly Guid _appId = Guid.CreateVersion7();
     private readonly Guid _tenantAppId = Guid.CreateVersion7();
 
-    private CreateTenantAppFirstAdminHandler Handler() => new(_reads, _accounts);
+    private CreateTenantAppAdminHandler Handler() => new(_reads, _accounts);
 
     private void GivenTenantApp(TenantAppStatus status)
         => _reads
@@ -38,7 +38,7 @@ public sealed class CreateTenantAppFirstAdminHandlerTests
         GivenTenantApp(TenantAppStatus.Active);
         var accountId = Guid.CreateVersion7();
         _accounts
-            .CreateFirstAdminAsync(
+            .CreateAdminAsync(
                 _tenantId,
                 _appId,
                 "admin@mail.com",
@@ -47,13 +47,13 @@ public sealed class CreateTenantAppFirstAdminHandlerTests
             .Returns(accountId);
 
         var result = await Handler().Handle(
-            new CreateTenantAppFirstAdminCommand(_tenantAppId, " admin@mail.com ", " Admin "));
+            new CreateTenantAppAdminCommand(_tenantAppId, " admin@mail.com ", " Admin "));
 
         result.ShouldBe(accountId);
         Received.InOrder(() =>
         {
             _accounts.SeedAppRolesAsync(_tenantId, _appId, Arg.Any<CancellationToken>());
-            _accounts.CreateFirstAdminAsync(
+            _accounts.CreateAdminAsync(
                 _tenantId,
                 _appId,
                 "admin@mail.com",
@@ -68,7 +68,7 @@ public sealed class CreateTenantAppFirstAdminHandlerTests
         GivenTenantApp(TenantAppStatus.Suspended);
 
         await Should.ThrowAsync<ConflictException>(() => Handler().Handle(
-            new CreateTenantAppFirstAdminCommand(_tenantAppId, "admin@mail.com", "Admin")));
+            new CreateTenantAppAdminCommand(_tenantAppId, "admin@mail.com", "Admin")));
 
         await _accounts.DidNotReceive().SeedAppRolesAsync(
             Arg.Any<Guid>(),
@@ -84,6 +84,6 @@ public sealed class CreateTenantAppFirstAdminHandlerTests
             .Returns((TenantAppDetailDto?)null);
 
         await Should.ThrowAsync<NotFoundException>(() => Handler().Handle(
-            new CreateTenantAppFirstAdminCommand(_tenantAppId, "admin@mail.com", "Admin")));
+            new CreateTenantAppAdminCommand(_tenantAppId, "admin@mail.com", "Admin")));
     }
 }

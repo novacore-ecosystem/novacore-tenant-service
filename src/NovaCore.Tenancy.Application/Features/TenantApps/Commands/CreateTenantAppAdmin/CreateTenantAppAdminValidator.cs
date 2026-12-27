@@ -1,8 +1,8 @@
-namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.CreateTenantAppFirstAdmin;
+namespace NovaCore.Tenancy.Application.Features.TenantApps.Commands.CreateTenantAppAdmin;
 
-public sealed class CreateTenantAppFirstAdminValidator : AbstractValidator<CreateTenantAppFirstAdminCommand>
+public sealed class CreateTenantAppAdminValidator : AbstractValidator<CreateTenantAppAdminCommand>
 {
-    public CreateTenantAppFirstAdminValidator()
+    public CreateTenantAppAdminValidator()
     {
         RuleFor(x => x.TenantAppId)
             .NotEmpty();

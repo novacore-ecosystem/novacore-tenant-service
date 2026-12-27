@@ -1,3 +1,5 @@
+using NovaCore.Tenancy.Application.Features.TenantApps.DTOs;
+
 namespace NovaCore.Tenancy.Application.Abstractions.Accounts;
 
 /// <summary>
@@ -17,17 +19,41 @@ public interface IAccountProvisioning
         CancellationToken ct = default);
 
     /// <summary>
-    /// Creates the first system-admin account of the app
+    /// Invites a system admin of the app
     /// </summary>
     /// <param name="tenantId">Tenant id</param>
     /// <param name="appId">App id</param>
     /// <param name="email">Email of the admin</param>
     /// <param name="name">Display name</param>
     /// <returns>The id of the new account</returns>
-    Task<Guid> CreateFirstAdminAsync(
+    Task<Guid> CreateAdminAsync(
         Guid tenantId,
         Guid appId,
         string email,
         string name,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Lists the system admins of the app
+    /// </summary>
+    /// <param name="tenantId">Tenant id</param>
+    /// <param name="appId">App id</param>
+    /// <returns>A collection of admins</returns>
+    Task<TenantAppAdminDto[]> ListAdminsAsync(
+        Guid tenantId,
+        Guid appId,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Tells whether an email can become a system admin of the app
+    /// </summary>
+    /// <param name="tenantId">Tenant id</param>
+    /// <param name="appId">App id</param>
+    /// <param name="email">Email</param>
+    /// <returns>Available, Invited, Admin or Taken</returns>
+    Task<string> CheckAdminEmailAsync(
+        Guid tenantId,
+        Guid appId,
+        string email,
         CancellationToken ct = default);
 }
